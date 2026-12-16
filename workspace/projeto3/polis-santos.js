@@ -164,11 +164,15 @@
     const pinG = new T.CylinderGeometry(.012, .012, .55, 6); pinG.translate(0, .275, 0);
     const pin = new T.Mesh(pinG, accL), pinH = new T.Mesh(new T.SphereGeometry(.06, 14, 10), accL); group.add(pin, pinH);
     const strip = new T.Mesh(box, accM); group.add(strip);
+    // comparação: fila da situação inicial, em cinza, ao lado da fila atual
+    const ghost = new T.Mesh(box, new T.MeshBasicMaterial({ color: P.gray })); group.add(ghost);
 
     // ---------- simulações ----------
     const sim = {
       tr: new S.TrafficSim({ seed: 11 }), cl: new S.ClinicSim({ seed: 23 }), warmT: false, warmC: false, paused: false,
-      acc: { transito: col(P.blue), posto: col(P.blue) }, fila: 0, closed: 0, vis: new Map()
+      // situação inicial: mesma semente, roda em paralelo (não é desenhada; só a fila cinza na comparação)
+      trB: new S.TrafficSim({ seed: 11 }), clB: new S.ClinicSim({ seed: 23 }), cmp: { transito: false, posto: false },
+      acc: { transito: col(P.blue), posto: col(P.blue) }, fila: 0, filaB: 0, closed: 0, vis: new Map(), zoomT: false, zoomC: true
     };
 
     // ---------- estado de foco e enquadramento ----------
@@ -284,6 +288,10 @@
       const fa = Math.max(xq0, c.fx0 - c.fm), fbx = Math.min(WORK.x0, c.fx1 + c.fm), Lv = fbx - fa, fz = focusF(clamp((fa + fbx) / 2, c.fx0, c.fx1), AV.z1, c);
       strip.visible = L > .02 && Lv > .02 && sv * fz > .02; strip.position.set((fa + fbx) / 2, H.road, AV.z1 - .02); strip.scale.set(Math.max(Lv, .001), .014, .03 * sv * fz);
       accM.color.copy(sim.acc.transito); accL.color.copy(sim.acc.transito);
+      // fila da situação inicial (só no modo comparar)
+      const sb = tr === sim.tr ? sim.trB.stats() : null; if (sb) sim.filaB += (sb.fila - sim.filaB) * (red ? 1 : 1 - Math.exp(-dt * 3));
+      const gx0 = Math.max(X0, WORK.x0 - sim.filaB / 60), ga = Math.max(gx0, c.fx0 - c.fm), gL = fbx - ga, gk = sim.cmp.transito ? sv * fz : 0;
+      ghost.visible = gk > .02 && WORK.x0 - gx0 > .02 && gL > .02; ghost.position.set((ga + fbx) / 2, H.road, AV.z1 - .065); ghost.scale.set(Math.max(gL, .001), .014, .03 * gk);
     }
 
     return {
@@ -293,8 +301,8 @@
         group.visible = c.build > .003;
         if (!group.visible) return;
         if (!sim.paused) {
-          if (c.cars > .02) { if (!sim.warmT) { sim.tr.advance(150); sim.warmT = true; } sim.tr.advance(Math.min(.35, dt * TRAFFIC_X)); }
-          if (c.clinic > .02) { if (!sim.warmC) { sim.cl.advance(40); sim.warmC = true; } sim.cl.advance(Math.min(.2, dt * CLINIC_X)); }
+          if (c.cars > .02) { if (!sim.warmT) { sim.tr.advance(150); sim.trB.advance(150); sim.warmT = true; } const h = Math.min(.35, dt * TRAFFIC_X); sim.tr.advance(h); sim.trB.advance(h); }
+          if (c.clinic > .02) { if (!sim.warmC) { sim.cl.advance(40); sim.clB.advance(40); sim.warmC = true; } const h = Math.min(.2, dt * CLINIC_X); sim.cl.advance(h); sim.clB.advance(h); }
         }
         drawTraffic(dt, c, red); drawClinic(dt, c, red);
       },
@@ -303,10 +311,25 @@
         for (const b of bins.values()) for (const x of [b[0], b[1]]) for (const z of [b[2], b[3]]) { push(x, 0, z); push(x, b[4], z); }
       },
       setPreset(kind, params) { if (kind === 'transito') sim.tr.setPreset(params); else if (kind === 'posto') sim.cl.setPreset(params); },
+      setBaseline(kind, params) { if (kind === 'transito') sim.trB.setPreset(params); else if (kind === 'posto') sim.clB.setPreset(params); },
+      setCompare(kind, v) { sim.cmp[kind] = !!v; },
+      // Aproximação de câmera para destaque: muda a caixa de foco do alvo; a câmera acompanha suavemente
+      autoFocus(id, t) {
+        if (id === '3b') { // fila formada → aproxima da obra e acompanha a fila até onde ela chega
+          const f = sim.fila; if (!sim.zoomT && f > 60) sim.zoomT = true; else if (sim.zoomT && f < 20) sim.zoomT = false;
+          if (!sim.zoomT) return Object.assign(t, VIEW['3b']);
+          const x1 = Math.min(5.6, WORK.x1 + 1.6), x0 = Math.max(-6.6, Math.min(x1 - 5, WORK.x0 - f / 60 - 1.2));
+          Object.assign(t, { fx0: x0, fx1: x1, fz0: 3.0, fz1: 5.4, fm: .35 });
+        } else if (id === '3c') { // fila curta → interior de perto; fila na calçada → abre para mostrar a rua
+          const q0 = sim.cl.q[0].length, w = q0 + sim.cl.q[1].length + sim.cl.q[2].length;
+          if (sim.zoomC && (q0 > 8 || w > 34)) sim.zoomC = false; else if (!sim.zoomC && q0 < 5 && w < 26) sim.zoomC = true;
+          Object.assign(t, sim.zoomC ? { fx0: 1.85, fx1: 2.9, fz0: .2, fz1: 1.85, fm: .22 } : VIEW['3c']);
+        }
+      },
       setAccent(kind, hex) { if (sim.acc[kind]) sim.acc[kind].set(hex); },
       setPaused(v) { sim.paused = !!v; },
       get paused() { return sim.paused; },
-      stats(kind) { return kind === 'posto' ? sim.cl.stats() : sim.tr.stats(); },
+      stats(kind, base) { return kind === 'posto' ? (base ? sim.clB : sim.cl).stats() : (base ? sim.trB : sim.tr).stats(); },
       sims: sim
     };
   }

@@ -53,26 +53,60 @@ button{font:inherit;cursor:pointer}
 .nogl{display:none;position:absolute;left:120px;top:640px;width:1680px;text-align:center;font-size:var(--polis-size-small);color:var(--c-text-2)}
 .slide.cut{transition:none}
 
-/* ---- Slides 13–14 · simulação (cards de cenário + indicadores) ---- */
-.sim{--sim-accent:var(--polis-sim-green);--sim-ink:var(--polis-sim-green)}
-.sim[data-level=amarelo]{--sim-accent:var(--polis-sim-yellow);--sim-ink:var(--polis-sim-yellow-ink)}
-.sim[data-level=vermelho]{--sim-accent:var(--polis-sim-red);--sim-ink:var(--polis-sim-red)}
-.sim-eb{position:absolute;left:120px;right:120px;top:52px;margin:0;display:flex;gap:24px;font-size:var(--polis-size-small);letter-spacing:var(--polis-tracking-label);text-transform:uppercase;font-weight:var(--polis-weight-semibold);color:var(--sim-ink);transition:color var(--polis-dur-base) var(--polis-ease-inout)}
-.sim-eb .sp{flex:1}.sim-eb .clock{color:var(--c-text-2);font-variant-numeric:tabular-nums;text-transform:none}
-.sim-cards{position:absolute;left:120px;top:100px;width:980px;height:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.sim-card{--c:var(--polis-sim-green);--ci:var(--polis-sim-green);--co:var(--polis-white);text-align:left;border:3px solid var(--c);background:var(--c-bg);color:var(--c-text);padding:14px 18px;display:flex;flex-direction:column;gap:6px;transition:background var(--polis-dur-fast) var(--polis-ease-out),color var(--polis-dur-fast) var(--polis-ease-out),transform var(--polis-dur-fast) var(--polis-ease-out)}
-.sim-card[data-preset=amarelo]{--c:var(--polis-sim-yellow);--ci:var(--polis-sim-yellow-ink);--co:var(--polis-ink)}
-.sim-card[data-preset=vermelho]{--c:var(--polis-sim-red);--ci:var(--polis-sim-red)}
-.sim-card b{font-family:var(--f-display);font-size:var(--polis-size-body);line-height:1.05;color:var(--ci)}
-.sim-card span{font-size:var(--polis-size-small);line-height:1.2}
-.sim-card:hover{transform:translateY(-3px)}
-.sim-card[aria-pressed=true]{background:var(--c);color:var(--co)}
-.sim-card[aria-pressed=true] b{color:var(--co)}
-.sim-kpi{position:absolute;left:1140px;top:100px;width:660px;height:150px;margin:0;display:grid;grid-template-rows:repeat(4,37.5px)}
-.sim-kpi div{display:flex;align-items:center;justify-content:space-between;border-left:6px solid var(--sim-accent);padding-left:14px;border-bottom:1px solid var(--c-border);transition:border-color var(--polis-dur-base) var(--polis-ease-inout)}
-.sim-kpi dt{font-size:var(--polis-size-small);line-height:1;color:var(--c-text-2)}
-.sim-kpi dd{margin:0;line-height:1;font-family:var(--f-display);font-size:32px;font-weight:var(--polis-weight-bold);font-variant-numeric:tabular-nums}
-.sim-note{position:absolute;left:1140px;width:660px;top:262px;line-height:1.1;margin:0;font-size:var(--polis-size-small);color:var(--c-text-2);text-align:right}
+/* ---- Slides 13–14 · simulação: controle deslizante de cenário + narrativa causal ----
+   Zona 0 verde (0–33 %), 1 amarelo (34–66 %), 2 vermelho (67–100 %). Cor nunca sozinha: rótulo + ícone. */
+.sim{--sim-accent:var(--polis-sim-green);--sim-ink:var(--polis-sim-green);--sim-on:var(--polis-white);--v:15%}
+.sim[data-zone="1"]{--sim-accent:var(--polis-sim-yellow);--sim-ink:var(--polis-sim-yellow-ink);--sim-on:var(--polis-ink)}
+.sim[data-zone="2"]{--sim-accent:var(--polis-sim-red);--sim-ink:var(--polis-sim-red);--sim-on:var(--polis-white)}
+.sim-eb{position:absolute;left:120px;right:120px;top:36px;margin:0;display:flex;gap:24px;font-size:var(--polis-size-small);line-height:1.1;letter-spacing:var(--polis-tracking-label);text-transform:uppercase;font-weight:var(--polis-weight-semibold);color:var(--sim-ink);transition:color var(--polis-dur-base) var(--polis-ease-inout)}
+.sim-eb .sp{flex:1}.sim-eb .clock{color:var(--c-text-2);font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:0}
+.sim-ctl{position:absolute;left:120px;top:80px;width:880px}
+.sim-head{display:flex;align-items:center;gap:16px;height:38px}
+.sim-head .lbl{font-size:var(--polis-size-small);font-weight:var(--polis-weight-semibold)}
+.sim-head .sp{flex:1}
+.sim-head output{font-family:var(--f-display);font-size:32px;font-weight:var(--polis-weight-bold);font-variant-numeric:tabular-nums;color:var(--sim-ink)}
+.sim-pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:var(--sim-accent);color:var(--sim-on);font-size:24px;font-weight:var(--polis-weight-semibold);letter-spacing:var(--polis-tracking-label);text-transform:uppercase;transition:background var(--polis-dur-fast) var(--polis-ease-out),color var(--polis-dur-fast)}
+.ico{width:22px;height:22px;flex:none;display:inline-block;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+[data-ico="0"],.sim[data-zone="0"] .sim-pill .ico{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm-1.6 15.6-4.7-4.7 1.9-1.9 2.8 2.8 6.2-6.2 1.9 1.9z'/%3E%3C/svg%3E")}
+[data-ico="1"],.sim[data-zone="1"] .sim-pill .ico{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 0 22h24zm-1.3 7h2.6v7h-2.6zm0 9h2.6v2.6h-2.6z'/%3E%3C/svg%3E")}
+[data-ico="2"],.sim[data-zone="2"] .sim-pill .ico{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 1h10l6 6v10l-6 6H7l-6-6V7zm-.5 9.7v2.6h11v-2.6z'/%3E%3C/svg%3E")}
+.sim-row{display:flex;align-items:center;gap:12px;height:60px;margin-top:6px}
+.sim-step{width:56px;height:56px;flex:none;border:2px solid var(--c-text);background:var(--c-bg);color:var(--c-text);font-size:32px;line-height:1;font-weight:var(--polis-weight-bold)}
+.sim-step:hover{background:var(--c-surface)}
+.sim-range{flex:1;height:60px;margin:0;-webkit-appearance:none;appearance:none;background:
+  linear-gradient(to right,var(--sim-accent) 0 var(--v),transparent var(--v)) center/100% 14px no-repeat,
+  linear-gradient(to right,rgba(27,127,69,.22) 0 33.33%,rgba(224,161,0,.28) 33.33% 66.66%,rgba(215,25,31,.22) 66.66%) center/100% 14px no-repeat;cursor:pointer;touch-action:none}
+.sim-range::-webkit-slider-runnable-track{height:60px;background:transparent}
+.sim-range::-moz-range-track{height:14px;background:transparent}
+.sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:8px;background:var(--c-bg);border:5px solid var(--sim-accent);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sim-range::-moz-range-thumb{width:34px;height:34px;border-radius:0;background:var(--c-bg);border:5px solid var(--sim-accent);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sim-range:focus-visible{outline:3px solid var(--c-focus);outline-offset:4px}
+.sim-zones{display:grid;grid-template-columns:repeat(3,1fr);margin:4px 68px 0;height:34px}
+.sim-zones button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0 4px;font-size:24px;font-weight:var(--polis-weight-semibold);color:var(--zc);opacity:.7}
+.sim-zones button:nth-child(1){--zc:var(--polis-sim-green);justify-self:start}
+.sim-zones button:nth-child(2){--zc:var(--polis-sim-yellow-ink);justify-self:center}
+.sim-zones button:nth-child(3){--zc:var(--polis-sim-red);justify-self:end}
+.sim-zones button[aria-current=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.sim-act{display:flex;gap:12px;margin-top:8px}
+.sim-act button{height:40px;padding:0 16px;border:2px solid var(--c-text);background:var(--c-bg);color:var(--c-text);font-size:24px;font-weight:var(--polis-weight-semibold)}
+.sim-act button:hover{background:var(--c-surface)}
+.sim-act button[aria-pressed=true]{background:var(--c-text);color:var(--c-on-accent)}
+.sim-story{position:absolute;left:1040px;top:80px;width:760px;height:138px;margin:0;padding:10px 16px;background:var(--c-surface);border-left:8px solid var(--sim-accent);overflow:hidden;transition:border-color var(--polis-dur-base) var(--polis-ease-inout)}
+.sim-story b{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:26px;line-height:1.15;color:var(--sim-ink)}
+.sim-story p{margin:6px 0 0;font-size:var(--polis-size-small);line-height:1.2}
+.sim-story table{border-collapse:collapse;width:100%;margin-top:2px;font-size:24px;line-height:1.05;font-variant-numeric:tabular-nums}
+.sim-story th,.sim-story td{text-align:right;padding:1px 8px}.sim-story th:first-child,.sim-story td:first-child{text-align:left;padding-left:0}
+.sim-story th{font-weight:var(--polis-weight-semibold);color:var(--c-text-2)}
+.sim-story td.d{font-weight:var(--polis-weight-bold);color:var(--sim-ink)}
+.sim-kpi{position:absolute;left:1040px;top:222px;width:760px;height:58px;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sim-kpi div{border-top:3px solid var(--c-border);padding-top:3px}
+.sim-kpi div:first-child{border-top-color:var(--sim-accent)}
+.sim-kpi dt{font-size:24px;line-height:1.1;color:var(--c-text-2)}
+.sim-kpi dd{margin:2px 0 0;font-family:var(--f-display);font-size:28px;line-height:1;font-weight:var(--polis-weight-bold);font-variant-numeric:tabular-nums}
+.sim-kpi div:first-child dd{color:var(--sim-ink)}
+/* comparar: a tabela ocupa o lugar dos indicadores */
+.sim.cmp .sim-story{height:200px}.sim.cmp .sim-kpi{display:none}
+.sim-note{position:absolute;left:120px;top:956px;margin:0;font-size:24px;color:var(--c-text-2)}
 
 /* ---- Barra do player (comum) ---- */
 .bar{position:absolute;left:120px;right:120px;top:992px;height:56px;display:flex;align-items:center;gap:12px;font-size:18px;color:var(--c-text-2)}
@@ -106,36 +140,30 @@ button{font:inherit;cursor:pointer}
 <section class="slide s3d" data-scene="2d" aria-roledescription="slide" aria-label="Slide 10 · Referências internacionais"><p class="sr">Cena 3D do Insumo B, 2d · Complexidade e ciência.</p></section>
 <section class="slide s3d" data-scene="2e" aria-roledescription="slide" aria-label="Slide 11 · A lacuna de acesso"><p class="sr">Cena 3D do Insumo B, 2e · Complexidade e ciência.</p></section>
 <section class="slide s3d" data-scene="3a" aria-roledescription="slide" aria-label="Slide 12 · Santos, maquete urbana"><p class="sr">Maquete 3D ilustrativa de Santos: quadras, canais, orla, Monte Serrat, porto e um posto de saúde em destaque.</p></section>
-<section class="slide s3d sim" data-scene="3b" data-sim="transito" data-level="verde" aria-roledescription="slide" aria-label="Slide 13 · Trânsito na orla">
+<section class="slide s3d sim" data-scene="3b" data-sim="transito" data-zone="0" aria-roledescription="slide" aria-label="Slide 13 · Trânsito na orla">
   <p class="sim-eb"><span>Simulação ilustrativa · Trânsito na orla · pico com obra viária</span><span class="sp"></span><span class="clock"></span></p>
-  <div class="sim-cards" role="group" aria-label="Cenários de operação do trânsito">
-    <button class="sim-card" type="button" data-preset="verde" aria-pressed="true"><b>Fluxo favorável</b><span>Obra no canteiro central. Demanda normal.</span></button>
-    <button class="sim-card" type="button" data-preset="amarelo" aria-pressed="false"><b>Pressão intermediária</b><span>Uma faixa fechada. Demanda de pico.</span></button>
-    <button class="sim-card" type="button" data-preset="vermelho" aria-pressed="false"><b>Cenário crítico</b><span>Faixa fechada, pico máximo e manobras da obra.</span></button>
+  <div class="sim-ctl">
+    <div class="sim-head"><span class="lbl" id="lbl-transito">Pressão sobre o trânsito</span><span class="sim-pill"><i class="ico"></i><span class="zn">Fluxo livre</span></span><span class="sp"></span><output for="rng-transito">15 %</output></div>
+    <div class="sim-row"><button class="sim-step" type="button" data-d="-5" aria-label="Reduzir a pressão">−</button><input class="sim-range" id="rng-transito" type="range" min="0" max="100" step="1" value="15" aria-labelledby="lbl-transito"><button class="sim-step" type="button" data-d="5" aria-label="Aumentar a pressão">+</button></div>
+    <div class="sim-zones" role="group" aria-label="Ir para um estado"><button type="button" data-z="0"><i class="ico" data-ico="0"></i>Fluxo livre</button><button type="button" data-z="1"><i class="ico" data-ico="1"></i>Atenção</button><button type="button" data-z="2"><i class="ico" data-ico="2"></i>Crítico</button></div>
+    <div class="sim-act"><button type="button" class="sim-reset">Redefinir</button><button type="button" class="sim-cmp" aria-pressed="false">Comparar com situação inicial</button></div>
   </div>
-  <dl class="sim-kpi">
-    <div><dt>Veículos na via</dt><dd data-k="veiculos">–</dd></div>
-    <div><dt>Velocidade média</dt><dd data-k="velocidade">–</dd></div>
-    <div><dt>Extensão da fila</dt><dd data-k="fila">–</dd></div>
-    <div><dt>Tempo de percurso (900 m)</dt><dd data-k="tempo">–</dd></div>
-  </dl>
-  <p class="sim-note">Hipóteses de demonstração. Não é previsão para Santos.</p>
+  <div class="sim-story"><b class="h"><i class="ico" data-ico="0"></i><span></span></b><p></p></div>
+  <dl class="sim-kpi"><div><dt>Velocidade</dt><dd data-k="velocidade">–</dd></div><div><dt>Fila</dt><dd data-k="fila">–</dd></div><div><dt>Percurso 900 m</dt><dd data-k="tempo">–</dd></div><div><dt>Veículos</dt><dd data-k="veiculos">–</dd></div></dl>
+  <p class="sim-note">Simulação ilustrativa. Parâmetros: hipóteses de demonstração. Não é previsão validada para Santos.</p>
   <p class="sr" aria-live="polite" data-live></p>
 </section>
-<section class="slide s3d sim" data-scene="3c" data-sim="posto" data-level="verde" aria-roledescription="slide" aria-label="Slide 14 · Posto de saúde">
+<section class="slide s3d sim" data-scene="3c" data-sim="posto" data-zone="0" aria-roledescription="slide" aria-label="Slide 14 · Posto de saúde">
   <p class="sim-eb"><span>Simulação ilustrativa · Posto de saúde · fluxo de atendimento</span><span class="sp"></span><span class="clock"></span></p>
-  <div class="sim-cards" role="group" aria-label="Cenários de operação do posto de saúde">
-    <button class="sim-card" type="button" data-preset="verde" aria-pressed="true"><b>Atendimento estável</b><span>12 chegadas/h. Equipe completa.</span></button>
-    <button class="sim-card" type="button" data-preset="amarelo" aria-pressed="false"><b>Pressão intermediária</b><span>14 chegadas/h. Triagem mais lenta.</span></button>
-    <button class="sim-card" type="button" data-preset="vermelho" aria-pressed="false"><b>Cenário crítico</b><span>18 chegadas/h. Equipe reduzida.</span></button>
+  <div class="sim-ctl">
+    <div class="sim-head"><span class="lbl" id="lbl-posto">Pressão sobre o atendimento</span><span class="sim-pill"><i class="ico"></i><span class="zn">Atendimento estável</span></span><span class="sp"></span><output for="rng-posto">15 %</output></div>
+    <div class="sim-row"><button class="sim-step" type="button" data-d="-5" aria-label="Reduzir a pressão">−</button><input class="sim-range" id="rng-posto" type="range" min="0" max="100" step="1" value="15" aria-labelledby="lbl-posto"><button class="sim-step" type="button" data-d="5" aria-label="Aumentar a pressão">+</button></div>
+    <div class="sim-zones" role="group" aria-label="Ir para um estado"><button type="button" data-z="0"><i class="ico" data-ico="0"></i>Estável</button><button type="button" data-z="1"><i class="ico" data-ico="1"></i>Atenção</button><button type="button" data-z="2"><i class="ico" data-ico="2"></i>Crítico</button></div>
+    <div class="sim-act"><button type="button" class="sim-reset">Redefinir</button><button type="button" class="sim-cmp" aria-pressed="false">Comparar com situação inicial</button></div>
   </div>
-  <dl class="sim-kpi">
-    <div><dt>Pessoas aguardando</dt><dd data-k="aguardando">–</dd></div>
-    <div><dt>Espera média</dt><dd data-k="esperaMedia">–</dd></div>
-    <div><dt>Capacidade de atendimento</dt><dd data-k="capacidade">–</dd></div>
-    <div><dt>Chegadas</dt><dd data-k="chegadas">–</dd></div>
-  </dl>
-  <p class="sim-note">Hipóteses de demonstração. Não é previsão para Santos.</p>
+  <div class="sim-story"><b class="h"><i class="ico" data-ico="0"></i><span></span></b><p></p></div>
+  <dl class="sim-kpi"><div><dt>Aguardando</dt><dd data-k="aguardando">–</dd></div><div><dt>Espera média</dt><dd data-k="esperaMedia">–</dd></div><div><dt>Capacidade</dt><dd data-k="capacidade">–</dd></div><div><dt>Chegadas</dt><dd data-k="chegadas">–</dd></div></dl>
+  <p class="sim-note">Simulação ilustrativa. Parâmetros: hipóteses de demonstração. Não é previsão validada para Santos.</p>
   <p class="sr" aria-live="polite" data-live></p>
 </section>
 <section class="slide s3d" data-scene="4a" aria-roledescription="slide" aria-label="Slide 15 · Um único sistema"><p class="sr">Cena 3D do Insumo B, 4a · A transformação POLIS.</p></section>
@@ -212,8 +240,9 @@ const glEl=document.getElementById("gl");
 var stage=window.THREE&&window.InsumoB?PolisStage.mount(glEl,{}):{ok:false,go(){},snap(){},setActive(){}};
 if(!window.THREE)glEl.setAttribute("data-nogl","1");fit();
 
-/* Simulações de Santos (slides 13–14): cards → presets → modelo → cena e indicadores.
-   Presets editáveis em polis-sim-presets.json; abaixo, cópia de segurança com os mesmos valores. */
+/* Simulações de Santos (slides 13–14): controle deslizante de cenário → parâmetros → modelo → cena 3D, narrativa e indicadores.
+   Pressão p de 0 a 100 %. Âncoras: verde em 0 %, amarelo em 50 %, vermelho em 100 % (polis-sim-presets.json).
+   Contínuos são interpolados; inteiros (faixas, guichês, equipe) seguem a zona: 0–33 % verde, 34–66 % amarelo, 67–100 % vermelho. */
 const SIM_FALLBACK={
   transito:{verde:{parametros:{demanda:1500,demanda_oposta:900,velocidade_desejada:50,tempo_seguranca:1.2,faixas_bloqueadas:0,velocidade_obra:40,interferencias_h:0,duracao_interferencia:15,demanda_transversal:200}},
     amarelo:{parametros:{demanda:1600,demanda_oposta:1100,velocidade_desejada:50,tempo_seguranca:1.3,faixas_bloqueadas:1,velocidade_obra:30,interferencias_h:4,duracao_interferencia:15,demanda_transversal:300}},
@@ -221,29 +250,69 @@ const SIM_FALLBACK={
   posto:{verde:{parametros:{chegadas_h:12,guiches:2,recepcao_min:3,enfermeiros:2,triagem_min:6,medicos:3,consulta_min:12,variabilidade:.6}},
     amarelo:{parametros:{chegadas_h:14,guiches:2,recepcao_min:3,enfermeiros:2,triagem_min:7,medicos:3,consulta_min:12,variabilidade:.6}},
     vermelho:{parametros:{chegadas_h:18,guiches:1,recepcao_min:4,enfermeiros:1,triagem_min:7,medicos:2,consulta_min:14,variabilidade:.6}}}};
-let PRESETS=SIM_FALLBACK;const simSel={transito:"verde",posto:"verde"};
-const ACC={verde:"--polis-sim-green",amarelo:"--polis-sim-yellow",vermelho:"--polis-sim-red"};
+let PRESETS=SIM_FALLBACK;
+const INT=["faixas_bloqueadas","guiches","enfermeiros","medicos"],ZK=["verde","amarelo","vermelho"],ACC=["--polis-sim-green","--polis-sim-yellow","--polis-sim-red"];
+const P0=15; // situação inicial (%)
+const zoneOf=p=>p<34?0:p<67?1:2;
+const val=x=>x&&typeof x==="object"&&"valor" in x?x.valor:x;
+function paramsAt(kind,p){const S=PRESETS[kind],A=S.verde.parametros,B=S.amarelo.parametros,R=S.vermelho.parametros,u=p/100,Z=S[ZK[zoneOf(p)]].parametros,o={};
+  for(const k in A){if(INT.includes(k)){o[k]=val(Z[k]);continue}const a=val(A[k]),b=val(B[k]),r=val(R[k]);o[k]=u<=.5?a+(b-a)*u/.5:b+(r-b)*(u-.5)/.5}return o}
 const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const simSecs=[...document.querySelectorAll("[data-sim]")];
-function applyPreset(kind,id,announce){
-  const pr=PRESETS[kind]&&PRESETS[kind][id];if(!pr)return;simSel[kind]=id;
-  stage.setPreset&&stage.setPreset(kind,pr.parametros);stage.setAccent&&stage.setAccent(kind,cssVar(ACC[id])||"#1462CF");
-  simSecs.filter(x=>x.dataset.sim===kind).forEach(sec=>{sec.dataset.level=id;
-    sec.querySelectorAll(".sim-card").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===id)));
-    if(announce){const b=sec.querySelector(`.sim-card[data-preset="${id}"] b`);sec.querySelector("[data-live]").textContent="Cenário selecionado: "+(b?b.textContent:id)+". A simulação recalcula a fila."}});
-}
-function applyTexts(){simSecs.forEach(sec=>sec.querySelectorAll(".sim-card").forEach(b=>{const pr=PRESETS[sec.dataset.sim][b.dataset.preset];if(!pr)return;if(pr.rotulo)b.querySelector("b").textContent=pr.rotulo;if(pr.descricao)b.querySelector("span").textContent=pr.descricao}));
-  if(PRESETS.aviso)simSecs.forEach(sec=>sec.querySelector(".sim-note").title=PRESETS.aviso)}
-simSecs.forEach(sec=>sec.querySelectorAll(".sim-card").forEach(b=>b.addEventListener("click",()=>applyPreset(sec.dataset.sim,b.dataset.preset,true))));
-applyPreset("transito","verde");applyPreset("posto","verde");
-fetch("polis-sim-presets.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.transito&&j.posto){PRESETS=j;applyTexts();applyPreset("transito",simSel.transito);applyPreset("posto",simSel.posto)}}).catch(()=>{});
 const nf=(v,d)=>(+v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const hm=(h,m)=>{const t=Math.floor(h*60+m);return String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
-const FMT={veiculos:v=>nf(Math.round(v),0),velocidade:v=>nf(v,0)+" km/h",fila:v=>v>=1000?nf(v/1000,1)+" km":nf(Math.round(v/10)*10,0)+" m",tempo:v=>nf(v,1)+" min",
-  aguardando:v=>nf(v,0)+(v===1?" pessoa":" pessoas"),esperaMedia:v=>nf(Math.round(v),0)+" min",capacidade:v=>nf(v,0)+" pacientes/h",chegadas:v=>nf(v,0)+" pacientes/h"};
-setInterval(()=>{const sec=slides[cur];if(!sec||!sec.dataset.sim||!stage.stats)return;const kind=sec.dataset.sim,st=stage.stats(kind);if(!st)return;
-  sec.querySelectorAll("dd[data-k]").forEach(dd=>{const k=dd.dataset.k;if(k in st)dd.textContent=FMT[k](st[k])});
-  sec.querySelector(".clock").textContent="Hora simulada "+(kind==="posto"?hm(7,st.relogio):hm(17.5,st.relogio/60))+(stage.paused?" · pausado":"")},250);
+const sg=(v,d)=>(v>0?"+":v<0?"−":"±")+nf(Math.abs(v),d);
+const m2=v=>v>=1000?nf(v/1000,1)+" km":nf(Math.round(v/10)*10,0)+" m";
+const FMT={veiculos:v=>nf(Math.round(v),0),velocidade:v=>nf(v,0)+" km/h",fila:m2,tempo:v=>nf(v,1)+" min",
+  aguardando:v=>nf(v,0)+(v===1?" pessoa":" pessoas"),esperaMedia:v=>nf(Math.round(v),0)+" min",capacidade:v=>nf(v,0)+"/h",chegadas:v=>nf(v,0)+"/h"};
+const ZN={transito:["Fluxo livre","Atenção","Crítico"],posto:["Atendimento estável","Atenção","Crítico"]};
+const HEAD={transito:["Fluxo livre: a obra não limita a via","Atenção: fluxo pressionado pela obra","Crítico: a fila se propaga pela orla"],
+  posto:["Estável: a equipe absorve a demanda","Atenção: a unidade opera perto do limite","Crítico: a fila cresce a cada hora"]};
+const CROSS=[540,360,180],WORK0=594;
+function story(kind,P,st,base){
+  if(kind==="transito"){
+    const cls=P.faixas_bloqueadas>0,dem=Math.round(P.demanda/10)*10,itf=Math.round(P.interferencias_h);
+    let t=(cls?`A obra fecha 1 de 2 faixas (${nf(P.velocidade_obra,0)} km/h)`:"A obra ocupa o canteiro; as 2 faixas seguem abertas")+`, com demanda de ${nf(dem,0)} veíc/h`+(itf?` e ${itf} manobras/h. `:". ");
+    const reach=CROSS.filter(x=>WORK0-x<=st.fila).length;
+    t+=st.fila<30?"Os carros desaceleram na obra, sem formar fila. ":reach?`A fila tem ${m2(st.fila)} e alcança ${reach} cruzamento${reach>1?"s":""} anterior${reach>1?"es":""}. `:`Forma-se uma fila de ${m2(st.fila)} antes da obra. `;
+    return t+`Percurso: ${nf(st.tempo,1)} min`+(base?` (${sg(st.tempo-base.tempo,1)} vs. início).`:".")}
+  const g=Math.round(P.guiches),e=Math.round(P.enfermeiros),m=Math.round(P.medicos),cap=[g*60/P.recepcao_min,e*60/P.triagem_min,m*60/P.consulta_min],c=Math.min(...cap),k=cap.indexOf(c),a=P.chegadas_h;
+  let t=`Chegam ${nf(a,0)} pacientes/h; ${g} guichê${g>1?"s":""}, ${e} na triagem e ${m} médico${m>1?"s":""} atendem até ${nf(c,0)}/h (limite: ${["recepção","triagem","consultórios"][k]}). `;
+  t+=a<.85*c?"A fila se mantém curta. ":a<c?"Perto do limite: a espera oscila e aumenta. ":"Demanda acima da capacidade: a fila cresce. ";
+  return t+`${nf(st.aguardando,0)} aguardam, espera média de ${nf(Math.round(st.esperaMedia),0)} min`+(base?` (${sg(Math.round(st.esperaMedia-base.esperaMedia),0)} vs. início).`:".")}
+function table(kind,st,b){
+  const R=kind==="transito"?[["Velocidade","velocidade",0,"km/h"],["Fila","fila",-1,"m"],["Percurso","tempo",1,"min"]]:[["Aguardando","aguardando",0,""],["Espera média","esperaMedia",0,"min"],["Capacidade","capacidade",0,"/h"]];
+  return `<table><thead><tr><th></th><th>Inicial</th><th>Atual</th><th>Diferença</th></tr></thead><tbody>${R.map(([n,k,d,u])=>{const f=FMT[k],dv=st[k]-b[k];
+    return `<tr><td>${n}</td><td>${f(b[k])}</td><td>${f(st[k])}</td><td class="d">${d<0?sg(Math.round(dv/10)*10,0)+" m":sg(dv,d)+(u?" "+u:"")}</td></tr>`}).join("")}</tbody></table>`}
+
+const SIM={};
+document.querySelectorAll("[data-sim]").forEach(sec=>{
+  const kind=sec.dataset.sim,rng=sec.querySelector(".sim-range"),out=sec.querySelector("output"),live=sec.querySelector("[data-live]");
+  const S=SIM[kind]={sec,kind,p:P0,zone:-1,cmp:false,pending:true,raf:0};
+  function apply(){S.raf=0;if(!S.pending)return;S.pending=false;stage.setPreset&&stage.setPreset(kind,paramsAt(kind,S.p))} // modelo: no máximo 1 vez por quadro
+  S.set=(p,announce)=>{p=Math.max(0,Math.min(100,Math.round(p)));S.p=p;const z=zoneOf(p);
+    rng.value=p;sec.style.setProperty("--v",p+"%");out.textContent=p+" %";rng.setAttribute("aria-valuetext",p+" %, "+ZN[kind][z]);
+    if(z!==S.zone){S.zone=z;sec.dataset.zone=z;sec.querySelector(".sim-pill .zn").textContent=ZN[kind][z];
+      sec.querySelectorAll(".sim-zones button").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.z===z)));
+      sec.querySelector(".sim-story .ico").dataset.ico=z;sec.querySelector(".sim-story .h span").textContent=HEAD[kind][z];
+      stage.setAccent&&stage.setAccent(kind,cssVar(ACC[z])||"#1462CF");if(announce)live.textContent=ZN[kind][z]+". "+HEAD[kind][z]+"."}
+    S.pending=true;if(!S.raf)S.raf=requestAnimationFrame(apply)};
+  rng.addEventListener("input",()=>S.set(+rng.value,true));
+  sec.querySelectorAll(".sim-step").forEach(b=>b.addEventListener("click",()=>S.set(S.p+ +b.dataset.d,true)));
+  sec.querySelectorAll(".sim-zones button").forEach(b=>b.addEventListener("click",()=>S.set([15,50,85][+b.dataset.z],true)));
+  sec.querySelector(".sim-reset").addEventListener("click",()=>S.set(P0,true));
+  const cb=sec.querySelector(".sim-cmp");cb.addEventListener("click",()=>{S.cmp=!S.cmp;cb.setAttribute("aria-pressed",String(S.cmp));sec.classList.toggle("cmp",S.cmp);stage.setCompare&&stage.setCompare(kind,S.cmp);S.tick&&S.tick()});
+  S.tick=()=>{if(!stage.stats)return;const st=stage.stats(kind),b=stage.stats(kind,true);if(!st)return;
+    sec.querySelectorAll("dd[data-k]").forEach(dd=>{const k=dd.dataset.k;if(k in st)dd.textContent=FMT[k](st[k])});
+    const P=paramsAt(kind,S.p),p=sec.querySelector(".sim-story p"),tb=sec.querySelector(".sim-story table");
+    if(S.cmp){p.hidden=true;if(tb)tb.remove();p.insertAdjacentHTML("afterend",table(kind,st,b))}else{if(tb)tb.remove();p.hidden=false;p.textContent=story(kind,P,st,S.p!==P0?b:null)}
+    sec.querySelector(".clock").textContent="Hora simulada "+(kind==="posto"?hm(7,st.relogio):hm(17.5,st.relogio/60))+(stage.paused?" · pausado":"")};
+  S.set(P0,false);
+  stage.setBaseline&&stage.setBaseline(kind,paramsAt(kind,P0));
+});
+fetch("polis-sim-presets.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.transito&&j.posto){PRESETS=j;
+  for(const k in SIM){stage.setBaseline&&stage.setBaseline(k,paramsAt(k,P0));SIM[k].set(SIM[k].p,false)}}}).catch(()=>{});
+// narrativa e indicadores: 4 vezes por segundo, separados do arraste
+setInterval(()=>{const sec=slides[cur];if(sec&&sec.dataset.sim&&SIM[sec.dataset.sim])SIM[sec.dataset.sim].tick()},250);
 
 /* Player · #01 … #06 */
 let cur=0,busy=false;
@@ -286,4 +355,4 @@ addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,text
   else if((e.key===" "||e.key==="k")&&slides[cur].dataset.sim&&e.target===document.body&&stage.setPaused){stage.setPaused(!stage.paused);e.preventDefault()}});
 {const i=fromHash();if(slides[i].dataset.scene)stage.snap(slides[i].dataset.scene);show(i)}
 if(cur===0)logo.play();
-</script><nav id="wsnav" aria-label="Área de trabalho POLIS" style="position:fixed;left:8px;top:8px;z-index:99999;display:flex;gap:2px;font:600 13px/1 Helvetica,Arial,sans-serif;background:#000;box-shadow:0 2px 8px rgba(0,0,0,.35)"><a href="../" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;">Área de trabalho</a><a href="../insumo-a/" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;">Insumo A</a><a href="../insumo-b/" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;">Insumo B</a><a href="../projeto3/#01" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;background:#2767DB;" aria-current="page">Projeto 3</a></nav></body></html>
+</script></body></html>

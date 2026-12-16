@@ -79,24 +79,29 @@ Teste: `PolisStage` expõe `stage.check()` (≤ 1 = dentro do domo).
 
 ```mermaid
 flowchart LR
-  K[Card verde / amarelo / vermelho] --> J[polis-sim-presets.json<br/>valor · unidade · fonte]
-  J --> M1[TrafficSim<br/>IDM + MOBIL + obra + cruzamentos]
-  J --> M2[ClinicSim<br/>eventos discretos, 3 etapas]
-  M1 --> V[Maquete 3D<br/>polis-santos.js]
-  M2 --> V
-  M1 --> I[Indicadores]
-  M2 --> I
+  U[Controle deslizante<br/>pressão 0–100 %] -->|1 vez por quadro| J[Parâmetros interpolados<br/>polis-sim-presets.json]
+  J --> M1[TrafficSim<br/>IDM + MOBIL + obra]
+  J --> M2[ClinicSim<br/>eventos discretos]
+  B[Situação inicial 15 %<br/>roda em paralelo] --> C[Comparar]
+  M1 & M2 --> V[Maquete 3D + câmera de destaque]
+  M1 & M2 -->|4 Hz| N[Narrativa causal + indicadores]
+  M1 & M2 --> C
 ```
 
 | Regra | Como é cumprida |
 |---|---|
-| Cenas 3a–3e do Insumo B → 3 slides | 12 maquete isométrica · 13 orla no pico com obra · 14 posto de saúde em corte |
-| Card aciona preset, não só cor | `stage.setPreset(kind, parametros)` muda o modelo; a cena e os números vêm do modelo |
-| Trânsito (FHWA) | Entrada Poisson pela demanda, IDM (distância de segurança), troca de faixa MOBIL, faixa fechada e velocidade reduzida na obra, manobras da obra, fila nos cruzamentos. Fila = trecho a montante com v < 40 % da desejada (mesma regra pinta o carro com o acento) |
-| Posto (DES) | Chegadas Poisson, serviço Gama (cv configurável), recepção → triagem → consulta com c servidores |
-| Fonte do dado | Cada parâmetro tem `fonte`: dado real · estimativa · hipótese de demonstração. Hoje: todos hipótese/estimativa → aviso "Não é previsão para Santos" |
-| Domo nunca corta | Fora da caixa de foco da cena, ladrilhos e prédios encolhem até sumir; o enquadramento usa só o que fica visível |
-| Sem controles técnicos | Só os 3 cards. Espaço pausa a simulação (atalho). Relógio: "Hora simulada" |
+| Interação principal | Um controle deslizante (toque, mouse e teclado), com − / +, Redefinir e 3 zonas: verde 0–33 %, amarelo 34–66 %, vermelho 67–100 %. Os rótulos das zonas levam ao centro da zona |
+| Parâmetros | Âncoras: verde 0 %, amarelo 50 %, vermelho 100 %. Valores contínuos são interpolados; inteiros (faixa fechada, guichês, equipe) seguem a zona |
+| Cor nunca sozinha | Cada zona tem rótulo e ícone (✓, triângulo, octógono); o destaque muda junto na interface e na cena |
+| Narrativa causal | O texto diz a causa (obra, demanda, equipe), o efeito (fila, cruzamentos alcançados, limite da unidade) e a consequência (tempo, espera, diferença frente ao início) |
+| Arraste sem travar | A interface responde a cada movimento; o modelo recebe os parâmetros no máximo 1 vez por quadro; texto e números atualizam 4 vezes por segundo |
+| Comparar | "Comparar com situação inicial": tabela Inicial · Atual · Diferença e, no trânsito, a fila inicial em cinza ao lado da atual |
+| Câmera de destaque | Trânsito: com fila, a câmera se aproxima da obra e acompanha a fila. Posto: fila curta mostra o interior de perto; fila na calçada abre o quadro |
+| Trânsito (FHWA) | Entrada Poisson, IDM, troca de faixa MOBIL, faixa fechada e velocidade reduzida, manobras da obra, fila nos cruzamentos. Fila = trecho com v < 40 % da desejada |
+| Posto (DES) | Chegadas Poisson, serviço Gama, recepção → triagem → consulta com c servidores |
+| Fonte do dado | Cada parâmetro tem `fonte`. Hoje todos são hipótese ou estimativa, daí o aviso "Não é previsão validada para Santos" |
+| Domo nunca corta | Fora da caixa de foco, ladrilhos e prédios encolhem até sumir; o enquadramento usa só o que fica visível |
+| Apresentação limpa | Sem a barra da área de trabalho no Projeto 3 |
 
 Teste de modelo (node): verde sem fila; vermelho com fila > 1 km e 3 cruzamentos bloqueados em 15 min; vermelho → verde libera a fila aos poucos; posto verde estável, vermelho com 46 aguardando em 4 h.
 

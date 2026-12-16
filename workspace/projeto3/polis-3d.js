@@ -199,6 +199,7 @@
       const red = reduced(), kk = red ? 1 : 1 - Math.exp(-dt * 2.4), kc = red ? 1 : 1 - Math.exp(-dt * 1.7);
       lerpObj(cur.cam, tgt.cam, kc);
       lerpObj(cur.rings, tgt.rings, kk); lerpObj(cur.core, tgt.core, kk); lerpObj(cur.nodes, tgt.nodes, kk);
+      if (san && SAN.CAM[st.id]) san.autoFocus(st.id, tgt.city); // destaque: aproximação conforme o resultado
       lerpObj(cur.city, tgt.city, kk * .8); lerpObj(cur.ch, tgt.ch, kk * .8); lerpObj(cur.pent, tgt.pent, red ? 1 : 1 - Math.exp(-dt * 3.2));
       cur.conn += (tgt.conn - cur.conn) * kk; cur.fit += (tgt.fit - cur.fit) * kc;
       gg.pent.visible = cur.pent.op > .004; gg.pent.material.opacity = cur.pent.op; gg.pent.scale.setScalar(cur.pent.s);
@@ -283,7 +284,9 @@
       setAccent(kind, hex) { san && san.setAccent(kind, hex); },
       setPaused(v) { san && san.setPaused(v); },
       get paused() { return !!(san && san.paused); },
-      stats(kind) { return san ? san.stats(kind) : null; },
+      stats(kind, base) { return san ? san.stats(kind, base) : null; },
+      setBaseline(kind, params) { san && san.setBaseline(kind, params); },
+      setCompare(kind, v) { san && san.setCompare(kind, v); },
       get sims() { return san ? san.sims : null; }, // teste
       // Teste: pior valor da elipse do domo para os pontos visíveis, com a câmera atual (≤ 1 = dentro)
       // Teste com a câmera real: pior ponto visível no domo (≤ 1 = dentro; base em y 880)
