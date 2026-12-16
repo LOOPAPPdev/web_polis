@@ -23,6 +23,10 @@
   --polis-gray-200:#E6E7EA;   /* borda leve */
   --polis-gray-100:#F2F3F5;   /* superfície */
 
+  /* Cor — volumes 3D (palco, slides 02–05) */
+  --polis-3d-mass:#33496F;    /* cadeiras e tribuna (sombreadas pela luz) */
+  --polis-3d-faint:#9AA0A8;   /* anéis externos, decorativos */
+
   /* Opacidade das faixas do lockup */
   --polis-blue-alpha:.9;
   --polis-navy-alpha:.92;

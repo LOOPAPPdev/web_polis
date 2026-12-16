@@ -59,15 +59,15 @@
   function svgMarkup(u) {
     const clip = id => `<clipPath id="${u}-${id}" clipPathUnits="userSpaceOnUse"><rect data-k="${id}" x="0" y="0" width="0" height="900"></rect></clipPath>`;
     const T = 'fill="#FFFFFF" style="fill:var(--polis-white);font-family:var(--polis-font-display)"';
-    return `<svg viewBox="0 0 1776 900" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" role="img" aria-label="POLIS — Inteligência Legislativa Global" style="display:block;overflow:visible">
+    return `<svg viewBox="0 0 1776 900" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" role="img" aria-label="POLIS — Inteligência Sistêmica Legislativa" style="display:block;overflow:visible">
 <defs>${['red', 'blue', 'navy', 'tp', 'ti', 'tg'].map(clip).join('')}</defs>
 <g clip-path="url(#${u}-red)"><rect x="530" y="528" width="1198" height="138" style="fill:var(--polis-red)"></rect></g>
 <g data-k="sym"><path data-k="p" style="fill:var(--polis-ink)" fill-rule="evenodd"></path></g>
 <g clip-path="url(#${u}-blue)"><rect x="47" y="178" width="1221" height="152" style="fill:var(--polis-blue);fill-opacity:var(--polis-blue-alpha)"></rect></g>
 <g clip-path="url(#${u}-navy)"><rect x="145" y="360" width="1583" height="140" style="fill:var(--polis-navy);fill-opacity:var(--polis-navy-alpha)"></rect></g>
-<g clip-path="url(#${u}-tp)"><text data-k="xp" x="178" y="318" ${T} font-weight="800" font-size="176" textLength="552" lengthAdjust="spacing">POLIS</text></g>
-<g clip-path="url(#${u}-ti)"><text data-k="xi" x="200" y="465" ${T} font-weight="700" font-size="92" textLength="1480" lengthAdjust="spacing">INTELIGÊNCIA | LEGISLATIVA</text></g>
-<g clip-path="url(#${u}-tg)"><text data-k="xg" x="1060" y="645" ${T} font-weight="800" font-size="132" textLength="605" lengthAdjust="spacing">GLOBAL</text></g>
+<g clip-path="url(#${u}-tp)"><text data-k="xp" x="96" y="308" ${T} font-weight="800" font-size="128" textLength="1124" lengthAdjust="spacing">INTELIGÊNCIA</text></g>
+<g clip-path="url(#${u}-ti)"><text data-k="xi" x="200" y="472" ${T} font-weight="800" font-size="112" textLength="840" lengthAdjust="spacing">SISTÊMICA</text></g>
+<g clip-path="url(#${u}-tg)"><text data-k="xg" x="598" y="642" ${T} font-weight="800" font-size="112" textLength="1066" lengthAdjust="spacing">LEGISLATIVA</text></g>
 </svg>`;
   }
 
@@ -117,10 +117,10 @@
       bar(el.blue, 47, 1268, bBlue);
       bar(el.navy, 145, 1728, bNavy);
       bar(el.red, 530, 1728, bRed);
-      el.tp.setAttribute('x', (748 - 590 * tP).toFixed(2)); el.tp.setAttribute('width', (590 * tP).toFixed(2));
+      bar(el.tp, 60, 1250, tP);
       el.xp.setAttribute('transform', `translate(${(36 * (1 - tP)).toFixed(2)} 0)`);
       bar(el.ti, 180, 1700, tI);
-      el.tg.setAttribute('x', '1040'); el.tg.setAttribute('width', (660 * tG).toFixed(2));
+      bar(el.tg, 560, 1700, tG);
       el.xg.setAttribute('transform', `translate(${(-36 * (1 - tG)).toFixed(2)} 0)`);
       opt.onTick && opt.onTick(t, DUR, playing && !isReduced());
     }
@@ -142,7 +142,7 @@
     io.observe(host);
 
     // Ajuste ótico do texto à largura das faixas, após carregar a fonte
-    const fit = () => [['xp', 196], ['xi', 104], ['xg', 146]].forEach(([k, maxFs]) => {
+    const fit = () => [['xp', 132], ['xi', 118], ['xg', 118]].forEach(([k, maxFs]) => {
       const x = q(k), target = +x.getAttribute('textLength'), fs = +x.getAttribute('font-size');
       x.removeAttribute('textLength');
       const w = x.getComputedTextLength();
