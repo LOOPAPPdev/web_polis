@@ -24,7 +24,8 @@
   --polis-gray-100:#F2F3F5;   /* superfície */
 
   /* Cor — volumes 3D (palco, slides 02–05) */
-  --polis-3d-mass:#33496F;    /* cadeiras e tribuna (sombreadas pela luz) */
+  --polis-3d-mass:#33496F;    /* cadeiras, tribuna, prédios da orla */
+  --polis-3d-mass-2:#1E2D4C;  /* prédios da cidade */
   --polis-3d-faint:#9AA0A8;   /* anéis externos, decorativos */
 
   /* Opacidade das faixas do lockup */

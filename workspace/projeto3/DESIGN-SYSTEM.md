@@ -48,17 +48,27 @@ flowchart LR
 | Insumo B · 3D | fundo `#05070D`, névoa escura | `--polis-white`, névoa branca |
 | Insumo B · 3D | anéis `#EC3013 #DCE7F8 #4A9BEA #2F6FDB #B8C2D1 #52627A` | red, ink, blue, navy, gray-700, 3d-faint |
 | Insumo B · 3D | telão `#0B1F4B`, moldura `#B8C2D1` | navy, gray-700 |
+| Insumo B · 3D | nós `#DCE7F8`, carros claros, chão `#0A101D` | ink, ink, gray-200 |
+| Insumo B · 3D | prédios `#1E2D4C` `#33496F`, mar `#12306A` | 3d-mass-2, 3d-mass, navy |
 
 ## Sequência dos slides
 
 ```mermaid
 flowchart LR
-  S1[01 Abertura<br/>P + INTELIGÊNCIA / SISTÊMICA / LEGISLATIVA] -->|logo termina no pentágono| S2[02 Pentágono em anéis<br/>Insumo B 4a]
-  S2 --> S3[03 Plenário<br/>6a] --> S4[04 Pedido de palavra<br/>6b] --> S5[05 Telão<br/>6c] --> S6[06 Composição dos insumos]
+  S1[01 Abertura<br/>P + INTELIGÊNCIA / SISTÊMICA / LEGISLATIVA] -->|logo termina no pentágono| S2[02–06<br/>1 Decisão]
+  S2 --> S3[07–11<br/>2 Complexidade] --> S4[12–16<br/>3 Cenários] --> S5[17–19<br/>4 Transformação]
+  S5 --> S6[20–26<br/>5 Produto] --> S7[27–29<br/>6 Plenário] --> S8[30–32<br/>7 Síntese] --> S9[33 Insumos]
 ```
 
-- Cena 3D: `polis-3d.js` (Three.js r128), importada do Insumo B **sem texto**. Mudam só o fundo (branco) e o lugar: palco em domo D-02, 1200×500 px em x 360, y 380, base em y 880.
-- 01 → 02 sem corte: o logo avança até o pentágono; o palco começa no mesmo pentágono, na mesma posição e tamanho, e o divide em anéis.
+| Regra | Como é cumprida |
+|---|---|
+| Importar 100% das cenas do Insumo B | `scripts/build_projeto3_cenas.py` copia constantes, formas e `cfg()` dos 31 passos, sem alteração → `insumo-b-cenas.js` |
+| Nenhum texto nem painel | Rótulos 3D, títulos, cartões, celular com telas e controles não são importados; só ids |
+| Fundo branco | Fundo e névoa brancos; cores pelo adaptador Insumo B 3D |
+| O domo nunca corta | A cada quadro, a câmera mantém o ângulo do Insumo B e ajusta distância e centro para todo ponto visível caber na meia elipse 1200×500 (base y 880). Medido: pior ponto 0,81 de 1,0 nos 31 passos e nas transições |
+| 01 → 02 sem corte | O logo avança até o pentágono; o palco começa no mesmo pentágono e o divide nos anéis de 1a |
+
+Teste: `PolisStage` expõe `stage.check()` (≤ 1 = dentro do domo).
 
 ## Animação do logo (7,4 s, loop)
 
