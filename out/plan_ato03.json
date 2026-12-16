@@ -1,0 +1,150 @@
+{
+  "ato": "ATO 03",
+  "cenas": [
+    "POLIS-A3-S01",
+    "POLIS-A3-S01b",
+    "POLIS-A3-S02"
+  ],
+  "n_clicks": 11,
+  "drum": {
+    "faces": 3,
+    "step_deg": 120.0,
+    "face_width_px": 1120,
+    "radius_px": 323.3
+  },
+  "clicks": [
+    {
+      "click": "49",
+      "scene_id": "POLIS-A3-S01",
+      "ordem": 14,
+      "cena_titulo": "Cidade 3D e participação social",
+      "acao": "cidade 3D + mapa de calor; no app do cidadão, a pauta compartilhada em linguagem simples",
+      "first_of_scene": true,
+      "face": 0,
+      "transition": "entrada",
+      "status_evidencia": "A VALIDAR: referência OECD e benchmarks. Limiar '100+ ocorrências' = exemplo do briefing, não parâmetro validado.",
+      "pending": true
+    },
+    {
+      "click": "50",
+      "scene_id": "POLIS-A3-S01",
+      "ordem": 14,
+      "cena_titulo": "Cidade 3D e participação social",
+      "acao": "o cidadão escolhe template PASTEL (Social › Saúde), descreve 'filas no posto de saúde' e anexa foto, áudio ou vídeo",
+      "first_of_scene": false,
+      "face": 0,
+      "transition": "intra",
+      "status_evidencia": "A VALIDAR: referência OECD e benchmarks. Limiar '100+ ocorrências' = exemplo do briefing, não parâmetro validado.",
+      "pending": true
+    },
+    {
+      "click": "51",
+      "scene_id": "POLIS-A3-S01",
+      "ordem": 14,
+      "cena_titulo": "Cidade 3D e participação social",
+      "acao": "funil de pressão: agentes normalizam os relatos em tickets; gráfico de contagem por nível 1–5, escala até 100, séries A e B; ao passar o limiar [X], alerta no mapa",
+      "first_of_scene": false,
+      "face": 0,
+      "transition": "intra",
+      "status_evidencia": "A VALIDAR: referência OECD e benchmarks. Limiar '100+ ocorrências' = exemplo do briefing, não parâmetro validado.",
+      "pending": true
+    },
+    {
+      "click": "52",
+      "scene_id": "POLIS-A3-S01",
+      "ordem": 14,
+      "cena_titulo": "Cidade 3D e participação social",
+      "acao": "Data Intelligence: a ocorrência torna-se pauta (Pauta Câmara)",
+      "first_of_scene": false,
+      "face": 0,
+      "transition": "intra",
+      "status_evidencia": "A VALIDAR: referência OECD e benchmarks. Limiar '100+ ocorrências' = exemplo do briefing, não parâmetro validado.",
+      "pending": true
+    },
+    {
+      "click": "53",
+      "scene_id": "POLIS-A3-S01b",
+      "ordem": 15,
+      "cena_titulo": "Painéis e pergunta central",
+      "acao": "Prefeitura: Insights Structure (ocorrências por bairro, horário e nível)",
+      "first_of_scene": true,
+      "face": 1,
+      "transition": "roleta",
+      "status_evidencia": "Cena de uso proposto; números do painel = DADOS DEMONSTRATIVOS.",
+      "pending": true
+    },
+    {
+      "click": "54",
+      "scene_id": "POLIS-A3-S01b",
+      "ordem": 15,
+      "cena_titulo": "Painéis e pergunta central",
+      "acao": "Parlamentares: painel com 4 blocos (100+ ocorrências de saúde, filas-tempo, bairros-horários, wicked problem)",
+      "first_of_scene": false,
+      "face": 1,
+      "transition": "intra",
+      "status_evidencia": "Cena de uso proposto; números do painel = DADOS DEMONSTRATIVOS.",
+      "pending": true
+    },
+    {
+      "click": "55",
+      "scene_id": "POLIS-A3-S01b",
+      "ordem": 15,
+      "cena_titulo": "Painéis e pergunta central",
+      "acao": "influência da população: a pergunta 'Como resolver o problema de filas na saúde?' entra na Pauta Câmara e aciona o Agent (retorno ao A2-S07)",
+      "first_of_scene": false,
+      "face": 1,
+      "transition": "intra",
+      "status_evidencia": "Cena de uso proposto; números do painel = DADOS DEMONSTRATIVOS.",
+      "pending": true
+    },
+    {
+      "click": "56",
+      "scene_id": "POLIS-A3-S02",
+      "ordem": 16,
+      "cena_titulo": "Cards de benefícios e assinatura",
+      "acao": "cards 1–4 (inteligência e análise)",
+      "first_of_scene": true,
+      "face": 2,
+      "transition": "roleta",
+      "status_evidencia": "A VALIDAR: título exato e URL de cada referência. Exemplos dos cards são aplicações propostas, não resultados implementados (nota do INSUME).",
+      "pending": true
+    },
+    {
+      "click": "57",
+      "scene_id": "POLIS-A3-S02",
+      "ordem": 16,
+      "cena_titulo": "Cards de benefícios e assinatura",
+      "acao": "cards 5–6 (deliberação)",
+      "first_of_scene": false,
+      "face": 2,
+      "transition": "intra",
+      "status_evidencia": "A VALIDAR: título exato e URL de cada referência. Exemplos dos cards são aplicações propostas, não resultados implementados (nota do INSUME).",
+      "pending": true
+    },
+    {
+      "click": "58",
+      "scene_id": "POLIS-A3-S02",
+      "ordem": 16,
+      "cena_titulo": "Cards de benefícios e assinatura",
+      "acao": "cards 7–8 (intervenção)",
+      "first_of_scene": false,
+      "face": 2,
+      "transition": "intra",
+      "status_evidencia": "A VALIDAR: título exato e URL de cada referência. Exemplos dos cards são aplicações propostas, não resultados implementados (nota do INSUME).",
+      "pending": true
+    },
+    {
+      "click": "59",
+      "scene_id": "POLIS-A3-S02",
+      "ordem": 16,
+      "cena_titulo": "Cards de benefícios e assinatura",
+      "acao": "os 8 cards convergem no pentágono e viram o P de POLIS",
+      "first_of_scene": false,
+      "face": 2,
+      "transition": "intra",
+      "status_evidencia": "A VALIDAR: título exato e URL de cada referência. Exemplos dos cards são aplicações propostas, não resultados implementados (nota do INSUME).",
+      "pending": true
+    }
+  ],
+  "errors": []
+}

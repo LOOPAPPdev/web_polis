@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>POLIS — apresentação · ATO 01 e ATO 02</title>
+<title>POLIS — apresentação · ATOS 01 a 03</title>
 <style>
 :root{--k:#000;--g:#6B6B73;--b:#2767DB;--gr:#17703F;--o:#B45309;--w:#fff}
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ html,body{margin:0;height:100%;background:#18181B;overflow:hidden;font-family:"H
 </head>
 <body>
 <div class="viewport">
-<div class="slide" id="slide" role="region" aria-roledescription="slide" aria-label="POLIS ATO 01 e ATO 02">
+<div class="slide" id="slide" role="region" aria-roledescription="slide" aria-label="POLIS ATO 01 a ATO 03">
   <div class="baseline" aria-hidden="true"></div>
   <div class="dome-window" aria-hidden="true">
     <div class="drum" id="drum">
@@ -173,6 +173,10 @@ html,body{margin:0;height:100%;background:#18181B;overflow:hidden;font-family:"H
 <div class="face" data-scene="POLIS-A2-S06"><svg viewBox="0 0 1120 460" id="a2s6"></svg></div>
 <div class="face" data-scene="POLIS-A2-S07"><svg viewBox="0 0 1120 460" id="a2s7"></svg></div>
 <div class="face" data-scene="POLIS-A2-S08"><svg viewBox="0 0 1120 460" id="a2s8"></svg></div>
+<!-- ============ ATO 03 ============ -->
+<div class="face" data-scene="POLIS-A3-S01"><svg viewBox="0 0 1120 460" id="a3s1"></svg></div>
+<div class="face" data-scene="POLIS-A3-S01b"><svg viewBox="0 0 1120 460" id="a3s2"></svg></div>
+<div class="face" data-scene="POLIS-A3-S02"><svg viewBox="0 0 1120 460" id="a3s3"></svg></div>
     </div>
   </div>
 
@@ -209,6 +213,7 @@ html,body{margin:0;height:100%;background:#18181B;overflow:hidden;font-family:"H
 <script>
 "use strict";
 const FRAMES = /*__FRAMES__*/[];
+const CARDS = /*__CARDS__*/[];   // aba Cards da planilha v2
 const NS = "http://www.w3.org/2000/svg";
 const $ = s => document.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -745,8 +750,177 @@ const B8 = {
   ]
 };
 
+/* ======================= ATO 03 ======================= */
+/* A3-S01 · cidade 3D isométrica e participação (câmera: isométrico 3/4, dolly pelo bairro) */
+const ISO = (i, j) => [470 + (i - j) * 44, 160 + (i + j) * 22];
+function isoBlock(x, y, h, act) {
+  const top = `${x},${y - h - 22} ${x + 44},${y - h} ${x},${y - h + 22} ${x - 44},${y - h}`;
+  return `<polygon points="${x - 44},${y - h} ${x},${y - h + 22} ${x},${y + 22} ${x - 44},${y}" fill="${act ? "#000" : "#6B6B73"}" stroke="#000" stroke-width="1.5"/>` +
+    `<polygon points="${x},${y - h + 22} ${x + 44},${y - h} ${x + 44},${y} ${x},${y + 22}" fill="url(#lv0)" stroke="#000" stroke-width="1.5"/>` +
+    `<polygon points="${top}" fill="#fff" stroke="#000" stroke-width="${act ? 3 : 1.5}"/>`;
+}
+const HOT = [3, 2];
+const D1 = {
+  pulse: null,
+  build() {
+    const r = rng(5); let city = "";
+    const cells = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) cells.push([i, j]);
+    cells.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]).forEach(([i, j]) => {
+      const [x, y] = ISO(i, j), act = i === HOT[0] && j === HOT[1], h = act ? 40 : 10 + Math.floor(r() * 26);
+      city += `<g class="blk${act ? " hot" : ""}" data-x="${x}" data-y="${y + 22}">${isoBlock(x, y, h, act)}</g>`; });
+    const [hx, hy] = ISO(...HOT), shapes = ['<circle r="5"/>', '<rect x="-5" y="-5" width="10" height="10"/>', '<path d="M0 -6 L6 5 L-6 5Z"/>'], cols = ["#2767DB", "#17703F", "#B45309"];
+    let dots = ""; for (let k = 0; k < 22; k++) { const a = r() * 6.28, d = 14 + r() * 60;
+      dots += `<g class="dot" fill="${cols[k % 3]}" transform="translate(${f1(hx + Math.cos(a) * d)} ${f1(hy - 30 + Math.sin(a) * d * .5)})">${shapes[k % 3]}</g>`; }
+    const app = `<rect x="880" y="220" width="100" height="180" rx="14" fill="#fff" stroke="#000" stroke-width="4"/>
+      <g id="d1simple"><rect x="892" y="246" width="76" height="56" fill="#fff" stroke="#000" stroke-width="2"/>${[0, 1, 2].map(i => `<rect x="900" y="${256 + i * 13}" width="${56 - i * 10}" height="4" fill="#000"/>`).join("")}</g>
+      <g id="d1tpl" opacity="0">${["#2767DB", "url(#hatchB)", "url(#dotC)", "#000", "#6B6B73"].map((c, i) => `<circle cx="${894 + i * 18}" cy="246" r="7" fill="${c}" stroke="#000" stroke-width="1.5"/>`).join("")}
+        <circle id="d1ring" cx="912" cy="246" r="11" fill="none" stroke="#000" stroke-width="3" opacity="0"/>
+        <g id="d1sub" opacity="0"><circle cx="912" cy="270" r="8" fill="#000"/><path d="M912 265 v10 M907 270 h10" stroke="#fff" stroke-width="2.5"/></g>
+        <g id="d1txt" opacity="0">${[0, 1, 2].map(i => `<rect x="890" y="${288 + i * 10}" width="${70 - i * 16}" height="4" fill="#000"/>`).join("")}</g>
+        <g id="d1att" opacity="0" fill="none" stroke="#000" stroke-width="2"><rect x="890" y="340" width="18" height="13" rx="2"/><circle cx="899" cy="346.5" r="3.5"/><rect x="922" y="337" width="8" height="12" rx="4"/><path d="M918 347 a8 8 0 0 0 16 0 M926 355 v4"/><rect x="946" y="338" width="20" height="16"/><path d="M950 338 v16 M962 338 v16"/></g></g>`;
+    let tk = ""; for (let k = 0; k < 6; k++) tk += `<g class="tk" opacity="0"><rect x="-22" y="-14" width="44" height="28" fill="#fff" stroke="#000" stroke-width="2"/><rect x="-16" y="-8" width="24" height="3" fill="#000"/><rect x="-16" y="-1" width="30" height="3" fill="#000"/><rect x="-16" y="6" width="18" height="3" fill="#000"/></g>`;
+    let rep = ""; for (let k = 0; k < 7; k++) rep += `<path class="rp" opacity="0" d="M-10 -6 l12 -4 l9 7 l-3 10 l-13 2z" fill="#fff" stroke="#000" stroke-width="2" transform="translate(${640 + k * 34} 40)"/>`;
+    const lv = [[30, 22], [52, 40], [70, 58], [96, 74], [128, 100]];
+    const chart = '<path d="M880 440 V210 M880 440 H1040" fill="none" stroke="#000" stroke-width="2.5"/>' + lv.map(([a, b], i) => `<rect class="ba" x="${888 + i * 30}" y="${440 - a}" width="11" height="${a}" fill="#2767DB"/><rect class="bb" x="${900 + i * 30}" y="${440 - b}" width="11" height="${b}" fill="url(#hatchB)" stroke="#17703F" stroke-width="1"/>`).join("") +
+      '<line x1="876" y1="330" x2="1044" y2="330" stroke="#000" stroke-width="2.5" stroke-dasharray="8 5"/><text class="tag-g" x="1040" y="322" text-anchor="end">limiar [X]</text>';
+    SV("a3s1").innerHTML = `<g id="d1city">${city}<g id="d1heat" opacity="0" fill="none"><ellipse cx="${hx}" cy="${hy - 26}" rx="80" ry="40" stroke="#B45309" stroke-width="2" stroke-dasharray="4 4"/><ellipse cx="${hx}" cy="${hy - 26}" rx="54" ry="27" stroke="#17703F" stroke-width="2.5"/><ellipse cx="${hx}" cy="${hy - 26}" rx="28" ry="14" fill="url(#hBl)" stroke="#2767DB" stroke-width="3"/></g>${dots}
+        <ellipse id="d1alert" cx="${hx}" cy="${hy - 26}" rx="60" ry="30" fill="none" stroke="#000" stroke-width="4" opacity="0"/></g>
+      <circle id="d1globe" cx="${hx}" cy="20" r="34" fill="#fff" stroke="#000" stroke-width="4"/>
+      <g id="d1app">${app}</g>
+      <g id="d1fun" opacity="0"><path d="M600 140 L860 140 L760 262 L760 300 L700 300 L700 262 Z" fill="#fff" stroke="#000" stroke-width="3"/>${rep}${tk}${chart}</g>
+      <g id="d1loop" opacity="0"><g transform="translate(200 330)"><circle cx="0" cy="-34" r="13" fill="#000"/><path d="M-22 10 c0 -32 44 -32 44 0z" fill="#000"/></g>
+        <g transform="translate(560 70)" fill="#fff" stroke="#000" stroke-width="3"><ellipse cx="0" cy="-16" rx="28" ry="9"/><path d="M-28 -16 v32 a28 9 0 0 0 56 0 v-32"/></g>
+        <g transform="translate(920 330)" fill="none" stroke="#000" stroke-width="3">${PIC.gov.replace('<path', '<path transform="scale(2)"')}</g>
+        <g fill="none" stroke="#000" stroke-width="4">${ARW(240, 290, 520, 85, 10, 14)}${ARW(600, 85, 885, 290, 14, 10)}${ARW(880, 360, 245, 360, 10, 10)}</g></g>
+      <g id="d1doc" opacity="0"><rect x="490" y="255" width="140" height="190" fill="#fff" stroke="#000" stroke-width="4"/><path d="M600 255 l30 30 h-30z" fill="#000"/>${[0, 1, 2, 3, 4].map(i => `<rect x="510" y="${300 + i * 24}" width="${i ? 90 - (i % 2) * 20 : 60}" height="${i ? 4 : 8}" fill="#000"/>`).join("")}</g>`;
+    camReset("a3s1", { rotationX: 18 });   // isométrico 3/4
+    gsap.set("#d1city .blk", { scaleY: 0, transformOrigin: "50% 100%" }); gsap.set("#d1city .dot", { opacity: 0, scale: 0, transformOrigin: "50% 50%" });
+    gsap.set("#d1app", { opacity: 0, scale: 1, svgOrigin: "930 400" }); gsap.set("#a3s1 .tk", { x: 730, y: 300 });
+  },
+  steps: [
+    () => { const tl = gsap.timeline().to("#d1globe", { attr: { cy: ISO(...HOT)[1] - 40, r: 4 }, duration: .8, ease: "power2.in" }, 0).to("#d1globe", { opacity: 0, duration: .15 }, .75)   // o globo desce até a cidade
+        .to("#d1city .blk", { scaleY: 1, duration: .45, stagger: .015, ease: "back.out(1.4)" }, .6)
+        .fromTo(CAM("a3s1"), { scale: .85 }, { scale: 1.12, transformOrigin: `${ISO(...HOT)[0]}px ${ISO(...HOT)[1]}px`, duration: 1.6, ease: "power2.inOut", immediateRender: false }, .6)   // dolly pelo bairro
+        .to("#d1city .dot", { opacity: 1, scale: 1, duration: .25, stagger: .05, ease: "back.out(2)" }, 1.4).to("#d1heat", { opacity: 1, duration: .5 }, 2.2)
+        .to(CAM("a3s1"), { scale: 1, duration: .8, ease: "power2.inOut" }, 2.4).to("#d1app", { opacity: 1, duration: .4 }, 2.6);
+      tl.add(() => { D1.pulse = loop(gsap.to("#d1city .hot", { scaleY: 1.9, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1 })); }, 1.2);   // o volume do bairro cresce e diminui
+      return tl; },
+    () => gsap.timeline().to("#d1city", { opacity: .45, duration: .4 }, 0).to("#d1app", { scale: 1.6, duration: .7, ease: "power3.inOut" }, 0)
+      .to("#d1simple", { opacity: 0, duration: .2 }, .3).to("#d1tpl", { opacity: 1, duration: .3 }, .4).to("#d1ring", { opacity: 1, duration: .2 }, .8)
+      .to("#d1sub", { opacity: 1, duration: .25 }, 1).to("#d1txt", { opacity: 1, duration: .3 }, 1.2).to("#d1att", { opacity: 1, duration: .3 }, 1.4),
+    () => gsap.timeline().to("#d1app", { opacity: 0, scale: 1, duration: .4 }, 0).to("#d1city", { opacity: 1, scale: .62, x: -150, y: 60, svgOrigin: "470 300", duration: .7, ease: "power3.inOut" }, 0)
+      .to("#d1fun", { opacity: 1, duration: .3 }, .4).to("#a3s1 .rp", { opacity: 1, y: "+=110", duration: .6, stagger: .08, ease: "power2.in" }, .5).to("#a3s1 .rp", { opacity: 0, duration: .15, stagger: .08 }, 1)
+      .to("#a3s1 .tk", { opacity: 1, x: (i) => 760 + (i % 2) * 50, y: (i) => 330 + Math.floor(i / 2) * 34, duration: .45, stagger: .1, ease: "power2.out" }, 1.1)
+      .from("#a3s1 .ba, #a3s1 .bb", { scaleY: 0, transformOrigin: "50% 100%", duration: .6, stagger: .05 }, 1.3)
+      .fromTo("#d1alert", { opacity: 1, scale: .6, svgOrigin: `${ISO(...HOT)[0]} ${ISO(...HOT)[1] - 26}` }, { scale: 1.5, opacity: 0, duration: .8, ease: "power2.out" }, 2.1)   // o alerta pulsa 1 vez
+      .to("#d1alert", { opacity: 1, scale: 1, duration: .3 }, 2.9),
+    () => gsap.timeline().to("#d1fun .rp, #d1fun path, #d1fun rect.ba, #d1fun rect.bb, #d1fun line, #d1fun text", { opacity: .15, duration: .3 }, 0)
+      .to("#a3s1 .tk", { x: 560, y: 350, scale: .5, opacity: 0, duration: .5, stagger: .05, ease: "power2.in" }, .2).to("#d1city", { opacity: .3, duration: .4 }, 0)
+      .fromTo("#d1doc", { opacity: 0, scale: .4, svgOrigin: "560 445" }, { opacity: 1, scale: 1, duration: .5, ease: "back.out(1.4)" }, .7)
+      .to("#d1fun", { opacity: 0, duration: .3 }, .9).to("#d1loop", { opacity: 1, duration: .5 }, 1.1),
+  ]
+};
+
+/* A3-S01b · painéis Prefeitura | Parlamentares e pergunta central (câmera: frontal, zoom em cada painel) */
+const D1b = {
+  build() {
+    const bars = [140, 96, 120, 60, 150, 84].map((w, i) => `<rect x="180" y="${180 + i * 20}" width="${w}" height="10" fill="#17703F"/>`).join("");
+    let grid = ""; const r = rng(3); for (let c = 0; c < 7; c++) for (let w = 0; w < 4; w++) grid += `<rect x="${352 + c * 24}" y="${180 + w * 24}" width="20" height="20" fill="url(#hatchB)" stroke="#17703F" stroke-width="1" opacity="${f1(.25 + r() * .75)}"/>`;
+    const lvl = [0, 1, 2, 3, 4].map(i => `<rect x="${180 + i * 34}" y="${400 - i * 14}" width="26" height="${20 + i * 14}" fill="#fff" stroke="#17703F" stroke-width="2.5"/>`).join("");
+    const BLK = [
+      '<path d="M0 -26 v52 M-26 0 h52" stroke="#000" stroke-width="12"/>',
+      '<path d="M-50 30 H50 M-50 30 V-34" stroke="#000" stroke-width="3" fill="none"/><path d="M-44 22 C-20 18 0 4 20 -10 S40 -26 48 -30" stroke="#2767DB" stroke-width="5" fill="none"/>',
+      '<g stroke="#000" stroke-width="2.5" fill="#fff"><path d="M-50 -30 h34 v26 h-34z M-12 -30 h30 v40 h-30z M22 -30 h30 v22 h-30z M-50 0 h34 v30 h-34z M22 -4 h30 v34 h-30z M-12 14 h30 v16 h-30z"/></g><g fill="#2767DB"><circle cx="-33" cy="-17" r="5"/><circle cx="3" cy="-2" r="5"/><circle cx="37" cy="13" r="5"/></g>',
+      '<path d="M-40 10 C-30 -40 30 40 40 -10 C50 -40 -10 -40 -20 0 C-30 40 30 30 20 -20 C10 -50 -50 -10 -40 10Z" stroke="#000" stroke-width="3.5" fill="none"/>'];
+    const blocks = BLK.map((g, k) => { const x = 600 + (k % 2) * 180, y = 180 + Math.floor(k / 2) * 130; return `<g class="pb" data-k="${k}"><rect class="pbr" x="${x}" y="${y}" width="160" height="116" fill="#fff" stroke="#6B6B73" stroke-width="3"/><g class="pbg" opacity=".25" transform="translate(${x + 80} ${y + 58}) scale(.8)">${g}</g></g>`; }).join("");
+    let cnt = ""; for (let k = 0; k < 8; k++) cnt += `<rect class="cn8" x="730" y="${244 - k * 16}" width="22" height="12" fill="#000" opacity="0"/>`;
+    SV("a3s2").innerHTML = `<g id="q1heat"><ellipse cx="560" cy="290" rx="120" ry="60" fill="url(#hBl)" stroke="#2767DB" stroke-width="3"/></g>
+      <g id="q1L" class="pan"><rect x="160" y="140" width="380" height="300" fill="#fff" stroke="#17703F" stroke-width="4"/><rect x="160" y="140" width="380" height="24" fill="url(#hatchB)"/><g class="pc">${bars}${grid}${lvl}</g></g>
+      <g id="q1R" class="pan"><rect x="580" y="140" width="380" height="300" fill="#fff" stroke="#6B6B73" stroke-width="3" class="pr"/><rect class="pband" x="580" y="140" width="380" height="24" fill="#2767DB" opacity=".25"/>${blocks}</g>
+      <g id="q1robot" opacity="0" transform="translate(150 360)"><line x1="0" y1="-48" x2="0" y2="-34" stroke="#000" stroke-width="4"/><circle cx="0" cy="-50" r="5" fill="#000"/><rect x="-34" y="-34" width="68" height="64" rx="12" fill="#fff" stroke="#000" stroke-width="4"/><rect x="-18" y="-14" width="11" height="11" fill="#000"/><rect x="7" y="-14" width="11" height="11" fill="#000"/><rect x="-14" y="12" width="28" height="4" fill="#000"/><text class="tag-g" x="0" y="54" text-anchor="middle">Agente · ATO 02</text></g>
+      <g id="q1card" opacity="0"><rect x="500" y="300" width="120" height="150" fill="#fff" stroke="#000" stroke-width="4"/><path d="M592 300 l28 28 h-28z" fill="#000"/>${[0, 1, 2, 3].map(i => `<rect x="516" y="${338 + i * 22}" width="${i ? 76 - (i % 2) * 18 : 50}" height="${i ? 4 : 8}" fill="#000"/>`).join("")}</g>
+      <g id="q1ball" opacity="0"><path d="M410 150 h300 a18 18 0 0 1 18 18 v74 a18 18 0 0 1 -18 18 h-130 l-20 24 l-6 -24 h-144 a18 18 0 0 1 -18 -18 v-74 a18 18 0 0 1 18 -18z" fill="#fff" stroke="#000" stroke-width="4"/>
+        <text x="560" y="198" text-anchor="middle" style="font:700 20px 'Helvetica Neue',Arial,sans-serif">Como resolver o problema</text><text x="560" y="226" text-anchor="middle" style="font:700 20px 'Helvetica Neue',Arial,sans-serif">de filas na saúde?</text></g>
+      ${cnt}
+      <path id="q1ret" d="M500 400 C380 470 240 450 190 405" fill="none" stroke="#000" stroke-width="4" opacity="0"/><path id="q1reth" d="M204 392 L186 402 L204 414" fill="none" stroke="#000" stroke-width="4" opacity="0"/>`;
+    camReset("a3s2");
+    gsap.set("#q1L", { x: 210, scale: .3, opacity: 0, svgOrigin: "350 290" }); gsap.set("#q1R", { x: -210, scale: .3, opacity: 0, svgOrigin: "770 290" });
+    gsap.set("#q1ret", { strokeDasharray: 400, strokeDashoffset: 400 });
+  },
+  steps: [
+    () => gsap.timeline().to("#q1heat", { scale: 1.3, opacity: 0, svgOrigin: "560 290", duration: .5 }, 0)   // a mancha de calor se divide em 2 painéis
+      .to(["#q1L", "#q1R"], { x: 0, scale: 1, opacity: 1, duration: .8, ease: "power3.out" }, .2)
+      .to("#q1R", { opacity: .45, duration: .3 }, 1).to(CAM("a3s2"), { scale: 1.16, transformOrigin: "350px 290px", duration: .7, ease: "power2.inOut" }, 1),   // zoom no painel ativo
+    () => { const tl = gsap.timeline().to("#q1L", { opacity: .4, duration: .3 }, 0).to("#q1R", { opacity: 1, duration: .3 }, 0)
+        .to(CAM("a3s2"), { transformOrigin: "770px 290px", scale: 1.16, duration: .8, ease: "power2.inOut" }, 0)
+        .to("#q1R .pr", { attr: { stroke: "#2767DB", "stroke-width": 4 }, duration: .2 }, .2).to("#q1R .pband", { opacity: 1, duration: .3 }, .2);
+      [0, 1, 2, 3].forEach(k => tl.to(`#q1R .pb[data-k="${k}"] .pbr`, { attr: { stroke: "#2767DB", "stroke-width": 6 }, duration: .15 }, .6 + k * .45)
+        .to(`#q1R .pb[data-k="${k}"] .pbg`, { opacity: 1, duration: .2 }, .6 + k * .45)
+        .to(`#q1R .pb[data-k="${k}"] .pbr`, { attr: { stroke: "#000", "stroke-width": 3 }, duration: .15 }, 1 + k * .45));   // um bloco por vez
+      return tl; },
+    () => gsap.timeline().to(CAM("a3s2"), { scale: 1, duration: .6, ease: "power2.inOut" }, 0).to(["#q1L", "#q1R"], { opacity: .2, duration: .4 }, .2)
+      .fromTo("#q1ball", { opacity: 0, scale: .3, svgOrigin: "770 290" }, { opacity: 1, scale: 1, x: 0, duration: .7, ease: "power3.out" }, .3)   // a pergunta sobe do painel
+      .to("#a3s2 .cn8", { opacity: 1, duration: .12, stagger: .12 }, .8)   // o contador sobe sem piscar
+      .to("#q1card", { opacity: 1, duration: .3 }, 1.9).to("#q1ball", { scale: .3, svgOrigin: "560 300", y: 120, opacity: 0, duration: .5, ease: "power2.in" }, 2.1)
+      .to("#a3s2 .cn8", { opacity: .3, duration: .3 }, 2.3).to("#q1robot", { opacity: 1, duration: .3 }, 2.4)
+      .to(["#q1ret", "#q1reth"], { opacity: 1, duration: .1 }, 2.5).to("#q1ret", { strokeDashoffset: 0, duration: .6 }, 2.5),   // seta de retorno ao agente
+  ]
+};
+
+/* A3-S02 · oito entregas e assinatura (câmera: frontal, pull-out no fim) */
+const GBAND = ["#2767DB", "url(#hatchB)", "url(#dotC)"], GRP = k => k < 4 ? 0 : k < 6 ? 1 : 2;
+const CPIC = [
+  '<rect x="-14" y="-16" width="20" height="28" fill="none" stroke="#000" stroke-width="3"/><path d="M10 -14 h8 M10 -4 h8 M10 6 h8" stroke="#000" stroke-width="3"/>',
+  '<path d="M-16 14 V2 L0 -10 M0 -10 L16 2 V14 M0 -10 V-18" fill="none" stroke="#000" stroke-width="3"/><circle cx="-16" cy="14" r="4"/><circle cx="16" cy="14" r="4"/>',
+  '<path d="M-18 -6 C-8 -18 8 -18 18 -6 C8 6 -8 6 -18 -6Z" fill="none" stroke="#000" stroke-width="3"/><circle cx="0" cy="-6" r="4"/><path d="M-12 16 v-6 M-2 16 v-10 M8 16 v-4" stroke="#000" stroke-width="3"/>',
+  '<path d="M0 -18 v32 M-18 -10 h36" fill="none" stroke="#000" stroke-width="3"/><circle cx="-14" cy="6" r="7" fill="none" stroke="#000" stroke-width="3"/><circle cx="14" cy="6" r="7" fill="none" stroke="#000" stroke-width="3"/>',
+  '<path d="M0 -18 L16 -12 V0 C16 10 8 16 0 19 C-8 16 -16 10 -16 0 V-12Z" fill="none" stroke="#000" stroke-width="3"/><path d="M-7 0 l5 5 l9 -10" fill="none" stroke="#000" stroke-width="3"/>',
+  '<circle cx="-12" cy="-8" r="4"/><circle cx="0" cy="-12" r="4"/><circle cx="12" cy="-8" r="4"/><path d="M-18 8 c0 -10 12 -10 12 0 M-6 4 c0 -10 12 -10 12 0 M6 8 c0 -10 12 -10 12 0" fill="none" stroke="#000" stroke-width="3"/><circle cx="0" cy="16" r="3"/>',
+  '<circle r="16" fill="none" stroke="#000" stroke-width="3"/><circle r="8" fill="none" stroke="#000" stroke-width="3"/><path d="M18 -18 L2 -2 M10 -18 h8 v8" fill="none" stroke="#000" stroke-width="3"/>',
+  '<rect x="-18" y="-4" width="36" height="20" fill="none" stroke="#000" stroke-width="3"/><path d="M-8 -4 v-8 h16 v8 M-18 4 h36" fill="none" stroke="#000" stroke-width="3"/>'];
+function wrap(t, n) { const w = t.split(" "), L = [""]; w.forEach(x => { if ((L[L.length - 1] + " " + x).trim().length > n) L.push(x); else L[L.length - 1] = (L[L.length - 1] + " " + x).trim(); }); return L; }
+const PNT = (() => { const V = [0, 1, 2, 3, 4].map(k => P(560, 285, 150, 150, -90 + k * 72)); const out = [...V]; [[1, 2], [2, 3], [3, 4]].forEach(([a, b]) => out.push([(V[a][0] + V[b][0]) / 2, (V[a][1] + V[b][1]) / 2])); return out; })();
+const D2 = {
+  build() {
+    const cards = CARDS.map((c, k) => { const x = 100 + (k % 4) * 235, y = 146 + Math.floor(k / 4) * 152;
+      const t = wrap(c.title, 23).slice(0, 4).map((l, i) => `<tspan x="${x + 14}" dy="${i ? 16 : 0}">${l}</tspan>`).join("");
+      const ref = wrap(c.ref, 36).slice(0, 2).map((l, i) => `<tspan x="${x + 14}" dy="${i ? 12 : 0}">${l}</tspan>`).join("");
+      return `<g class="cd" data-k="${k}" data-cx="${x + 107}" data-cy="${y + 71}"><rect class="cr" x="${x}" y="${y}" width="215" height="142" fill="#fff" stroke="#6B6B73" stroke-width="2"/>
+        <rect class="cb" x="${x}" y="${y}" width="215" height="14" fill="${GBAND[GRP(k)]}" opacity="0"/>
+        <g class="ct" opacity="0"><text class="tag" x="${x + 14}" y="${y + 38}" style="font-size:18px">${k + 1}</text><text class="tag-g" x="${x + 34}" y="${y + 37}" style="font-size:11px">${c.status}</text><g transform="translate(${x + 190} ${y + 36}) scale(.75)">${CPIC[k]}</g>
+          <text x="${x + 14}" y="${y + 56}" style="font:700 14px 'Helvetica Neue',Arial,sans-serif;fill:#000">${t}</text>
+          <text class="tag-g" x="${x + 14}" y="${y + 120}" style="font-size:10.5px">${ref}</text><text class="tag-g" x="${x + 201}" y="${y + 40}" text-anchor="end" style="font-size:11px;display:none">${c.status}</text></g></g>`; }).join("");
+    SV("a3s3").innerHTML = `<g id="k2grid">${cards}</g>
+      <polygon id="k2pent" points="${PNT.slice(0, 5).map(p => p.map(f1).join(",")).join(" ")}" fill="none" stroke="#000" stroke-width="4" opacity="0"/>
+      <g id="k2logo" opacity="0"><rect x="500" y="235" width="120" height="120" fill="#fff" stroke="#6B6B73" stroke-width="2" stroke-dasharray="6 5"/><text class="tag-g" x="560" y="288" text-anchor="middle" style="font-size:13px">Logo POLIS</text><text class="tag-g" x="560" y="308" text-anchor="middle" style="font-size:13px">SVG oficial A INSERIR</text></g>
+      <text id="k2note" class="tag-g" x="560" y="452" text-anchor="middle" opacity="0" style="font-size:13px">Exemplos são aplicações propostas, não resultados implementados (INSUME).</text>`;
+    camReset("a3s3"); gsap.set("#k2pent", { strokeDasharray: 1000, strokeDashoffset: 1000 });
+    gsap.set("#k2grid .cd", { opacity: 0 });
+    gsap.set('#k2grid .cd[data-k="5"]', { x: 350 - 442, y: 290 - 367, scale: 1.7, svgOrigin: "442 367" }); gsap.set('#k2grid .cd[data-k="6"]', { x: 770 - 677, y: 290 - 367, scale: 1.7, svgOrigin: "677 367" });
+  },
+  on(ks, dimPrev) { const tl = gsap.timeline();
+    if (dimPrev) tl.to(dimPrev.map(k => `#k2grid .cd[data-k="${k}"] .cr`), { attr: { "stroke-width": 2 }, duration: .2 }, 0);
+    ks.forEach((k, j) => tl.to(`#k2grid .cd[data-k="${k}"] .cr`, { attr: { stroke: "#000", "stroke-width": 3 }, duration: .2 }, .1 + j * .15)
+      .to(`#k2grid .cd[data-k="${k}"] .cb`, { opacity: 1, duration: .25 }, .1 + j * .15).fromTo(`#k2grid .cd[data-k="${k}"] .ct`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .35 }, .15 + j * .15));
+    return tl; },
+  steps: [
+    () => gsap.timeline().to("#k2grid .cd", { opacity: 1, duration: .3, stagger: .04 }, 0)
+      .to('#k2grid .cd[data-k="5"], #k2grid .cd[data-k="6"]', { x: 0, y: 0, scale: 1, duration: .8, ease: "power3.inOut" }, 0)   // os painéis viram os cards 6 e 7
+      .add(D2.on([0, 1, 2, 3]), .7).to("#k2note", { opacity: 1, duration: .3 }, 1),
+    () => D2.on([4, 5], [0, 1, 2, 3]),
+    () => D2.on([6, 7]),
+    () => { const tl = gsap.timeline().to("#k2grid .ct, #k2grid .cb, #k2note", { opacity: 0, duration: .25 }, 0);
+      $$("#k2grid .cd").forEach((g, k) => { const cx = +g.dataset.cx, cy = +g.dataset.cy;
+        tl.to(g, { x: PNT[k][0] - cx, y: PNT[k][1] - cy, scale: .1, svgOrigin: `${cx} ${cy}`, duration: .9, ease: "power3.inOut" }, .2 + k * .05)
+          .to(g.querySelector(".cr"), { attr: { fill: "#000", stroke: "#000" }, duration: .2 }, .8 + k * .05); });   // os 8 cards convergem no pentágono
+      return tl.to("#k2pent", { opacity: 1, duration: .1 }, 1.1).to("#k2pent", { strokeDashoffset: 0, duration: .8, ease: "power2.inOut" }, 1.1)
+        .to("#k2logo", { opacity: 1, duration: .5 }, 1.8).to(CAM("a3s3"), { scale: .9, duration: 1.4, ease: "power2.inOut" }, 1.4); },   // pull-out
+  ]
+};
+
 const SCENES = { "POLIS-A1-S01": S1, "POLIS-A1-S02": S2, "POLIS-A1-S03": S3, "POLIS-A1-S04": S4, "POLIS-A1-S05": S5,
-  "POLIS-A2-S01": B1, "POLIS-A2-S02": B2, "POLIS-A2-S03": B3, "POLIS-A2-S04": B4, "POLIS-A2-S05": B5, "POLIS-A2-S06": B6, "POLIS-A2-S07": B7, "POLIS-A2-S08": B8 };
+  "POLIS-A2-S01": B1, "POLIS-A2-S02": B2, "POLIS-A2-S03": B3, "POLIS-A2-S04": B4, "POLIS-A2-S05": B5, "POLIS-A2-S06": B6, "POLIS-A2-S07": B7, "POLIS-A2-S08": B8,
+  "POLIS-A3-S01": D1, "POLIS-A3-S01b": D1b, "POLIS-A3-S02": D2 };
 
 /* ======================= TAMBOR 3D (entre cenas) ======================= */
 /* Um tambor por ato (D-05): uma face por cena do ato; step = 360/N; r = 560/tan(π/N). */
