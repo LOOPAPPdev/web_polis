@@ -56,14 +56,23 @@ flowchart LR
 | Insumo B · 3D | nós `#DCE7F8`, carros claros, chão `#0A101D` | ink, ink, gray-200 |
 | Insumo B · 3D | prédios `#1E2D4C` `#33496F`, mar `#12306A` | 3d-mass-2, 3d-mass, navy |
 
-## Sequência dos slides
+## Sequência dos slides (POLIS-UX-MOTION-001: 10 slides)
 
 ```mermaid
 flowchart LR
-  S1[01 Abertura<br/>P + INTELIGÊNCIA / SISTÊMICA / LEGISLATIVA] -->|logo termina no pentágono| S2[02–06<br/>1 Decisão]
-  S2 --> S3[07–11<br/>2 Complexidade] --> S4[12–14<br/>3 Santos: maquete, trânsito, posto] --> S5[15–17<br/>4 Transformação]
-  S5 --> S6[18–24<br/>5 Produto] --> S7[25–27<br/>6 Plenário] --> S8[28–30<br/>7 Síntese] --> S9[31 Insumos]
+  S1[01 Abertura<br/>logo termina no pentágono] -->|Morph: pentágono → anel vermelho| S2[02 Decisão 1a]
+  S2 --> S3[03 Trânsito] --> S4[04 Posto]
+  S4 -->|Morph: posto → cubos → pentágono| S5[05 Um único sistema<br/>pentágono do logo]
+  S5 --> S6[06 Dispositivo 4b] --> S7[07 Argumentos 5g] --> S8[08–10 Plenário 6a–6c]
 ```
+
+Excluídos: antigos 03–12 (1b–2e, 3a), 17–23 (4c, 5a–5f) e 28–31 (7a–7c, Composição).
+
+| Transição | Como é feita | Medida |
+|---|---|---|
+| 01 → 02 | O pentágono cheio do logo é o anel 0 do palco (`P`): faixa com largura = apótema. O mesmo anel afina, fica vermelho e entra em perspectiva até a composição de 1a | Sem fade, corte nem troca de objeto |
+| 04 → 05 | Cada elemento visível do posto (piso, paredes, móveis, sinais, pessoas) vira um cubo no mesmo lugar, cor e tamanho. Os cubos simplificam a forma, voam em arco e preenchem a grade do pentágono; a câmera recua até a câmera do slide 01. O anel 0 surge sobre os cubos (3,4 s) | Pentágono do 05 × logo do 01: IoU 0,9992, mesma caixa 707–1244 × 242–753 px |
+| Limite técnico | "Morph" é interpolação própria em WebGL (Three.js), não o Morph do PowerPoint | — |
 
 | Regra | Como é cumprida |
 |---|---|
@@ -75,7 +84,7 @@ flowchart LR
 
 Teste: `PolisStage` expõe `stage.check()` (≤ 1 = dentro do domo).
 
-## Santos · simulação ilustrativa (slides 12–14)
+## Santos · simulação ilustrativa (slides 03–04)
 
 ```mermaid
 flowchart LR
@@ -95,13 +104,17 @@ flowchart LR
 | Cor nunca sozinha | Cada zona tem rótulo e ícone (✓, triângulo, octógono); o destaque muda junto na interface e na cena |
 | Narrativa causal | O texto diz a causa (obra, demanda, equipe), o efeito (fila, cruzamentos alcançados, limite da unidade) e a consequência (tempo, espera, diferença frente ao início) |
 | Arraste sem travar | A interface responde a cada movimento; o modelo recebe os parâmetros no máximo 1 vez por quadro; texto e números atualizam 4 vezes por segundo |
-| Comparar | "Comparar com situação inicial": tabela Inicial · Atual · Diferença e, no trânsito, a fila inicial em cinza ao lado da atual |
+| Comparar | "Comparar com o início": tabela Inicial · Atual · Diferença e, no trânsito, a fila inicial em cinza ao lado da atual |
 | Câmera de destaque | Trânsito: com fila, a câmera se aproxima da obra e acompanha a fila. Posto: fila curta mostra o interior de perto; fila na calçada abre o quadro |
 | Trânsito (FHWA) | Entrada Poisson, IDM, troca de faixa MOBIL, faixa fechada e velocidade reduzida, manobras da obra, fila nos cruzamentos. Fila = trecho com v < 40 % da desejada |
 | Posto (DES) | Chegadas Poisson, serviço Gama, recepção → triagem → consulta com c servidores |
-| Fonte do dado | Cada parâmetro tem `fonte`. Hoje todos são hipótese ou estimativa, daí o aviso "Não é previsão validada para Santos" |
+| Fonte do dado | Cada parâmetro tem `fonte`. Hoje todos são hipótese ou estimativa, daí o aviso "Os valores não representam dados medidos de Santos" |
 | Domo nunca corta | Fora da caixa de foco, ladrilhos e prédios encolhem até sumir; o enquadramento usa só o que fica visível |
 | Apresentação limpa | Sem a barra da área de trabalho no Projeto 3 |
+| Painel (referência de UI) | Cartão branco 1680×262, borda gray-200, raio `--polis-sim-radius` 20 px (única exceção ao raio 0). Linha 1: título, selo em tom claro, "Cenário demonstrativo · hora". Coluna A: número principal na cor da zona + 2 indicadores. Coluna B: trilho fino 8 px (ink), polegar branco redondo, zonas coloridas, − / + redondos, Redefinir, Comparar. Coluna C: caixa cinza arredondada com título e narrativa. Texto ≥ 24 px |
+| Posto · sinalização | Entrada só na porta sul; saída só na porta leste (portas e placas diferentes). Piso por etapa, setas no percurso, rótulos 1–6 que seguem a câmera e legenda fixa "Percurso do paciente" |
+| Posto · cores das etapas | Entrada `--polis-flow-entrada` blue · Recepção violeta #6B4FBB · Triagem #0F7C7C · Espera gray-700 · Atendimento navy · Saída ink. Todas ≥ 5:1 em branco; número e nome sempre junto da cor |
+| Posto · percurso | Fila da recepção dentro e na calçada; triagem em pé ao lado das salas; cadeiras só para a consulta; quem termina sai pela porta leste; quem desiste da recepção volta pela calçada |
 
 Teste de modelo (node): verde sem fila; vermelho com fila > 1 km e 3 cruzamentos bloqueados em 15 min; vermelho → verde libera a fila aos poucos; posto verde estável, vermelho com 46 aguardando em 4 h.
 

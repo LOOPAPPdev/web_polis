@@ -32,15 +32,18 @@
       mapRoad: v('--polis-map-road', '#C9CDD3'), mapBlock: v('--polis-map-block', '#EEF0F2'), mapPark: v('--polis-map-park', '#C6D8C8'),
       mapSand: v('--polis-map-sand', '#EFE7D6'), mapWater: v('--polis-map-water', '#B7CDEA'), mapPort: v('--polis-map-port', '#DADDE2'),
       mapBuilding: v('--polis-map-building', '#F7F8FA'), mapTower: v('--polis-map-tower', '#E2E7EF'), mapTree: v('--polis-map-tree', '#8DB59A'),
-      mapClinic: v('--polis-map-clinic', '#E3ECFA')
+      mapClinic: v('--polis-map-clinic', '#E3ECFA'),
+      flowIn: v('--polis-flow-entrada', '#1462CF'), flowRec: v('--polis-flow-recepcao', '#6B4FBB'), flowTri: v('--polis-flow-triagem', '#0F7C7C'),
+      flowWait: v('--polis-flow-espera', '#5A5F68'), flowCare: v('--polis-flow-atendimento', '#0C2779'), flowOut: v('--polis-flow-saida', '#1E2226')
     };
   }
 
   // Pentágono invertido (vértice para baixo), no mesmo ângulo polar do círculo
   const AP = Math.cos(PI / 5), N0 = -PI / 2 + PI / 5, STEP = TAU / 5;
   function pentAt(R, a, o) {
-    const rel = (((a - N0 + STEP / 2) % STEP) + STEP) % STEP - STEP / 2, d = R * AP / Math.cos(rel), n = a - rel;
-    o[0] = d * Math.cos(a); o[1] = d * Math.sin(a); o[2] = Math.cos(n); o[3] = Math.sin(n); return o;
+    const rel = (((a - N0 + STEP / 2) % STEP) + STEP) % STEP - STEP / 2, cr = Math.cos(rel), d = R * AP / cr;
+    // deslocamento radial de 1/cos(rel): a faixa vira um pentágono menor e outro maior (cantos vivos, até cheio)
+    o[0] = d * Math.cos(a); o[1] = d * Math.sin(a); o[2] = Math.cos(a) / cr; o[3] = Math.sin(a) / cr; return o;
   }
 
   // Santos (3a–3c): maquete do PolisSantos no lugar da cidade do Insumo B
@@ -50,13 +53,22 @@
     c.city = Object.assign({}, c.city, v);
   }
   function state(id) {
-    if (id === 'P') { // último quadro do slide 01
+    if (id === 'P' || id === 'P5') { // pentágono do logo: slide 01 (ponte) e slide 05 (fim do posto)
       const r = B.cfg('1a', UI), c = r.c;
-      c.rings.forEach((p, k) => { p.op = 0; p.pg = 1; p.r = PEN.r * (.3 + .7 * k / 6); p.px = PEN.x; p.py = PEN.y; p.rx = p.ry = 0; p.arc = 1; p.spin = 0; p.w = .04; });
+      c.rings.forEach((p, k) => { p.op = 0; p.pg = 1; p.ink = 1; p.r = PEN.r * (.3 + .7 * k / 6); p.px = PEN.x; p.py = PEN.y; p.pz = 0; p.rx = p.ry = 0; p.arc = 1; p.spin = 0; p.w = .04; p.morph = 0; });
+      // anel 0 = pentágono cheio: linha central no meio do raio, largura = apótema (borda interna no centro)
+      Object.assign(c.rings[0], { op: 1, r: PEN.r / 2, w: PEN.r * AP });
       c.core.op = 0; c.core.s = .2; c.core.px = PEN.x; c.core.py = PEN.y;
-      c.pent = { op: 1, s: 1 }; c.fit = 0; cityState(c, 'none'); return { c, mode: 'center', lock: true };
+      c.pent = { op: 0, s: 1 }; c.fit = 0; cityState(c, 'none');
+      if (id === 'P5') { c.city.morph = 1; c.pm = 1; } // os elementos do posto formam o pentágono
+      return { c, mode: 'center', lock: true };
     }
-    const r = B.cfg(id, UI); r.c.rings.forEach(p => p.pg = 0); r.c.pent = { op: 0, s: .4 }; r.c.fit = 1;
+    const r = B.cfg(id, UI); r.c.rings.forEach(p => { p.pg = 0; p.ink = 0; }); r.c.pent = { op: 0, s: .4 }; r.c.fit = 1;
+    let lock = r.lock;
+    if (id === '1a') { // slide 02: o pentágono vira o anel vermelho em pentágono, em perspectiva
+      r.c.rings.forEach(p => { p.pg = 1; p.spin = 0; }); r.c.rings[0].arc = 1; lock = true;
+    }
+    r.lock = lock;
     cityState(r.c, id);
     if (SAN && SAN.CAM[id]) { // cenas de Santos: só a maquete, câmera isométrica própria
       r.c.rings.forEach(p => p.op = 0); r.c.nodes.op = 0; r.c.core.op = 0;
@@ -97,7 +109,7 @@
       const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: P[ROLE[k]], transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
       m.frustumCulled = false; scene.add(m); return m;
     });
-    const spinT = RB.map(() => 0);
+    const spinT = RB.map(() => 0), roleC = RB.map((b, k) => new T.Color(P[ROLE[k]])), inkC = new T.Color(P.ink);
     gg.core = new T.Mesh(new T.SphereGeometry(.3, 40, 40), new T.MeshStandardMaterial({ color: P.red, emissive: P.red, emissiveIntensity: .35, roughness: .45, transparent: true }));
     scene.add(gg.core);
 
@@ -125,7 +137,7 @@
     gg.conn = new T.LineSegments(cg, new T.LineBasicMaterial({ color: P.gray, transparent: true, opacity: 0 })); gg.conn.frustumCulled = false; scene.add(gg.conn);
 
     // Cidade: maquete de Santos (polis-santos.js) com simulações (polis-sim.js)
-    const san = SAN && g.PolisSim ? SAN.build(T, P) : null; if (san) scene.add(san.group);
+    const san = SAN && g.PolisSim ? SAN.build(T, P, { pen: PEN }) : null; if (san) scene.add(san.group);
 
     // Plenário (Insumo B)
     const ch = new T.Group(); scene.add(ch);
@@ -153,7 +165,7 @@
     function ringPoint(p, t, out) {
       const a = TAU * t; let x = p.r * Math.cos(a), y = p.r * Math.sin(a), nx = Math.cos(a), ny = Math.sin(a);
       if (p.morph > .001) { const S = p._S || rrSetup(p.pw, p.ph, p.rad); rrEval(S, ((t % 1) + 1) % 1, q); const m = p.morph; x += (q[0] - x) * m; y += (q[1] - y) * m; nx += (q[2] - nx) * m; ny += (q[3] - ny) * m; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; }
-      if (p.pg > .001) { pentAt(p.r, a, q); const m = p.pg; x += (q[0] - x) * m; y += (q[1] - y) * m; nx += (q[2] - nx) * m; ny += (q[3] - ny) * m; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; }
+      if (p.pg > .001) { pentAt(p.r, a, q); const m = p.pg; x += (q[0] - x) * m; y += (q[1] - y) * m; nx += (q[2] - nx) * m; ny += (q[3] - ny) * m; }
       out[0] = x; out[1] = y; out[2] = nx; out[3] = ny; return out;
     }
 
@@ -163,7 +175,7 @@
       cur.rings.forEach((p, k) => { if (p.op < .03) return; const m = gg.rings[k]; m.position.set(p.px, p.py, p.pz); m.rotation.set(p.rx, p.ry, 0); m.updateMatrixWorld(); for (let i = 0; i < 32; i++) { ringPoint(p, i / 32, o); tv.set(o[0] + o[2] * p.w, o[1] + o[3] * p.w, 0).applyMatrix4(m.matrixWorld); add(tv.x, tv.y, tv.z); } });
       if (cur.core.op > .03) { const r = .3 * cur.core.s * 1.05; add(cur.core.px - r, cur.core.py - r, 0); add(cur.core.px + r, cur.core.py + r, 0); add(cur.core.px, cur.core.py, r); }
       if (cur.nodes.op > .03) for (let i = 0; i < NN; i++) add(npos[i].x, npos[i].y, npos[i].z);
-      if (san && cur.city.build > .03) san.points(add);
+      if (san && (cur.city.build > .03 || san.morphing)) san.points(add);
       if (cur.ch.build > .03) { for (let i = 0; i <= 12; i++) { const a = PI + .18 + (PI - .36) * i / 12, r = TIER_R(5); add(r * Math.cos(a), TIER_Y(5) + .2, -r * Math.sin(a)); } for (const x of [-2.3, 2.3]) for (const y of [.55, 3.25]) add(x, y, -3.41); }
     }
     function project(sx, sy, d, out) { // out = [pior valor da elipse, centro x, centro y]
@@ -200,14 +212,16 @@
       lerpObj(cur.cam, tgt.cam, kc);
       lerpObj(cur.rings, tgt.rings, kk); lerpObj(cur.core, tgt.core, kk); lerpObj(cur.nodes, tgt.nodes, kk);
       if (san && SAN.CAM[st.id]) san.autoFocus(st.id, tgt.city); // destaque: aproximação conforme o resultado
+      const morphRing = tgt.pm || (san && san.morphing && SAN.CAM[st.id]);
       lerpObj(cur.city, tgt.city, kk * .8); lerpObj(cur.ch, tgt.ch, kk * .8); lerpObj(cur.pent, tgt.pent, red ? 1 : 1 - Math.exp(-dt * 3.2));
       cur.conn += (tgt.conn - cur.conn) * kk; cur.fit += (tgt.fit - cur.fit) * kc;
+      if (morphRing) { const u = clamp(((san ? san.morphK : cur.city.morph) - .84) / .14); cur.rings[0].op = u * u * (3 - 2 * u); } // o pentágono nasce dos cubos
       gg.pent.visible = cur.pent.op > .004; gg.pent.material.opacity = cur.pent.op; gg.pent.scale.setScalar(cur.pent.s);
       cur.rings.forEach((p, k) => {
         const m = gg.rings[k];
         if (st.lock) spinT[k] += (Math.round(spinT[k]) - spinT[k]) * kk; else if (!red) spinT[k] += p.spin * dt;
         m.visible = p.op > .004; m.position.set(p.px, p.py, p.pz); m.rotation.set(p.rx, p.ry, 0); if (!m.visible) return;
-        m.material.opacity = p.op;
+        m.material.opacity = p.op; m.material.color.copy(roleC[k]).lerp(inkC, clamp(p.ink || 0));
         p._S = p.morph > .001 ? rrSetup(p.pw, p.ph, p.rad) : null;
         const a = m.geometry.attributes.position.array, hw = p.w / 2;
         for (let i = 0; i <= SEG; i++) {
@@ -231,7 +245,7 @@
       if (gg.links.visible) { const a = gg.links.geometry.attributes.position.array; pairs.forEach((pp, j) => { const A = npos[pp[0]], Bn = npos[pp[1]]; a.set([A.x, A.y, A.z, Bn.x, Bn.y, Bn.z], j * 6); }); gg.links.geometry.attributes.position.needsUpdate = true; }
       gg.gapLine.visible = cur.nodes.gap > .004; gg.gapLine.material.opacity = cur.nodes.gap;
       // cidade (maquete + simulações)
-      if (san) san.update(dt, cur.city, red);
+      if (san) san.update(dt, cur.city, red, tgt.city);
       lightMix(clamp(cur.city.build));
       // plenário
       const H = cur.ch; ch.visible = H.build > .003;
@@ -288,6 +302,9 @@
       setBaseline(kind, params) { san && san.setBaseline(kind, params); },
       setCompare(kind, v) { san && san.setCompare(kind, v); },
       get sims() { return san ? san.sims : null; }, // teste
+      get city() { return cur.city; },
+      // posição na tela (px do slide 1920×1080) de um ponto do mundo; para rótulos sobre a maquete
+      screen(x, y, z) { tv.set(x, y, z).project(cam); return [(tv.x + 1) / 2 * SLIDE[0], (1 - tv.y) / 2 * SLIDE[1], tv.z < 1]; },
       // Teste: pior valor da elipse do domo para os pontos visíveis, com a câmera atual (≤ 1 = dentro)
       // Teste com a câmera real: pior ponto visível no domo (≤ 1 = dentro; base em y 880)
       check() {

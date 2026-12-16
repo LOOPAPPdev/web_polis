@@ -45,6 +45,15 @@
   --polis-sim-yellow:#E0A100;    /* só preenchimento · texto ink sobre ele (7.1:1) */
   --polis-sim-yellow-ink:#7A5600;/* amarelo para texto em branco · 6.6:1 */
   --polis-sim-red:var(--polis-red);
+  --polis-sim-radius:20px;      /* exceção documentada: só o painel de simulação arredonda (referência de UI) */
+
+  /* Cor — etapas do posto de saúde (sinalização e legenda, slide 04). Entrada ≠ saída. */
+  --polis-flow-entrada:#1462CF;     /* = blue · 5.7:1 */
+  --polis-flow-recepcao:#6B4FBB;    /* violeta · 6.0:1 */
+  --polis-flow-triagem:#0F7C7C;     /* verde-azulado · 5.1:1 */
+  --polis-flow-espera:#5A5F68;      /* = gray-700 · 6.4:1 */
+  --polis-flow-atendimento:#0C2779; /* = navy · 13.3:1 */
+  --polis-flow-saida:#1E2226;       /* = ink · 16.0:1 */
 
   /* Opacidade das faixas do lockup */
   --polis-blue-alpha:.9;

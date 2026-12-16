@@ -35,7 +35,7 @@
 
   function build(T, P, opt) {
     opt = opt || {};
-    const S = g.PolisSim, group = new T.Group();
+    const S = g.PolisSim, group = new T.Group(), base = new T.Group(); group.add(base);
     let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const col = c => new T.Color(c);
     const C = {
@@ -90,15 +90,15 @@
     const box = new T.BoxGeometry(1, 1, 1); box.translate(0, .5, 0);
     const mat = new T.MeshLambertMaterial({ color: '#ffffff' });
     const boxes = new T.InstancedMesh(box, mat, nStatic); boxes.frustumCulled = false;
-    items.forEach((it, i) => boxes.setColorAt(i, it.c)); group.add(boxes);
+    items.forEach((it, i) => boxes.setColorAt(i, it.c)); base.add(boxes);
 
     // árvores do jardim da orla
     const trees = []; for (let x = -7.25; x <= 7.3; x += .42) if (!CANALS.some(c => Math.abs(x - c) < .2)) trees.push({ x, z: 5.12 + (rnd() - .5) * .12, s: .8 + rnd() * .4 });
-    const treeM = new T.InstancedMesh(new T.SphereGeometry(.075, 10, 8), new T.MeshLambertMaterial({ color: P.mapTree }), trees.length); treeM.frustumCulled = false; group.add(treeM);
+    const treeM = new T.InstancedMesh(new T.SphereGeometry(.075, 10, 8), new T.MeshLambertMaterial({ color: P.mapTree }), trees.length); treeM.frustumCulled = false; base.add(treeM);
 
     // marcos: Monte Serrat, Aquário, Ilha Porchat
     const marks = [];
-    const mk = (mesh, x, z) => { mesh.position.set(x, 0, z); mesh.userData.base = mesh.scale.clone(); marks.push(mesh); group.add(mesh); return mesh; };
+    const mk = (mesh, x, z) => { mesh.position.set(x, 0, z); mesh.userData.base = mesh.scale.clone(); marks.push(mesh); base.add(mesh); return mesh; };
     const hillG = new T.ConeGeometry(HILL.r, HILL.h, 28, 1); hillG.translate(0, HILL.h / 2 + H.park, 0);
     mk(new T.Mesh(hillG, new T.MeshLambertMaterial({ color: P.mapPark })), HILL.x, HILL.z);
     const chG = new T.BoxGeometry(.12, .08, .08); chG.translate(0, HILL.h + H.park - .02, 0);
@@ -111,10 +111,11 @@
     mk(new T.Mesh(isG, new T.MeshLambertMaterial({ color: P.mapPark })), -6.85, 7.45);
 
     // ---------- posto de saúde (corte isométrico) ----------
-    const clin = new T.Group(); clin.position.set(0, H.block, 0); group.add(clin);
+    const EXD = [.36, .5]; // porta de saída na parede leste (a entrada fica na parede sul, x 2,25–2,45)
+    const clin = new T.Group(); clin.position.set(0, H.block, 0); base.add(clin);
     const shellM = new T.MeshLambertMaterial({ color: P.blue, transparent: true });
     const wall = (x0, x1, z0, z1) => { const m = new T.Mesh(box, shellM); m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); m.userData.w = [Math.max(.02, x1 - x0), Math.max(.02, z1 - z0)]; clin.add(m); return m; };
-    const walls = [wall(CLINIC.x0, CLINIC.x1, CLINIC.z0, CLINIC.z0 + .02), wall(CLINIC.x0, CLINIC.x0 + .02, CLINIC.z0, CLINIC.z1), wall(CLINIC.x1 - .02, CLINIC.x1, CLINIC.z0, CLINIC.z1),
+    const walls = [wall(CLINIC.x0, CLINIC.x1, CLINIC.z0, CLINIC.z0 + .02), wall(CLINIC.x0, CLINIC.x0 + .02, CLINIC.z0, CLINIC.z1), wall(CLINIC.x1 - .02, CLINIC.x1, CLINIC.z0, EXD[0]), wall(CLINIC.x1 - .02, CLINIC.x1, EXD[1], CLINIC.z1),
       wall(CLINIC.x0, 2.25, CLINIC.z1 - .02, CLINIC.z1), wall(2.45, CLINIC.x1, CLINIC.z1 - .02, CLINIC.z1)];
     const roofM = new T.MeshLambertMaterial({ color: P.blue, transparent: true });
     const roof = new T.Mesh(box, roofM); roof.position.set(CLINIC.cx, CLINIC.h, CLINIC.cz); roof.scale.set(CLINIC.x1 - CLINIC.x0, .02, CLINIC.z1 - CLINIC.z0); clin.add(roof);
@@ -130,12 +131,29 @@
     for (let k = 0; k < 4; k++) {
       const [rx, rz] = REC(k); fb(rx, rz, .14, .05, .04, C.line);
       const [tx, tz] = TRI(k); fb(tx + .02, tz, .05, .05, .1, C.line); fb(2.69, tz - .095, .22, .1, .012, C.blue);
-      const [cx, cz] = CON(k); fb(cx, cz - .02, .12, .05, .05, C.line); if (k) fb(cx - .1, .36, .012, .1, .22, C.blue);
+      const [cx, cz] = CON(k); fb(cx, cz - .02, .12, .05, .05, C.line); if (k) fb(cx - .1, .31, .012, .1, .13, C.blue);
     }
-    fb(2.69, TRI(3)[1] + .095, .22, .1, .012, C.blue); fb(2.4, .47, .82, .1, .012, C.blue);
+    fb(2.69, TRI(3)[1] + .095, .22, .1, .012, C.blue); fb(2.36, .47, .74, .1, .012, C.blue);
     const CH = []; for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) { CH.push([2.03 + c * .09, .6 + r * .1]); fb(2.03 + c * .09, .6 + r * .1 + .018, .05, .03, .03, C.line); }
     const furnM = new T.InstancedMesh(box, new T.MeshLambertMaterial({ color: '#ffffff' }), furn.length); furnM.frustumCulled = false;
     furn.forEach((f, i) => furnM.setColorAt(i, f.c)); clin.add(furnM);
+    // sinalização: zonas no piso, setas do percurso e placas das portas (cores semânticas fixas)
+    const FC = { entrada: col(P.flowIn), recepcao: col(P.flowRec), triagem: col(P.flowTri), espera: col(P.flowWait), atendimento: col(P.flowCare), saida: col(P.flowOut) };
+    const white = col('#ffffff'), tintOf = (c, k) => c.clone().lerp(white, k);
+    const ZB = [['recepcao', 1.97, 2.78, 1.4, 1.73, .8], ['triagem', 2.43, 2.78, .5, 1.4, .8], ['espera', 1.97, 2.43, .5, 1.4, .84], ['atendimento', 1.97, 2.78, .27, .47, .8],
+      ['entrada', 2.2, 2.5, 1.76, 1.87, .45], ['saida', 2.81, 2.96, .3, .56, .45]];
+    const zoneM = new T.InstancedMesh(box, new T.MeshLambertMaterial({ color: '#ffffff' }), ZB.length); zoneM.frustumCulled = false;
+    ZB.forEach((z, i) => zoneM.setColorAt(i, tintOf(FC[z[0]], z[5]))); clin.add(zoneM);
+    const chev = new T.Shape(); chev.moveTo(.05, 0); chev.lineTo(-.03, .045); chev.lineTo(-.012, 0); chev.lineTo(-.03, -.045); chev.lineTo(.05, 0);
+    const chevG = new T.ShapeGeometry(chev); chevG.rotateX(-PI / 2); // seta no piso, apontando para +x
+    const AR = [ // [x, z, direção (rad, 0 = +x), zona]
+      [2.35, 1.815, -PI / 2, 'entrada'], [2.35, 1.69, -PI / 2, 'entrada'],
+      [2.53, 1.43, -PI / 2, 'triagem'], [2.57, .56, PI, 'espera'], [2.2, .5, -PI / 2, 'atendimento'],
+      [2.74, .43, 0, 'saida'], [2.9, .43, 0, 'saida'], [2.93, .29, -PI / 2, 'saida']];
+    const arrM = new T.InstancedMesh(chevG, new T.MeshBasicMaterial({ color: '#ffffff', side: T.DoubleSide }), AR.length); arrM.frustumCulled = false;
+    AR.forEach((a, i) => arrM.setColorAt(i, FC[a[3]])); clin.add(arrM);
+    const plateIn = new T.Mesh(box, new T.MeshLambertMaterial({ color: P.flowIn })), plateOut = new T.Mesh(box, new T.MeshLambertMaterial({ color: P.flowOut }));
+    clin.add(plateIn, plateOut);
     // contorno de acento ao redor do posto
     const padM = new T.MeshBasicMaterial({ color: P.blue, transparent: true });
     const pads = [[CLINIC.cx, CLINIC.z0 - .05, CLINIC.x1 - CLINIC.x0 + .14, .03], [CLINIC.cx, CLINIC.z1 + .05, CLINIC.x1 - CLINIC.x0 + .14, .03], [CLINIC.x0 - .05, CLINIC.cz, .03, CLINIC.z1 - CLINIC.z0 + .14], [CLINIC.x1 + .05, CLINIC.cz, .03, CLINIC.z1 - CLINIC.z0 + .14]]
@@ -152,20 +170,20 @@
 
     // ---------- trânsito ----------
     const NC = 720;
-    const carM = new T.InstancedMesh(new T.BoxGeometry(.1, .055, .085).translate(0, .0275, 0), new T.MeshLambertMaterial({ color: '#ffffff' }), NC); carM.frustumCulled = false; group.add(carM);
+    const carM = new T.InstancedMesh(new T.BoxGeometry(.1, .055, .085).translate(0, .0275, 0), new T.MeshLambertMaterial({ color: '#ffffff' }), NC); carM.frustumCulled = false; base.add(carM);
     for (let i = 0; i < NC; i++) carM.setColorAt(i, C.mass);
     // obra: canteiro, barreiras, máquina, caminhão de manobra, pino de marcação e faixa da fila
-    const patchM = new T.Mesh(box, new T.MeshLambertMaterial({ color: P.gray })); group.add(patchM);
-    const NB = 26, barM = new T.InstancedMesh(box, new T.MeshLambertMaterial({ color: '#ffffff' }), NB); barM.frustumCulled = false; group.add(barM);
+    const patchM = new T.Mesh(box, new T.MeshLambertMaterial({ color: P.gray })); base.add(patchM);
+    const NB = 26, barM = new T.InstancedMesh(box, new T.MeshLambertMaterial({ color: '#ffffff' }), NB); barM.frustumCulled = false; base.add(barM);
     for (let i = 0; i < NB; i++) barM.setColorAt(i, i % 2 ? C.white : C.red);
-    const mach = new T.Mesh(box, new T.MeshLambertMaterial({ color: P.navy })); group.add(mach);
-    const truck = new T.Mesh(box, new T.MeshLambertMaterial({ color: P.ink })); group.add(truck);
+    const mach = new T.Mesh(box, new T.MeshLambertMaterial({ color: P.navy })); base.add(mach);
+    const truck = new T.Mesh(box, new T.MeshLambertMaterial({ color: P.ink })); base.add(truck);
     const accM = new T.MeshBasicMaterial({ color: P.blue }), accL = new T.MeshLambertMaterial({ color: P.blue });
     const pinG = new T.CylinderGeometry(.012, .012, .55, 6); pinG.translate(0, .275, 0);
-    const pin = new T.Mesh(pinG, accL), pinH = new T.Mesh(new T.SphereGeometry(.06, 14, 10), accL); group.add(pin, pinH);
-    const strip = new T.Mesh(box, accM); group.add(strip);
+    const pin = new T.Mesh(pinG, accL), pinH = new T.Mesh(new T.SphereGeometry(.06, 14, 10), accL); base.add(pin, pinH);
+    const strip = new T.Mesh(box, accM); base.add(strip);
     // comparação: fila da situação inicial, em cinza, ao lado da fila atual
-    const ghost = new T.Mesh(box, new T.MeshBasicMaterial({ color: P.gray })); group.add(ghost);
+    const ghost = new T.Mesh(box, new T.MeshBasicMaterial({ color: P.gray })); base.add(ghost);
 
     // ---------- simulações ----------
     const sim = {
@@ -206,12 +224,14 @@
     }
 
     // posições do posto
-    const ENTRY = [1.82, 1.84], DOOR = [2.35, 1.76], EXIT = [2.95, 1.84];
-    const Q0 = []; for (let i = 0; i < 8; i++) Q0.push([2.74 - i * .085, 1.66]); for (let r = 0; r < 2; r++) for (let i = 0; i < 11; i++) Q0.push([2.72 - i * .075, 1.8 + r * .055]);
-    for (let i = 0; i < 18; i++) Q0.push([2.86, 1.7 - i * .075]);
-    const WAIT = CH.concat(Array.from({ length: 10 }, (_, i) => [2.5, .62 + i * .075]));
+    // percurso: ENTRADA (porta sul) → recepção → triagem → espera → atendimento → SAÍDA (porta leste). Portas diferentes.
+    const ENTRY = [1.0, 1.81], DOOR = [2.35, 1.76], OUTS = [2.35, 1.82];
+    const XIN = [2.74, .43], XDOOR = [2.8, .43], XOUT = [2.93, .43], XEND = [2.93, .08];
+    const Q0 = []; for (let i = 0; i < 8; i++) Q0.push([2.74 - i * .085, 1.66]); for (let r = 0; r < 2; r++) for (let i = 0; i < 16; i++) Q0.push([2.35 - i * .075, 1.8 + r * .045]);
+    const TQ = []; for (let c = 0; c < 2; c++) for (let i = 0; i < 10; i++) TQ.push([2.52 - c * .065, 1.36 - i * .075]);
+    const WAIT = CH.concat(Array.from({ length: 10 }, (_, i) => [2.03 + (i % 5) * .09, 1.3 + Math.floor(i / 5) * .055]));
     function staffPos(s, k) { if (s === 0) { const p = REC(k); return [p[0], p[1] - .07]; } if (s === 1) { const p = TRI(k); return [p[0] + .07, p[1]]; } const p = CON(k); return [p[0], p[1] - .06]; }
-    function servPos(s, k) { if (s === 0) { const p = REC(k); return [p[0], p[1] + .07]; } if (s === 1) { const p = TRI(k); return [p[0] - .07, p[1]]; } const p = CON(k); return [p[0], p[1] + .08]; }
+    function servPos(s, k) { if (s === 0) { const p = REC(k); return [p[0], p[1] + .07]; } if (s === 1) { const p = TRI(k); return [p[0] - .07, p[1]]; } const p = CON(k); return [p[0], p[1] + .07]; }
 
     function drawClinic(dt, c, red) {
       const k = c.clinic, on = k > .02;
@@ -224,7 +244,14 @@
       const sB = focusF(CLINIC.cx, CLINIC.cz, c) * reveal(c.build, CLINIC.cx, CLINIC.cz);
       clin.visible = sB > .02; clin.scale.set(1, Math.max(sB, 1e-3), 1);
       padM.color.copy(sim.acc.posto); pads.forEach(m => m.visible = on); pads.forEach(m => m.scale.y = .012 * Math.max(k, .01));
-      furnM.visible = on;
+      furnM.visible = zoneM.visible = arrM.visible = plateIn.visible = plateOut.visible = on;
+      if (on) {
+        ZB.forEach((z, i) => { d.position.set((z[1] + z[2]) / 2, .006, (z[3] + z[4]) / 2); d.rotation.set(0, 0, 0); d.scale.set(z[2] - z[1], .003 * k, z[4] - z[3]); d.updateMatrix(); zoneM.setMatrixAt(i, d.matrix); });
+        AR.forEach((a, i) => { d.position.set(a[0], .011, a[1]); d.rotation.set(0, -a[2], 0); d.scale.setScalar(Math.max(k, 1e-3)); d.updateMatrix(); arrM.setMatrixAt(i, d.matrix); });
+        zoneM.instanceMatrix.needsUpdate = arrM.instanceMatrix.needsUpdate = true;
+        plateIn.position.set(2.35, wh, CLINIC.z1 - .01); plateIn.scale.set(.2, .03 * k, .03);
+        plateOut.position.set(CLINIC.x1 - .01, wh, (EXD[0] + EXD[1]) / 2); plateOut.scale.set(.03, .03 * k, .14);
+      }
       if (on) { furn.forEach((f, i) => { d.position.set(f.x, 0, f.z); d.rotation.set(0, 0, 0); d.scale.set(f.w, f.h * k, f.d); d.updateMatrix(); furnM.setMatrixAt(i, d.matrix); }); furnM.instanceMatrix.needsUpdate = true; }
       // equipe
       let n = 0;
@@ -233,14 +260,19 @@
       sBody.instanceMatrix.needsUpdate = sHead.instanceMatrix.needsUpdate = true;
       // pacientes: alvo calculado pelo estado da simulação
       const V = sim.vis, seen = new Set(), CL = sim.cl;
-      CL.q[0].forEach((p, i) => { seen.add(p.id); setT(p.id, Q0[i] || null, 0); });
-      const wq = CL.q[2].concat(CL.q[1]); wq.forEach((p, i) => { seen.add(p.id); setT(p.id, WAIT[i] || null, 0); });
-      for (let s = 0; s < 3; s++) CL.srv[s].forEach((x, j) => { if (x.busy && x.pat) { seen.add(x.pat.id); setT(x.pat.id, servPos(s, j), 1); } });
-      for (const [id, v] of V) if (!seen.has(id) && !v.leave) { v.leave = 1; v.t = DOOR; v.st = 2; }
+      CL.q[0].forEach((p, i) => { seen.add(p.id); setT(p.id, Q0[i] || null, 0, 0); });
+      CL.q[1].forEach((p, i) => { seen.add(p.id); setT(p.id, TQ[i] || null, 0, 1); });
+      CL.q[2].forEach((p, i) => { seen.add(p.id); setT(p.id, WAIT[i] || null, 0, 2); });
+      for (let s = 0; s < 3; s++) CL.srv[s].forEach((x, j) => { if (x.busy && x.pat) { seen.add(x.pat.id); setT(x.pat.id, servPos(s, j), 1, s); } });
+      // quem sai: da recepção (desistência) volta pela calçada; os demais saem pela porta leste
+      for (const [id, v] of V) if (!seen.has(id) && !v.route) {
+        v.st = 2;
+        v.route = v.s === 0 ? (v.z < CLINIC.z1 ? [DOOR, OUTS, ENTRY] : [ENTRY]) : [[clamp(v.x, 2.0, 2.7), XIN[1]], XIN, XDOOR, XOUT, XEND];
+        v.t = v.route.shift();
+      }
       n = 0; const spd = red ? 99 : .55 * dt;
       for (const [id, v] of V) {
-        if (v.leave === 1 && Math.hypot(v.x - DOOR[0], v.z - DOOR[1]) < .02) { v.leave = 2; v.t = EXIT; }
-        if (v.leave === 2 && Math.hypot(v.x - EXIT[0], v.z - EXIT[1]) < .02) { V.delete(id); continue; }
+        if (v.route && Math.hypot(v.x - v.t[0], v.z - v.t[1]) < .02) { if (!v.route.length) { V.delete(id); continue; } v.t = v.route.shift(); }
         if (!v.t) { v.hide = true; continue; } v.hide = false;
         const dx = v.t[0] - v.x, dz = v.t[1] - v.z, L = Math.hypot(dx, dz); if (L > 1e-4) { const m = Math.min(1, spd / L); v.x += dx * m; v.z += dz * m; }
         if (n >= NP) continue;
@@ -249,7 +281,12 @@
       }
       for (let i = n; i < NP; i++) { d.scale.setScalar(1e-4); d.position.set(0, -9, 0); d.updateMatrix(); pBody.setMatrixAt(i, d.matrix); pHead.setMatrixAt(i, d.matrix); }
       [pBody, pHead].forEach(m => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
-      function setT(id, t, st) { let v = V.get(id); if (!v) { v = { x: ENTRY[0], z: ENTRY[1] }; V.set(id, v); } v.t = t; v.st = st; }
+      function setT(id, t, st, s) {
+        let v = V.get(id); if (!v) { v = { x: ENTRY[0], z: ENTRY[1] }; V.set(id, v); }
+        // entrar sempre pela porta sul: quem está fora vai primeiro à porta
+        if (t && v.z > CLINIC.z1 - .01 && t[1] < CLINIC.z1 - .01 && Math.abs(v.x - DOOR[0]) > .05) t = [DOOR[0], CLINIC.z1 + .04];
+        v.t = t; v.st = st; v.s = s;
+      }
     }
 
     const tmpC = new T.Color();
@@ -294,11 +331,80 @@
       ghost.visible = gk > .02 && WORK.x0 - gx0 > .02 && gL > .02; ghost.position.set((ga + fbx) / 2, H.road, AV.z1 - .065); ghost.scale.set(Math.max(gL, .001), .014, .03 * gk);
     }
 
+    // ---------- Morph: posto → elementos geométricos → pentágono do logo ----------
+    // Cada elemento visível vira um cubo no mesmo lugar, com a mesma cor e o mesmo tamanho (troca sem salto).
+    // Os cubos simplificam a forma, voam em arco e preenchem o pentágono; o pentágono (anel 0) aparece sobre eles.
+    const PEN = opt.pen || { x: 0, y: 1.3, r: 2.6 }, INK = col(P.ink), MAXC = 900, AP = Math.cos(PI / 5);
+    const cubeM = new T.InstancedMesh(box, new T.MeshLambertMaterial({ color: '#ffffff' }), MAXC); cubeM.frustumCulled = false; cubeM.visible = false; group.add(cubeM);
+    for (let i = 0; i < MAXC; i++) cubeM.setColorAt(i, INK);
+    const mor = { active: false, k: 0, n: 0, a: .1, cubes: [] };
+    const bb = new T.Box3(), mI = new T.Matrix4(), mW = new T.Matrix4(), cTmp = new T.Color();
+    function shown(o) { for (let x = o; x; x = x.parent) { if (!x.visible) return false; if (x === group) return true; } return true; }
+    function harvest() {
+      const src = []; group.updateMatrixWorld(true);
+      base.traverse(o => {
+        if (!o.isMesh || !shown(o) || o === cubeM || o === pHead || o === sHead) return;
+        const mt = o.material; if (mt.transparent && mt.opacity < .25) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const one = (mw, c) => {
+          bb.copy(o.geometry.boundingBox).applyMatrix4(mw);
+          const sx = bb.max.x - bb.min.x, sy = bb.max.y - bb.min.y, sz = bb.max.z - bb.min.z;
+          if (Math.max(sx, sz) < .012 || bb.max.y < -5) return;
+          src.push({ x: (bb.min.x + bb.max.x) / 2, y: (bb.min.y + bb.max.y) / 2, z: (bb.min.z + bb.max.z) / 2, sx, sy: Math.max(sy, .004), sz, c: c.clone(), v: sx * sz });
+        };
+        if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, mI); mW.multiplyMatrices(o.matrixWorld, mI); one(mW, o.instanceColor ? (o.getColorAt(i, cTmp), cTmp) : mt.color); }
+        else one(o.matrixWorld, mt.color);
+      });
+      return src;
+    }
+    function pentGrid(n) { // pontos em grade dentro do pentágono (vértice para baixo), recuados meio lado
+      const area = 2.5 * PEN.r * PEN.r * Math.sin(2 * PI / 5), apo = PEN.r * AP, nrm = [];
+      for (let k = 0; k < 5; k++) { const a = -PI / 2 + PI / 5 + k * 2 * PI / 5; nrm.push([Math.cos(a), Math.sin(a)]); }
+      let a = Math.sqrt(area / Math.max(n, 1)), pts = [];
+      for (let it = 0; it < 60; it++) {
+        pts = []; const lim = apo - a * .5;
+        for (let y = -PEN.r; y <= PEN.r; y += a) for (let x = -PEN.r; x <= PEN.r; x += a) if (nrm.every(q => x * q[0] + y * q[1] <= lim)) pts.push([PEN.x + x, PEN.y + y]);
+        if (pts.length >= n && pts.length <= MAXC) break; a *= pts.length < n ? .97 : 1.02;
+      }
+      return { a, pts: pts.slice(0, MAXC) };
+    }
+    function startMorph() {
+      let src = harvest(); if (!src.length) { mor.active = true; mor.cubes = []; return; }
+      if (src.length > MAXC * .8) { src.sort((p, q) => q.v - p.v); src = src.slice(0, Math.floor(MAXC * .8)); }
+      const g = pentGrid(src.length); mor.a = g.a;
+      src.sort((p, q) => p.x - q.x || p.z - q.z); g.pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+      const N = src.length, M = g.pts.length; let r = 7;
+      mor.cubes = g.pts.map((t, j) => { r = (r * 16807) % 2147483647; return { s: src[Math.min(N - 1, Math.floor(j * N / M))], t, d: .72 * j / M + .28 * r / 2147483647 }; });
+      mor.active = true; base.visible = false;
+    }
+    function stopMorph() { mor.active = false; mor.cubes = []; cubeM.visible = false; base.visible = true; key = ''; }
+    function drawMorph() {
+      const k = mor.k, a = mor.a, L = mor.cubes; let n = 0;
+      cubeM.visible = mor.active && k < .985 && L.length > 0;
+      if (cubeM.visible) for (const q of L) {
+        const s = q.s, d0 = q.d, gA = sstep(d0 * .12, .26 + d0 * .12, k), f = sstep(.3 + d0 * .36, .6 + d0 * .36, k), A = a * .9;
+        let sx = s.sx + (A - s.sx) * gA, sy = s.sy + (A - s.sy) * gA, sz = s.sz + (A - s.sz) * gA;
+        sx += (a * 1.06 - sx) * f; sy += (a * 1.06 - sy) * f; sz += (.015 - sz) * f;
+        const x0 = s.x, y0 = s.y + gA * a * .5, z0 = s.z, arc = Math.sin(PI * f);
+        const x = x0 + (q.t[0] - x0) * f, y = y0 + (q.t[1] - y0) * f + arc * .7, z = z0 + (-.03 - z0) * f + arc * .4;
+        d.position.set(x, y - sy / 2, z); d.rotation.set(0, 0, 0); d.scale.set(sx, sy, sz); d.updateMatrix(); cubeM.setMatrixAt(n, d.matrix);
+        cTmp.copy(s.c).lerp(INK, .35 * gA); cTmp.lerp(INK, f); cubeM.setColorAt(n, cTmp); n++;
+      }
+      for (let i = n; i < MAXC && i < (mor.n || MAXC); i++) { d.position.set(0, -9, 0); d.scale.setScalar(1e-4); d.updateMatrix(); cubeM.setMatrixAt(i, d.matrix); }
+      mor.n = n; cubeM.count = MAXC; cubeM.instanceMatrix.needsUpdate = true; if (cubeM.instanceColor) cubeM.instanceColor.needsUpdate = true;
+    }
+
     return {
       group,
-      update(dt, c, red) {
+      update(dt, c, red, t) {
+        // Morph: progresso próprio, linear no tempo (3,4 s), para a narrativa ter ritmo constante
+        const want = t && t.morph > .5 ? 1 : 0;
+        if (want && !mor.active && mor.k < .5) { if (c.build > .5 && key) startMorph(); else { mor.active = true; mor.cubes = []; base.visible = false; } } // cena não montada: só o pentágono
+        mor.k = red ? want : mor.k + clamp(want - mor.k, -dt / 3.4, dt / 3.4);
+        if (mor.active && !want && (mor.k <= .001 || (t && t.build < .5))) stopMorph();
         statics(c);
-        group.visible = c.build > .003;
+        group.visible = c.build > .003 || mor.active;
+        if (mor.active) { drawMorph(); return; }
         if (!group.visible) return;
         if (!sim.paused) {
           if (c.cars > .02) { if (!sim.warmT) { sim.tr.advance(150); sim.trB.advance(150); sim.warmT = true; } const h = Math.min(.35, dt * TRAFFIC_X); sim.tr.advance(h); sim.trB.advance(h); }
@@ -307,6 +413,7 @@
         drawTraffic(dt, c, red); drawClinic(dt, c, red);
       },
       points(push) {
+        if (mor.active) { if (cubeM.visible) { const e = mor.a; for (let i = 0; i < mor.n; i += 3) { cubeM.getMatrixAt(i, mI); push(mI.elements[12] - e, mI.elements[13], mI.elements[14] - e); push(mI.elements[12] + e, mI.elements[13] + e * 2, mI.elements[14] + e); } } return; }
         if (!bbox) return;
         for (const b of bins.values()) for (const x of [b[0], b[1]]) for (const z of [b[2], b[3]]) { push(x, 0, z); push(x, b[4], z); }
       },
@@ -326,6 +433,8 @@
           Object.assign(t, sim.zoomC ? { fx0: 1.85, fx1: 2.9, fz0: .2, fz1: 1.85, fm: .22 } : VIEW['3c']);
         }
       },
+      get morphing() { return mor.active; },
+      get morphK() { return mor.k; },
       setAccent(kind, hex) { if (sim.acc[kind]) sim.acc[kind].set(hex); },
       setPaused(v) { sim.paused = !!v; },
       get paused() { return sim.paused; },
@@ -336,11 +445,16 @@
 
   // estado da maquete para cada cena (caixa de foco fx/fz, margem fm)
   const VIEW = {
-    none: { build: 0, cars: 0, clinic: 0, works: 0, fx0: -7.5, fx1: 7.5, fz0: -5.5, fz1: 8.5, fm: .3 },
-    '3a': { build: 1, cars: 1, clinic: 0, works: 1, fx0: -7.5, fx1: 7.5, fz0: -5.5, fz1: 8.5, fm: .3 },
-    '3b': { build: 1, cars: 1, clinic: 0, works: 1, fx0: -6.6, fx1: 5.6, fz0: 2.5, fz1: 5.5, fm: .4 },
-    '3c': { build: 1, cars: 1, clinic: 1, works: 1, fx0: 1.3, fx1: 3.4, fz0: -.1, fz1: 2.0, fm: .3 }
+    none: { morph: 0, build: 0, cars: 0, clinic: 0, works: 0, fx0: -7.5, fx1: 7.5, fz0: -5.5, fz1: 8.5, fm: .3 },
+    '3a': { morph: 0, build: 1, cars: 1, clinic: 0, works: 1, fx0: -7.5, fx1: 7.5, fz0: -5.5, fz1: 8.5, fm: .3 },
+    '3b': { morph: 0, build: 1, cars: 1, clinic: 0, works: 1, fx0: -6.6, fx1: 5.6, fz0: 2.5, fz1: 5.5, fm: .4 },
+    '3c': { morph: 0, build: 1, cars: 1, clinic: 1, works: 1, fx0: 1.3, fx1: 3.4, fz0: -.1, fz1: 2.0, fm: .3 }
   };
   const CAM = { '3a': [4, 9, 14, 0, 0, 1.5], '3b': [3.4, 4.3, 12.4, .2, 0, 4.3], '3c': [4.6, 5.4, 7, 2.35, 0, 1] };
-  g.PolisSantos = { build, VIEW, CAM, terr, WORK, CLINIC };
+  // etapas do atendimento (rótulos e legenda): posição no mundo, na ordem do percurso
+  const ZONES = [
+    { id: 'entrada', n: 1, nome: 'Entrada', x: 2.35, y: .14, z: 1.84 }, { id: 'recepcao', n: 2, nome: 'Recepção', x: 2.2, y: .14, z: 1.58 },
+    { id: 'triagem', n: 3, nome: 'Triagem', x: 2.66, y: .14, z: 1.0 }, { id: 'espera', n: 4, nome: 'Espera', x: 2.2, y: .14, z: .9 },
+    { id: 'atendimento', n: 5, nome: 'Atendimento', x: 2.36, y: .14, z: .34 }, { id: 'saida', n: 6, nome: 'Saída', x: 2.93, y: .14, z: .4 }];
+  g.PolisSantos = { build, VIEW, CAM, terr, WORK, CLINIC, ZONES };
 })(typeof window !== 'undefined' ? window : globalThis);

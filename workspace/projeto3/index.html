@@ -25,22 +25,6 @@ button{font:inherit;cursor:pointer}
 .btn-anim{min-width:132px;height:48px;border:0;background:var(--c-text);color:var(--c-on-accent);font-weight:var(--polis-weight-semibold);font-size:20px;padding:0 18px}
 .btn-anim:hover{background:var(--c-accent-strong)}
 
-/* ---- Slide 02 · Composição dos insumos (grade D-02) ---- */
-.z{position:absolute}.z.empty{border:2px dashed var(--c-border)}
-.z1{left:120px;top:120px;width:970px;height:280px}
-.z1 h1{margin:0;font-family:var(--f-display);font-size:var(--polis-size-h1);line-height:1.04;font-weight:var(--polis-weight-bold);letter-spacing:-1px}
-.z1 .h2{margin:22px 0 0;font-size:var(--polis-size-body);line-height:1.32;max-width:940px}
-.z1 .claim{display:inline-block;margin-top:14px;font-size:18px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;color:var(--c-claim-hipotese);padding:2px 8px}
-.z2{left:1398px;top:120px;width:402px;height:324px;display:grid;align-content:start;gap:22px}
-.card{border-top:4px solid var(--c-accent-strong);padding-top:10px}
-.card b{display:block;font-family:var(--f-display);font-size:60px;line-height:1;font-weight:var(--polis-weight-black);color:var(--c-accent-strong)}
-.card span{display:block;font-size:22px;margin-top:6px}
-.card small{display:block;font-size:16px;color:var(--c-text-2);margin-top:6px;line-height:1.3}
-.dome{left:360px;top:380px;width:1200px;height:500px;clip-path:ellipse(600px 500px at 50% 100%);display:grid;place-items:center;align-content:center;gap:14px;text-align:center}
-.st{border:3px solid var(--c-text);padding:12px 24px;max-width:620px}.st b{display:block;font-family:var(--f-display);font-size:26px}.st span{display:block;font-size:18px;color:var(--c-text-2);margin-top:4px}
-.baseline{position:absolute;left:400px;top:879px;width:1120px;height:var(--polis-rule);background:var(--c-text)}
-.z3{left:320px;top:896px;width:1280px;height:56px;display:grid;place-items:center;font-size:var(--polis-size-small);color:var(--c-text-2);text-align:center}
-.tag{position:absolute;left:8px;top:6px;font-size:16px;color:var(--c-text-2)}
 
 /* ---- Slides 02–30 · palco 3D (domo 1680×670, base em y 950) ---- */
 .gl{position:absolute;inset:0;pointer-events:none;opacity:0;clip-path:ellipse(840px 670px at 960px 950px);transition:opacity var(--polis-dur-base) var(--polis-ease-inout),clip-path var(--polis-dur-slow) var(--polis-ease-inout)}
@@ -53,60 +37,79 @@ button{font:inherit;cursor:pointer}
 .nogl{display:none;position:absolute;left:120px;top:640px;width:1680px;text-align:center;font-size:var(--polis-size-small);color:var(--c-text-2)}
 .slide.cut{transition:none}
 
-/* ---- Slides 13–14 · simulação: controle deslizante de cenário + narrativa causal ----
+/* ---- Slides 03–04 · simulação: painel de cenário (adaptador da referência de UI) ----
+   Cartão claro, cantos arredondados (exceção documentada: --polis-sim-radius), trilho fino, polegar branco.
    Zona 0 verde (0–33 %), 1 amarelo (34–66 %), 2 vermelho (67–100 %). Cor nunca sozinha: rótulo + ícone. */
-.sim{--sim-accent:var(--polis-sim-green);--sim-ink:var(--polis-sim-green);--sim-on:var(--polis-white);--v:15%}
-.sim[data-zone="1"]{--sim-accent:var(--polis-sim-yellow);--sim-ink:var(--polis-sim-yellow-ink);--sim-on:var(--polis-ink)}
-.sim[data-zone="2"]{--sim-accent:var(--polis-sim-red);--sim-ink:var(--polis-sim-red);--sim-on:var(--polis-white)}
-.sim-eb{position:absolute;left:120px;right:120px;top:36px;margin:0;display:flex;gap:24px;font-size:var(--polis-size-small);line-height:1.1;letter-spacing:var(--polis-tracking-label);text-transform:uppercase;font-weight:var(--polis-weight-semibold);color:var(--sim-ink);transition:color var(--polis-dur-base) var(--polis-ease-inout)}
-.sim-eb .sp{flex:1}.sim-eb .clock{color:var(--c-text-2);font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:0}
-.sim-ctl{position:absolute;left:120px;top:80px;width:880px}
-.sim-head{display:flex;align-items:center;gap:16px;height:38px}
-.sim-head .lbl{font-size:var(--polis-size-small);font-weight:var(--polis-weight-semibold)}
-.sim-head .sp{flex:1}
-.sim-head output{font-family:var(--f-display);font-size:32px;font-weight:var(--polis-weight-bold);font-variant-numeric:tabular-nums;color:var(--sim-ink)}
-.sim-pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:var(--sim-accent);color:var(--sim-on);font-size:24px;font-weight:var(--polis-weight-semibold);letter-spacing:var(--polis-tracking-label);text-transform:uppercase;transition:background var(--polis-dur-fast) var(--polis-ease-out),color var(--polis-dur-fast)}
-.ico{width:22px;height:22px;flex:none;display:inline-block;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.sim{--sim-accent:var(--polis-sim-green);--sim-ink:var(--polis-sim-green);--v:15%}
+.sim[data-zone="1"]{--sim-accent:var(--polis-sim-yellow);--sim-ink:var(--polis-sim-yellow-ink)}
+.sim[data-zone="2"]{--sim-accent:var(--polis-sim-red);--sim-ink:var(--polis-sim-red)}
+.sim-card{position:absolute;left:120px;top:16px;width:1680px;height:262px;padding:16px 28px 18px;background:var(--c-bg);border:1px solid var(--polis-gray-200);border-radius:var(--polis-sim-radius);box-shadow:0 2px 14px rgba(30,34,38,.06);display:grid;grid-template-columns:380px 560px 1fr;grid-template-rows:36px 1fr;column-gap:32px;row-gap:12px}
+.sim-top{grid-column:1/-1;display:flex;align-items:center;gap:16px;min-width:0}
+.sim-top h2{margin:0;font-family:var(--f-text);font-size:28px;line-height:1.1;font-weight:var(--polis-weight-semibold);color:var(--c-text);white-space:nowrap}
+.sim-top .sp{flex:1}
+.sim-top .clock{font-size:var(--polis-size-small);color:var(--c-text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sim-pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 10px;border-radius:999px;background:color-mix(in srgb,var(--sim-accent) 14%,var(--polis-white));color:var(--sim-ink);font-size:var(--polis-size-small);font-weight:var(--polis-weight-semibold);letter-spacing:var(--polis-tracking-label);text-transform:uppercase;white-space:nowrap;transition:background var(--polis-dur-fast) var(--polis-ease-out),color var(--polis-dur-fast)}
+.ico{width:20px;height:20px;flex:none;display:inline-block;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
 [data-ico="0"],.sim[data-zone="0"] .sim-pill .ico{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm-1.6 15.6-4.7-4.7 1.9-1.9 2.8 2.8 6.2-6.2 1.9 1.9z'/%3E%3C/svg%3E")}
 [data-ico="1"],.sim[data-zone="1"] .sim-pill .ico{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 0 22h24zm-1.3 7h2.6v7h-2.6zm0 9h2.6v2.6h-2.6z'/%3E%3C/svg%3E")}
 [data-ico="2"],.sim[data-zone="2"] .sim-pill .ico{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 1h10l6 6v10l-6 6H7l-6-6V7zm-.5 9.7v2.6h11v-2.6z'/%3E%3C/svg%3E")}
-.sim-row{display:flex;align-items:center;gap:12px;height:60px;margin-top:6px}
-.sim-step{width:56px;height:56px;flex:none;border:2px solid var(--c-text);background:var(--c-bg);color:var(--c-text);font-size:32px;line-height:1;font-weight:var(--polis-weight-bold)}
-.sim-step:hover{background:var(--c-surface)}
-.sim-range{flex:1;height:60px;margin:0;-webkit-appearance:none;appearance:none;background:
-  linear-gradient(to right,var(--sim-accent) 0 var(--v),transparent var(--v)) center/100% 14px no-repeat,
-  linear-gradient(to right,rgba(27,127,69,.22) 0 33.33%,rgba(224,161,0,.28) 33.33% 66.66%,rgba(215,25,31,.22) 66.66%) center/100% 14px no-repeat;cursor:pointer;touch-action:none}
-.sim-range::-webkit-slider-runnable-track{height:60px;background:transparent}
-.sim-range::-moz-range-track{height:14px;background:transparent}
-.sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:8px;background:var(--c-bg);border:5px solid var(--sim-accent);box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.sim-range::-moz-range-thumb{width:34px;height:34px;border-radius:0;background:var(--c-bg);border:5px solid var(--sim-accent);box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.sim-range:focus-visible{outline:3px solid var(--c-focus);outline-offset:4px}
-.sim-zones{display:grid;grid-template-columns:repeat(3,1fr);margin:4px 68px 0;height:34px}
-.sim-zones button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0 4px;font-size:24px;font-weight:var(--polis-weight-semibold);color:var(--zc);opacity:.7}
+/* A · número principal + 2 indicadores */
+.sim-big{display:flex;flex-direction:column;min-width:0}
+.sim-big .val{font-family:var(--f-text);font-size:68px;line-height:1;font-weight:var(--polis-weight-semibold);letter-spacing:-.01em;color:var(--sim-ink);font-variant-numeric:tabular-nums;transition:color var(--polis-dur-base) var(--polis-ease-inout)}
+.sim-big .cap{margin-top:4px;font-size:var(--polis-size-small);line-height:1.1;color:var(--c-text-2)}
+.sim-kpi{margin:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sim-kpi dt{font-size:var(--polis-size-small);line-height:1.1;color:var(--c-text-2);white-space:nowrap}
+.sim-kpi dd{margin:2px 0 0;font-size:28px;line-height:1.05;font-weight:var(--polis-weight-semibold);font-variant-numeric:tabular-nums;color:var(--c-text);white-space:nowrap}
+/* B · controle deslizante */
+.sim-ctl{display:flex;flex-direction:column;min-width:0}
+.sim-head{display:flex;align-items:baseline;height:32px}
+.sim-head .lbl{font-size:var(--polis-size-small);font-weight:var(--polis-weight-medium);color:var(--c-text)}
+.sim-head .sp{flex:1}
+.sim-head output{font-size:28px;font-weight:var(--polis-weight-semibold);font-variant-numeric:tabular-nums;color:var(--c-text)}
+.sim-range{width:100%;height:36px;margin:2px 0 0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer;touch-action:none}
+.sim-range::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(to right,var(--polis-ink) 0 var(--v),var(--polis-gray-200) var(--v))}
+.sim-range::-moz-range-track{height:8px;border-radius:999px;background:var(--polis-gray-200)}
+.sim-range::-moz-range-progress{height:8px;border-radius:999px;background:var(--polis-ink)}
+.sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--polis-white);border:1px solid var(--polis-gray-300);box-shadow:0 2px 6px rgba(30,34,38,.28)}
+.sim-range::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--polis-white);border:1px solid var(--polis-gray-300);box-shadow:0 2px 6px rgba(30,34,38,.28)}
+.sim-range:focus-visible{outline:3px solid var(--c-focus);outline-offset:4px;border-radius:999px}
+.sim-zones{display:grid;grid-template-columns:repeat(3,1fr);height:30px}
+.sim-zones button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font-size:var(--polis-size-small);font-weight:var(--polis-weight-medium);color:var(--zc);opacity:.75}
 .sim-zones button:nth-child(1){--zc:var(--polis-sim-green);justify-self:start}
 .sim-zones button:nth-child(2){--zc:var(--polis-sim-yellow-ink);justify-self:center}
 .sim-zones button:nth-child(3){--zc:var(--polis-sim-red);justify-self:end}
-.sim-zones button[aria-current=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
-.sim-act{display:flex;gap:12px;margin-top:8px}
-.sim-act button{height:40px;padding:0 16px;border:2px solid var(--c-text);background:var(--c-bg);color:var(--c-text);font-size:24px;font-weight:var(--polis-weight-semibold)}
-.sim-act button:hover{background:var(--c-surface)}
-.sim-act button[aria-pressed=true]{background:var(--c-text);color:var(--c-on-accent)}
-.sim-story{position:absolute;left:1040px;top:80px;width:760px;height:138px;margin:0;padding:10px 16px;background:var(--c-surface);border-left:8px solid var(--sim-accent);overflow:hidden;transition:border-color var(--polis-dur-base) var(--polis-ease-inout)}
-.sim-story b{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:26px;line-height:1.15;color:var(--sim-ink)}
-.sim-story p{margin:6px 0 0;font-size:var(--polis-size-small);line-height:1.2}
-.sim-story table{border-collapse:collapse;width:100%;margin-top:2px;font-size:24px;line-height:1.05;font-variant-numeric:tabular-nums}
+.sim-zones button[aria-current=true]{opacity:1;font-weight:var(--polis-weight-semibold)}
+.sim-act{display:flex;align-items:center;gap:10px;margin-top:auto}
+.sim-step{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--polis-gray-300);background:var(--c-bg);color:var(--c-text);font-size:26px;line-height:1;padding:0}
+.sim-act .txt{height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--polis-gray-100);color:var(--c-text);font-size:var(--polis-size-small);font-weight:var(--polis-weight-medium);white-space:nowrap}
+.sim-step:hover,.sim-act .txt:hover{background:var(--polis-gray-200)}
+.sim-act .txt[aria-pressed=true]{background:var(--polis-ink);color:var(--polis-white)}
+.sim-step:focus-visible,.sim-act .txt:focus-visible,.sim-zones button:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+/* C · narrativa causal */
+.sim-story{margin:0;padding:12px 18px;border-radius:calc(var(--polis-sim-radius) * .7);background:var(--polis-gray-100);overflow:hidden;min-width:0}
+.sim-story b{display:flex;align-items:center;gap:8px;font-size:26px;line-height:1.15;font-weight:var(--polis-weight-semibold);color:var(--c-text)}
+.sim-story b .ico{color:var(--sim-ink)}
+.sim-story p{margin:6px 0 0;font-size:var(--polis-size-small);line-height:1.2;color:var(--c-text)}
+.sim-story table{border-collapse:collapse;width:100%;margin-top:4px;font-size:var(--polis-size-small);line-height:1.12;font-variant-numeric:tabular-nums}
 .sim-story th,.sim-story td{text-align:right;padding:1px 8px}.sim-story th:first-child,.sim-story td:first-child{text-align:left;padding-left:0}
-.sim-story th{font-weight:var(--polis-weight-semibold);color:var(--c-text-2)}
-.sim-story td.d{font-weight:var(--polis-weight-bold);color:var(--sim-ink)}
-.sim-kpi{position:absolute;left:1040px;top:222px;width:760px;height:58px;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.sim-kpi div{border-top:3px solid var(--c-border);padding-top:3px}
-.sim-kpi div:first-child{border-top-color:var(--sim-accent)}
-.sim-kpi dt{font-size:24px;line-height:1.1;color:var(--c-text-2)}
-.sim-kpi dd{margin:2px 0 0;font-family:var(--f-display);font-size:28px;line-height:1;font-weight:var(--polis-weight-bold);font-variant-numeric:tabular-nums}
-.sim-kpi div:first-child dd{color:var(--sim-ink)}
-/* comparar: a tabela ocupa o lugar dos indicadores */
-.sim.cmp .sim-story{height:200px}.sim.cmp .sim-kpi{display:none}
-.sim-note{position:absolute;left:120px;top:956px;margin:0;font-size:24px;color:var(--c-text-2)}
+.sim-story th{font-weight:var(--polis-weight-medium);color:var(--c-text-2)}
+.sim-story td.d{font-weight:var(--polis-weight-semibold);color:var(--sim-ink)}
+.sim-note{position:absolute;left:120px;top:954px;margin:0;font-size:var(--polis-size-small);color:var(--c-text-2)}
+/* Slide 04 · legenda permanente das etapas do posto */
+.flow-leg{position:absolute;left:120px;top:296px;width:270px;padding:12px 14px;background:var(--c-bg);border:1px solid var(--polis-gray-200);border-radius:calc(var(--polis-sim-radius) * .7)}
+.flow-leg ol{margin:0;padding:0;list-style:none}
+.flow-leg h3{margin:0 0 6px;font-family:var(--f-text);font-size:var(--polis-size-small);font-weight:var(--polis-weight-semibold);color:var(--c-text-2)}
+.flow-leg li{display:flex;align-items:center;gap:10px;height:30px;font-size:var(--polis-size-small);color:var(--c-text)}
+.flow-n{width:26px;height:26px;flex:none;border-radius:50%;display:inline-grid;place-items:center;background:var(--fc);color:var(--polis-white);font-size:18px;font-weight:var(--polis-weight-semibold);line-height:1}
+.flow-arw{width:22px;height:22px;flex:none;margin-left:auto;background:var(--fc);-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat}
+[data-f=entrada]{--fc:var(--polis-flow-entrada);--arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h14l-5-5 2-2 9 7-9 7-2-2 5-5H2z'/%3E%3C/svg%3E")}
+[data-f=recepcao]{--fc:var(--polis-flow-recepcao)}[data-f=triagem]{--fc:var(--polis-flow-triagem)}[data-f=espera]{--fc:var(--polis-flow-espera)}[data-f=atendimento]{--fc:var(--polis-flow-atendimento)}
+[data-f=saida]{--fc:var(--polis-flow-saida);--arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h9v3H6v12h6v3H3zm10 4 2-2 7 7-7 7-2-2 3.5-3.5H9v-3h7.5z'/%3E%3C/svg%3E")}
+/* rótulos sobre a maquete (posicionados pela câmera a cada quadro) */
+.tags3d{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity var(--polis-dur-base) var(--polis-ease-inout)}
+.tags3d.on{opacity:1}
+.tag3d{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 3px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 5px rgba(30,34,38,.22);font-size:var(--polis-size-small);font-weight:var(--polis-weight-medium);color:var(--c-text);white-space:nowrap;will-change:transform}
+.tag3d::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:var(--fc)}
 
 /* ---- Barra do player (comum) ---- */
 .bar{position:absolute;left:120px;right:120px;top:992px;height:56px;display:flex;align-items:center;gap:12px;font-size:18px;color:var(--c-text-2)}
@@ -130,64 +133,48 @@ button{font:inherit;cursor:pointer}
 </section>
 
 <section class="slide s3d" data-scene="1a" aria-roledescription="slide" aria-label="Slide 02 · Uma decisão política"><p class="sr">Cena 3D do Insumo B, 1a · A decisão.</p></section>
-<section class="slide s3d" data-scene="1b" aria-roledescription="slide" aria-label="Slide 03 · Dimensão social"><p class="sr">Cena 3D do Insumo B, 1b · A decisão.</p></section>
-<section class="slide s3d" data-scene="1c" aria-roledescription="slide" aria-label="Slide 04 · Dimensão econômica"><p class="sr">Cena 3D do Insumo B, 1c · A decisão.</p></section>
-<section class="slide s3d" data-scene="1d" aria-roledescription="slide" aria-label="Slide 05 · Dimensões ambiental e jurídica"><p class="sr">Cena 3D do Insumo B, 1d · A decisão.</p></section>
-<section class="slide s3d" data-scene="1e" aria-roledescription="slide" aria-label="Slide 06 · Um sistema interligado"><p class="sr">Cena 3D do Insumo B, 1e · A decisão.</p></section>
-<section class="slide s3d" data-scene="2a" aria-roledescription="slide" aria-label="Slide 07 · Uma rede de relações"><p class="sr">Cena 3D do Insumo B, 2a · Complexidade e ciência.</p></section>
-<section class="slide s3d" data-scene="2b" aria-roledescription="slide" aria-label="Slide 08 · Wicked problems"><p class="sr">Cena 3D do Insumo B, 2b · Complexidade e ciência.</p></section>
-<section class="slide s3d" data-scene="2c" aria-roledescription="slide" aria-label="Slide 09 · Ciência para sistemas complexos"><p class="sr">Cena 3D do Insumo B, 2c · Complexidade e ciência.</p></section>
-<section class="slide s3d" data-scene="2d" aria-roledescription="slide" aria-label="Slide 10 · Referências internacionais"><p class="sr">Cena 3D do Insumo B, 2d · Complexidade e ciência.</p></section>
-<section class="slide s3d" data-scene="2e" aria-roledescription="slide" aria-label="Slide 11 · A lacuna de acesso"><p class="sr">Cena 3D do Insumo B, 2e · Complexidade e ciência.</p></section>
-<section class="slide s3d" data-scene="3a" aria-roledescription="slide" aria-label="Slide 12 · Santos, maquete urbana"><p class="sr">Maquete 3D ilustrativa de Santos: quadras, canais, orla, Monte Serrat, porto e um posto de saúde em destaque.</p></section>
-<section class="slide s3d sim" data-scene="3b" data-sim="transito" data-zone="0" aria-roledescription="slide" aria-label="Slide 13 · Trânsito na orla">
-  <p class="sim-eb"><span>Simulação ilustrativa · Trânsito na orla · pico com obra viária</span><span class="sp"></span><span class="clock"></span></p>
-  <div class="sim-ctl">
-    <div class="sim-head"><span class="lbl" id="lbl-transito">Pressão sobre o trânsito</span><span class="sim-pill"><i class="ico"></i><span class="zn">Fluxo livre</span></span><span class="sp"></span><output for="rng-transito">15 %</output></div>
-    <div class="sim-row"><button class="sim-step" type="button" data-d="-5" aria-label="Reduzir a pressão">−</button><input class="sim-range" id="rng-transito" type="range" min="0" max="100" step="1" value="15" aria-labelledby="lbl-transito"><button class="sim-step" type="button" data-d="5" aria-label="Aumentar a pressão">+</button></div>
-    <div class="sim-zones" role="group" aria-label="Ir para um estado"><button type="button" data-z="0"><i class="ico" data-ico="0"></i>Fluxo livre</button><button type="button" data-z="1"><i class="ico" data-ico="1"></i>Atenção</button><button type="button" data-z="2"><i class="ico" data-ico="2"></i>Crítico</button></div>
-    <div class="sim-act"><button type="button" class="sim-reset">Redefinir</button><button type="button" class="sim-cmp" aria-pressed="false">Comparar com situação inicial</button></div>
+<section class="slide s3d sim" data-scene="3b" data-sim="transito" data-zone="0" aria-roledescription="slide" aria-label="Slide 03 · Trânsito na orla">
+  <div class="sim-card">
+    <div class="sim-top"><h2>Simulação de trânsito — Orla de Santos</h2><span class="sim-pill"><i class="ico"></i><span class="zn"></span></span><span class="sp"></span><span class="clock"></span></div>
+    <div class="sim-big"><span class="val" data-k="velocidade">–</span><span class="cap">Velocidade média simulada</span><dl class="sim-kpi"><div><dt>Fila estimada</dt><dd data-k="fila">–</dd></div><div><dt>Veículos no trecho</dt><dd data-k="veiculos">–</dd></div></dl></div>
+    <div class="sim-ctl">
+      <div class="sim-head"><span class="lbl" id="lbl-transito">Pressão sobre o trânsito</span><span class="sp"></span><output for="rng-transito">15 %</output></div>
+      <input class="sim-range" id="rng-transito" type="range" min="0" max="100" step="1" value="15" aria-labelledby="lbl-transito">
+      <div class="sim-zones" role="group" aria-label="Ir para um estado"><button type="button" data-z="0"><i class="ico" data-ico="0"></i>Fluxo livre</button><button type="button" data-z="1"><i class="ico" data-ico="1"></i>Atenção</button><button type="button" data-z="2"><i class="ico" data-ico="2"></i>Crítico</button></div>
+      <div class="sim-act"><button class="sim-step" type="button" data-d="-5" aria-label="Reduzir a pressão">−</button><button class="sim-step" type="button" data-d="5" aria-label="Aumentar a pressão">+</button><button type="button" class="txt sim-reset">Redefinir</button><button type="button" class="txt sim-cmp" aria-pressed="false">Comparar com o início</button></div>
+    </div>
+    <div class="sim-story"><b class="h"><i class="ico" data-ico="0"></i><span></span></b><p></p></div>
   </div>
-  <div class="sim-story"><b class="h"><i class="ico" data-ico="0"></i><span></span></b><p></p></div>
-  <dl class="sim-kpi"><div><dt>Velocidade</dt><dd data-k="velocidade">–</dd></div><div><dt>Fila</dt><dd data-k="fila">–</dd></div><div><dt>Percurso 900 m</dt><dd data-k="tempo">–</dd></div><div><dt>Veículos</dt><dd data-k="veiculos">–</dd></div></dl>
-  <p class="sim-note">Simulação ilustrativa. Parâmetros: hipóteses de demonstração. Não é previsão validada para Santos.</p>
+  <p class="sim-note">Simulação ilustrativa. Os valores não representam dados medidos de Santos.</p>
   <p class="sr" aria-live="polite" data-live></p>
 </section>
-<section class="slide s3d sim" data-scene="3c" data-sim="posto" data-zone="0" aria-roledescription="slide" aria-label="Slide 14 · Posto de saúde">
-  <p class="sim-eb"><span>Simulação ilustrativa · Posto de saúde · fluxo de atendimento</span><span class="sp"></span><span class="clock"></span></p>
-  <div class="sim-ctl">
-    <div class="sim-head"><span class="lbl" id="lbl-posto">Pressão sobre o atendimento</span><span class="sim-pill"><i class="ico"></i><span class="zn">Atendimento estável</span></span><span class="sp"></span><output for="rng-posto">15 %</output></div>
-    <div class="sim-row"><button class="sim-step" type="button" data-d="-5" aria-label="Reduzir a pressão">−</button><input class="sim-range" id="rng-posto" type="range" min="0" max="100" step="1" value="15" aria-labelledby="lbl-posto"><button class="sim-step" type="button" data-d="5" aria-label="Aumentar a pressão">+</button></div>
-    <div class="sim-zones" role="group" aria-label="Ir para um estado"><button type="button" data-z="0"><i class="ico" data-ico="0"></i>Estável</button><button type="button" data-z="1"><i class="ico" data-ico="1"></i>Atenção</button><button type="button" data-z="2"><i class="ico" data-ico="2"></i>Crítico</button></div>
-    <div class="sim-act"><button type="button" class="sim-reset">Redefinir</button><button type="button" class="sim-cmp" aria-pressed="false">Comparar com situação inicial</button></div>
+<section class="slide s3d sim" data-scene="3c" data-sim="posto" data-zone="0" aria-roledescription="slide" aria-label="Slide 04 · Posto de saúde">
+  <div class="sim-card">
+    <div class="sim-top"><h2>Simulação de atendimento — Posto de saúde</h2><span class="sim-pill"><i class="ico"></i><span class="zn"></span></span><span class="sp"></span><span class="clock"></span></div>
+    <div class="sim-big"><span class="val" data-k="esperaMedia">–</span><span class="cap">Espera média simulada</span><dl class="sim-kpi"><div><dt>Aguardando</dt><dd data-k="aguardando">–</dd></div><div><dt>Capacidade</dt><dd data-k="capacidade">–</dd></div></dl></div>
+    <div class="sim-ctl">
+      <div class="sim-head"><span class="lbl" id="lbl-posto">Pressão sobre o atendimento</span><span class="sp"></span><output for="rng-posto">15 %</output></div>
+      <input class="sim-range" id="rng-posto" type="range" min="0" max="100" step="1" value="15" aria-labelledby="lbl-posto">
+      <div class="sim-zones" role="group" aria-label="Ir para um estado"><button type="button" data-z="0"><i class="ico" data-ico="0"></i>Estável</button><button type="button" data-z="1"><i class="ico" data-ico="1"></i>Atenção</button><button type="button" data-z="2"><i class="ico" data-ico="2"></i>Crítico</button></div>
+      <div class="sim-act"><button class="sim-step" type="button" data-d="-5" aria-label="Reduzir a pressão">−</button><button class="sim-step" type="button" data-d="5" aria-label="Aumentar a pressão">+</button><button type="button" class="txt sim-reset">Redefinir</button><button type="button" class="txt sim-cmp" aria-pressed="false">Comparar com o início</button></div>
+    </div>
+    <div class="sim-story"><b class="h"><i class="ico" data-ico="0"></i><span></span></b><p></p></div>
   </div>
-  <div class="sim-story"><b class="h"><i class="ico" data-ico="0"></i><span></span></b><p></p></div>
-  <dl class="sim-kpi"><div><dt>Aguardando</dt><dd data-k="aguardando">–</dd></div><div><dt>Espera média</dt><dd data-k="esperaMedia">–</dd></div><div><dt>Capacidade</dt><dd data-k="capacidade">–</dd></div><div><dt>Chegadas</dt><dd data-k="chegadas">–</dd></div></dl>
-  <p class="sim-note">Simulação ilustrativa. Parâmetros: hipóteses de demonstração. Não é previsão validada para Santos.</p>
+  <div class="flow-leg"><h3 id="leg-posto">Percurso do paciente</h3><ol aria-labelledby="leg-posto">
+    <li data-f="entrada"><span class="flow-n">1</span>Entrada<i class="flow-arw" aria-hidden="true"></i></li><li data-f="recepcao"><span class="flow-n">2</span>Recepção</li><li data-f="triagem"><span class="flow-n">3</span>Triagem</li>
+    <li data-f="espera"><span class="flow-n">4</span>Espera</li><li data-f="atendimento"><span class="flow-n">5</span>Atendimento</li><li data-f="saida"><span class="flow-n">6</span>Saída<i class="flow-arw" aria-hidden="true"></i></li></ol></div>
+  <p class="sim-note">Simulação ilustrativa. Os valores não representam dados medidos de Santos.</p>
   <p class="sr" aria-live="polite" data-live></p>
 </section>
-<section class="slide s3d" data-scene="4a" aria-roledescription="slide" aria-label="Slide 15 · Um único sistema"><p class="sr">Cena 3D do Insumo B, 4a · A transformação POLIS.</p></section>
-<section class="slide s3d" data-scene="4b" aria-roledescription="slide" aria-label="Slide 16 · Do sistema ao dispositivo"><p class="sr">Cena 3D do Insumo B, 4b · A transformação POLIS.</p></section>
-<section class="slide s3d" data-scene="4c" aria-roledescription="slide" aria-label="Slide 17 · POLIS"><p class="sr">Cena 3D do Insumo B, 4c · A transformação POLIS.</p></section>
-<section class="slide s3d" data-scene="5a" aria-roledescription="slide" aria-label="Slide 18 · Ingestão de documentos"><p class="sr">Cena 3D do Insumo B, 5a · Demonstração do produto.</p></section>
-<section class="slide s3d" data-scene="5b" aria-roledescription="slide" aria-label="Slide 19 · Análise por agentes"><p class="sr">Cena 3D do Insumo B, 5b · Demonstração do produto.</p></section>
-<section class="slide s3d" data-scene="5c" aria-roledescription="slide" aria-label="Slide 20 · Perguntas estratégicas"><p class="sr">Cena 3D do Insumo B, 5c · Demonstração do produto.</p></section>
-<section class="slide s3d" data-scene="5d" aria-roledescription="slide" aria-label="Slide 21 · Simulação de cenários"><p class="sr">Cena 3D do Insumo B, 5d · Demonstração do produto.</p></section>
-<section class="slide s3d" data-scene="5e" aria-roledescription="slide" aria-label="Slide 22 · Evidências a favor e contra"><p class="sr">Cena 3D do Insumo B, 5e · Demonstração do produto.</p></section>
-<section class="slide s3d" data-scene="5f" aria-roledescription="slide" aria-label="Slide 23 · Comparação internacional"><p class="sr">Cena 3D do Insumo B, 5f · Demonstração do produto.</p></section>
-<section class="slide s3d" data-scene="5g" aria-roledescription="slide" aria-label="Slide 24 · Argumentos salvos"><p class="sr">Cena 3D do Insumo B, 5g · Demonstração do produto.</p></section>
-<section class="slide s3d" data-scene="6a" aria-roledescription="slide" aria-label="Slide 25 · O plenário"><p class="sr">Cena 3D do Insumo B, 6a · Aplicação parlamentar.</p></section>
-<section class="slide s3d" data-scene="6b" aria-roledescription="slide" aria-label="Slide 26 · Pedido de palavra"><p class="sr">Cena 3D do Insumo B, 6b · Aplicação parlamentar.</p></section>
-<section class="slide s3d" data-scene="6c" aria-roledescription="slide" aria-label="Slide 27 · No telão do plenário"><p class="sr">Cena 3D do Insumo B, 6c · Aplicação parlamentar.</p></section>
-<section class="slide s3d" data-scene="7a" aria-roledescription="slide" aria-label="Slide 28 · Analisar. Simular. Decidir."><p class="sr">Cena 3D do Insumo B, 7a · Síntese.</p></section>
-<section class="slide s3d" data-scene="7b" aria-roledescription="slide" aria-label="Slide 29 · Três momentos"><p class="sr">Cena 3D do Insumo B, 7b · Síntese.</p></section>
-<section class="slide s3d" data-scene="7c" aria-roledescription="slide" aria-label="Slide 30 · POLIS"><p class="sr">Cena 3D do Insumo B, 7c · Síntese.</p></section>
+<section class="slide s3d" data-scene="P5" data-open aria-roledescription="slide" aria-label="Slide 05 · Um único sistema"><p class="sr">Os elementos do posto de saúde viram cubos e formam o pentágono do logo POLIS, na mesma posição do slide 01.</p></section>
+<section class="slide s3d" data-scene="4b" aria-roledescription="slide" aria-label="Slide 06 · Do sistema ao dispositivo"><p class="sr">Cena 3D do Insumo B, 4b · A transformação POLIS.</p></section>
+<section class="slide s3d" data-scene="5g" aria-roledescription="slide" aria-label="Slide 07 · Argumentos salvos"><p class="sr">Cena 3D do Insumo B, 5g · Demonstração do produto.</p></section>
+<section class="slide s3d" data-scene="6a" aria-roledescription="slide" aria-label="Slide 08 · O plenário"><p class="sr">Cena 3D do Insumo B, 6a · Aplicação parlamentar.</p></section>
+<section class="slide s3d" data-scene="6b" aria-roledescription="slide" aria-label="Slide 09 · Pedido de palavra"><p class="sr">Cena 3D do Insumo B, 6b · Aplicação parlamentar.</p></section>
+<section class="slide s3d" data-scene="6c" aria-roledescription="slide" aria-label="Slide 10 · No telão do plenário"><p class="sr">Cena 3D do Insumo B, 6c · Aplicação parlamentar.</p></section>
 
-<section class="slide s02" id="s02" aria-roledescription="slide" aria-label="Slide 31 · Composição dos insumos">
-  <div class="z z1"></div><div class="z z2"></div><div class="z dome"></div><div class="baseline"></div><div class="z z3"></div>
-</section>
 
-<div class="glwrap"><div class="gl" id="gl" aria-hidden="true"></div></div><p class="nogl">Este dispositivo não oferece WebGL: a cena 3D não aparece.</p>
+<div class="glwrap"><div class="gl" id="gl" aria-hidden="true"></div></div><div class="tags3d" id="tags3d" aria-hidden="true"></div><p class="nogl">Este dispositivo não oferece WebGL: a cena 3D não aparece.</p>
 <div class="bar"><button id="prev" aria-label="Slide anterior">←</button><button id="next" aria-label="Próximo slide">→</button><div class="prog" aria-hidden="true"><i id="progBar"></i></div><div class="pos" id="pos" aria-live="polite"></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -197,35 +184,9 @@ button{font:inherit;cursor:pointer}
 <script src="polis-santos.js"></script>
 <script src="polis-3d.js"></script>
 <script>
-const D={"frames": [{"ato": "01", "click": "02", "scene": "POLIS-A1-S01", "h1": "Um problema, uma pauta", "h2": "Problemas públicos complexos chegam à Câmara em um só documento. Esse documento de pauta concentra muitas variáveis ligadas entre si.", "cards": [{"value": "[X]", "label": "número e data do processo", "source": "Pauta real da Câmara de Santos (A SELECIONAR, P-05)"}], "caption": "Pauta real a selecionar.", "claim": "fato", "href": "insumo-a/#02"}, {"ato": "01", "click": "03", "scene": "POLIS-A1-S01", "h1": "Um problema, uma pauta", "h2": "O giro mostra a outra face do mesmo problema. Um wicked problem não tem definição única nem solução final. Caso-guia desta apresentação: filas e tempo de espera na saúde.", "cards": [{"value": "[X]", "label": "número e data do processo", "source": "Pauta real da Câmara de Santos (A SELECIONAR, P-05)"}], "caption": "Conceito consolidado; pauta real a selecionar.", "claim": "fato", "href": "insumo-a/#03"}, {"ato": "01", "click": "04", "scene": "POLIS-A1-S02", "h1": "Filtros antes do debate", "h2": "A pauta entra inteira no centro do fluxo circular. Antes do debate, ela atravessa filtros jurídicos e técnicos.", "cards": [{"value": "[X]", "label": "etapas no Regimento Interno", "source": "Regimento Interno da Câmara de Santos (A INVESTIGAR, P-06)"}], "caption": "Etapas e atores a validar no Regimento.", "claim": "hipótese", "href": "insumo-a/#04"}, {"ato": "01", "click": "05", "scene": "POLIS-A1-S02", "h1": "Filtros antes do debate", "h2": "Primeiro filtro: o ator A protocola a entrada da pauta. A função exata desse ator ainda precisa de validação.", "cards": [], "caption": "Ator A a validar no Regimento Interno.", "claim": "hipótese", "href": "insumo-a/#05"}, {"ato": "01", "click": "06", "scene": "POLIS-A1-S02", "h1": "Filtros antes do debate", "h2": "Segundo filtro: o ator B faz a análise jurídica. Ele confere a legalidade e a constitucionalidade da proposta.", "cards": [], "caption": "Função jurídica a confirmar no Regimento Interno.", "claim": "hipótese", "href": "insumo-a/#06"}, {"ato": "01", "click": "07", "scene": "POLIS-A1-S02", "h1": "Filtros antes do debate", "h2": "Terceiro filtro: o ator C faz a análise técnica. Essa análise acontece nas comissões, com etapas a validar.", "cards": [], "caption": "Comissões técnicas a validar no Regimento Interno.", "claim": "hipótese", "href": "insumo-a/#07"}, {"ato": "01", "click": "08", "scene": "POLIS-A1-S02", "h1": "Filtros antes do debate", "h2": "O documento percorre os filtros A, B e C. Cada etapa soma uma camada e uma fatia de cor.", "cards": [], "caption": "Sequência proposta; validar no Regimento Interno.", "claim": "proposta", "href": "insumo-a/#08"}, {"ato": "01", "click": "09", "scene": "POLIS-A1-S02", "h1": "Filtros antes do debate", "h2": "O ciclo se completa e o documento fica pronto. A pauta é projetada no telão do plenário para debate.", "cards": [{"value": "[X]", "label": "atores até o plenário", "source": "Regimento Interno da Câmara de Santos (A INVESTIGAR, P-06)"}], "caption": "Fluxo AS-IS proposto; fontes a investigar.", "claim": "proposta", "href": "insumo-a/#09"}, {"ato": "01", "click": "10", "scene": "POLIS-A1-S03", "h1": "Pauta densa demais", "h2": "A pauta chega pronta, mas longa demais para ler. Informação disponível não é o mesmo que informação compreendida.", "cards": [{"value": "[X]", "label": "páginas de uma pauta real", "source": "Pauta real e Diário Oficial de Santos (A VALIDAR, P-07)"}], "caption": "Número de páginas real a validar.", "claim": "hipótese", "href": "insumo-a/#10"}, {"ato": "01", "click": "11", "scene": "POLIS-A1-S03", "h1": "Pauta densa demais", "h2": "O documento inteiro entra na tela do celular. Sem estrutura visual, a leitura fica lenta e cansativa.", "cards": [], "caption": "Hipótese de comunicação, não achado empírico.", "claim": "hipótese", "href": "insumo-a/#11"}, {"ato": "01", "click": "12", "scene": "POLIS-A1-S03", "h1": "Pauta densa demais", "h2": "O scroll acelera e mostra o excesso de páginas. A responsabilidade da leitura fica na mão do vereador.", "cards": [{"value": "[X]", "label": "páginas de uma pauta real", "source": "Pauta real e Diário Oficial de Santos (A VALIDAR, P-07)"}], "caption": "Texto ilegível de propósito; conteúdo não validado.", "claim": "hipótese", "href": "insumo-a/#12"}, {"ato": "01", "click": "13", "scene": "POLIS-A1-S03", "h1": "Pauta densa demais", "h2": "Do celular, a cena se abre para o plenário. O debate começa sem um critério comum para priorizar evidências.", "cards": [], "caption": "Hipótese de comunicação, a validar com vereadores.", "claim": "hipótese", "href": "insumo-a/#13"}, {"ato": "01", "click": "14", "scene": "POLIS-A1-S03", "h1": "Pauta densa demais", "h2": "O calendário mostra o ritmo semanal de novas pautas. Esse ritmo deixa pouco tempo para analisar cada documento.", "cards": [{"value": "[X]", "label": "pautas por semana", "source": "Premissa do briefing; calendário da Câmara (A VALIDAR, P-07)"}], "caption": "Premissa do briefing, a validar no calendário.", "claim": "hipótese", "href": "insumo-a/#14"}, {"ato": "01", "click": "15", "scene": "POLIS-A1-S04", "h1": "O problema é global", "h2": "O globo gira e para no primeiro país citado. Legisladores relatam pouco tempo para analisar informação demais.", "cards": [{"value": "[X]", "label": "evidências com fonte primária", "source": "IPU, OECD ou estudo primário (A INVESTIGAR, P-01)"}], "caption": "País e evidência a investigar.", "claim": "hipótese", "href": "insumo-a/#15"}, {"ato": "01", "click": "16", "scene": "POLIS-A1-S04", "h1": "O problema é global", "h2": "Uma foto real do parlamento ocupa a moldura reservada. A imagem só entra com licença de uso verificada.", "cards": [], "caption": "Foto e bandeira com licença a verificar.", "claim": "hipótese", "href": "insumo-a/#16"}, {"ato": "01", "click": "17", "scene": "POLIS-A1-S04", "h1": "O problema é global", "h2": "O balão abre espaço para a evidência do país. A citação real entra com fonte, data e país.", "cards": [{"value": "[X]", "label": "ano da evidência", "source": "IPU, OECD ou estudo primário (A INVESTIGAR, P-01)"}], "caption": "Balão vazio até validar a citação real.", "claim": "hipótese", "href": "insumo-a/#17"}, {"ato": "01", "click": "18", "scene": "POLIS-A1-S04", "h1": "O problema é global", "h2": "Outros países entram em órbita ao redor do globo. A sobrecarga de informação aparece como problema estrutural dos parlamentos.", "cards": [{"value": "[X]", "label": "países com evidência validada", "source": "IPU, OECD ou estudo primário (A INVESTIGAR, P-01)"}], "caption": "Hipótese até reunir evidências reais.", "claim": "hipótese", "href": "insumo-a/#18"}, {"ato": "01", "click": "19", "scene": "POLIS-A1-S05", "h1": "Consequências na decisão", "h2": "A órbita de problemas agora gira dentro da cabeça. Pouca evidência na decisão abre a pergunta: como decidir melhor?", "cards": [{"value": "1988", "label": "teoria da carga cognitiva", "source": "Sweller (1988), doi:10.1207/s15516709cog1202_4"}], "caption": "Evidência: ligação com o legislativo é hipótese.", "claim": "hipótese", "href": "insumo-a/#19"}, {"ato": "01", "click": "20", "scene": "POLIS-A1-S05", "h1": "Consequências na decisão", "h2": "Sem visualizar cenários, os argumentos ficam frágeis no debate. Daí surge a pergunta: como ver e simular cenários?", "cards": [{"value": "1988", "label": "teoria da carga cognitiva", "source": "Sweller (1988), doi:10.1207/s15516709cog1202_4"}], "caption": "Visão: ligação com o legislativo é hipótese.", "claim": "hipótese", "href": "insumo-a/#20"}, {"ato": "01", "click": "21", "scene": "POLIS-A1-S05", "h1": "Consequências na decisão", "h2": "Sem cruzar dados, a análise fica rasa e isolada. Daí surge a pergunta: como achar padrões nos dados? Essas perguntas guiam todo o restante da apresentação.", "cards": [{"value": "1988", "label": "teoria da carga cognitiva", "source": "Sweller (1988), doi:10.1207/s15516709cog1202_4"}], "caption": "Padrão: ligação com o legislativo é hipótese.", "claim": "hipótese", "href": "insumo-a/#21"}, {"ato": "02", "click": "22", "scene": "POLIS-A2-S01", "h1": "Prática de outros parlamentos", "h2": "O globo volta, agora com a leitura da solução. A Finlândia mantém um comitê permanente que faz prospectiva.", "cards": [{"value": "[X]", "label": "ano de criação do comitê", "source": "Eduskunta, Committee for the Future (A VALIDAR)"}], "caption": "Fonte primária identificada; citação e foto a validar.", "claim": "fato", "href": "insumo-a/#22"}, {"ato": "02", "click": "23", "scene": "POLIS-A2-S01", "h1": "Prática de outros parlamentos", "h2": "O globo gira e para no Brasil, segundo caso. A Câmara dos Deputados usa o ecossistema de IA Ulysses.", "cards": [{"value": "[X]", "label": "ferramentas do ecossistema Ulysses", "source": "OECD.AI, Ulysses (A VALIDAR)"}], "caption": "Caso de IA; foto do plenário com licença pendente.", "claim": "fato", "href": "insumo-a/#23"}, {"ato": "02", "click": "24", "scene": "POLIS-A2-S01", "h1": "Prática de outros parlamentos", "h2": "A IPU publicou diretrizes globais para IA em parlamentos. Um quarto caso ainda está em investigação nas fontes. Nenhum desses casos usa a POLIS; eles mostram a prática.", "cards": [{"value": "[X]", "label": "mês de publicação das diretrizes", "source": "IPU, Guidelines for AI in parliaments (A VALIDAR)"}], "caption": "Caso D a investigar; logo IPU com uso a verificar.", "claim": "fato", "href": "insumo-a/#24"}, {"ato": "02", "click": "25", "scene": "POLIS-A2-S02", "h1": "O motor por dentro", "h2": "O motor aparece vazio dentro de um retângulo simples. Cada camada entra em ordem e acende ao chegar.", "cards": [], "caption": "Cliques do motor em proposta, a aprovar.", "claim": "proposta", "href": "insumo-a/#25"}, {"ato": "02", "click": "26", "scene": "POLIS-A2-S02", "h1": "O motor por dentro", "h2": "A primeira camada é a ciência dos sistemas complexos. O motor usa pensamento sistêmico e System Dynamics, de Forrester.", "cards": [{"value": "[X]", "label": "casos de System Dynamics em empresas", "source": "systemdynamics.org (A INVESTIGAR, P-03)"}], "caption": "Referência consolidada; prova de uso empresarial a investigar.", "claim": "fato", "href": "insumo-a/#26"}, {"ato": "02", "click": "27", "scene": "POLIS-A2-S02", "h1": "O motor por dentro", "h2": "A segunda camada reúne os métodos de análise do problema. Entram Iceberg, pontos de Meadows e análise quali e quanti.", "cards": [{"value": "[X]", "label": "pontos de alavancagem de Meadows", "source": "Meadows (1999), Leverage Points"}], "caption": "Meadows consolidado; fonte do Iceberg a escolher.", "claim": "fato", "href": "insumo-a/#27"}, {"ato": "02", "click": "28", "scene": "POLIS-A2-S02", "h1": "O motor por dentro", "h2": "A terceira camada é a tecnologia: dados públicos e agentes. As engrenagens giram juntas e ligam modelo, base e busca.", "cards": [], "caption": "Arquitetura proposta; nenhuma métrica de desempenho exibida.", "claim": "proposta", "href": "insumo-a/#28"}, {"ato": "02", "click": "29", "scene": "POLIS-A2-S02", "h1": "O motor por dentro", "h2": "O documento da pauta atravessa o motor em funcionamento. O resultado sai como um holograma visível para todos.", "cards": [], "caption": "Saída ilustrativa; conteúdo real entra na próxima cena.", "claim": "proposta", "href": "insumo-a/#29"}, {"ato": "02", "click": "30", "scene": "POLIS-A2-S03", "h1": "Filas na saúde", "h2": "A pauta sobre filas na saúde entra no motor. O texto vai ao pentágono das dimensões e ao agente.", "cards": [{"value": "[X]", "label": "tempo médio de espera em Santos", "source": "DATASUS ou Prefeitura de Santos (A INVESTIGAR, P-04)"}], "caption": "Caso ativo: filas na saúde; trânsito é variação.", "claim": "proposta", "href": "insumo-a/#30"}, {"ato": "02", "click": "31", "scene": "POLIS-A2-S03", "h1": "Filas na saúde", "h2": "Uma dimensão acende por vez e mostra suas ligações. A fila afeta orçamento, território e o tempo das pessoas.", "cards": [], "caption": "Ligações ilustrativas, a validar com dados reais.", "claim": "hipótese", "href": "insumo-a/#31"}, {"ato": "02", "click": "32", "scene": "POLIS-A2-S03", "h1": "Filas na saúde", "h2": "A fila vira um estoque de pacientes à espera. A entrada enche o estoque e o atendimento o esvazia. Um laço reforça a fila e outro a equilibra.", "cards": [{"value": "[X]", "label": "pacientes na fila", "source": "Simulação demonstrativa (P-04)"}], "caption": "Dados demonstrativos até validar o indicador real.", "claim": "hipótese", "href": "insumo-a/#32"}, {"ato": "02", "click": "33", "scene": "POLIS-A2-S04", "h1": "A estrutura do problema", "h2": "O sistema mapeia a pauta e a divide em blocos. Cada bloco recebe a cor e a forma da categoria.", "cards": [], "caption": "Processo proposto de estruturação do documento.", "claim": "proposta", "href": "insumo-a/#33"}, {"ato": "02", "click": "34", "scene": "POLIS-A2-S04", "h1": "A estrutura do problema", "h2": "Os blocos descem pelos níveis do Iceberg até o fundo. Eventos, padrões, estruturas e modelos mentais ficam separados.", "cards": [{"value": "[X]", "label": "níveis do Iceberg", "source": "Modelo Iceberg (fonte A INVESTIGAR, P-03)"}], "caption": "Fonte de referência do Iceberg a escolher.", "claim": "fato", "href": "insumo-a/#34"}, {"ato": "02", "click": "35", "scene": "POLIS-A2-S04", "h1": "A estrutura do problema", "h2": "Ao lado do Iceberg, surge a escala de Meadows. Quanto mais fundo o nível, mais dura a mudança. Blocos qualitativos e quantitativos ficam em colunas separadas.", "cards": [{"value": "[X]", "label": "pontos de alavancagem", "source": "Meadows (1999), Leverage Points"}], "caption": "Meadows consolidado; fonte do Iceberg a escolher.", "claim": "fato", "href": "insumo-a/#35"}, {"ato": "02", "click": "36", "scene": "POLIS-A2-S05", "h1": "Do técnico ao claro", "h2": "A análise técnica gera uma rede densa de variáveis. Muitos laços de causa e efeito tornam a leitura difícil.", "cards": [], "caption": "Rede ilustrativa; demonstração de interface.", "claim": "proposta", "href": "insumo-a/#36"}, {"ato": "02", "click": "37", "scene": "POLIS-A2-S05", "h1": "Do técnico ao claro", "h2": "Um feixe de tradução varre a rede para a direita. Cada termo técnico vira um ícone ou uma imagem simples. Antes e depois mostram a mesma informação, com menos esforço.", "cards": [], "caption": "Ganho de clareza a testar com usuários.", "claim": "hipótese", "href": "insumo-a/#37"}, {"ato": "02", "click": "38", "scene": "POLIS-A2-S06", "h1": "Cenários lado a lado", "h2": "O primeiro grupo de respostas aponta onde intervir no problema. Ele mostra alavancas, equilíbrio entre forças e um roteiro.", "cards": [], "caption": "Respostas demonstrativas; base do governo a inserir.", "claim": "proposta", "href": "insumo-a/#38"}, {"ato": "02", "click": "39", "scene": "POLIS-A2-S06", "h1": "Cenários lado a lado", "h2": "O segundo grupo abre a visualização e a simulação. A simulação usa o estoque e fluxo da fila.", "cards": [], "caption": "Simulação demonstrativa, sem previsão exata.", "claim": "proposta", "href": "insumo-a/#39"}, {"ato": "02", "click": "40", "scene": "POLIS-A2-S06", "h1": "Cenários lado a lado", "h2": "Os cenários A, B e C rodam ao mesmo tempo. Cada curva tem traço próprio e premissas visíveis.", "cards": [{"value": "[X]", "label": "redução da fila no cenário A", "source": "Simulação demonstrativa (P-04)"}], "caption": "Curvas demonstrativas até validar os dados reais.", "claim": "hipótese", "href": "insumo-a/#40"}, {"ato": "02", "click": "41", "scene": "POLIS-A2-S06", "h1": "Cenários lado a lado", "h2": "A comparação dos cenários gera o primeiro resultado da análise. O cenário de melhor efeito recebe destaque e forma própria.", "cards": [{"value": "[X]", "label": "diferença entre melhor e pior cenário", "source": "Simulação demonstrativa (P-04)"}], "caption": "Resultado demonstrativo; exige dados reais validados.", "claim": "hipótese", "href": "insumo-a/#41"}, {"ato": "02", "click": "42", "scene": "POLIS-A2-S07", "h1": "Agente que cruza fontes", "h2": "O agente recebe a pauta e a pergunta central. A pergunta é como resolver as filas na saúde. Outras perguntas de apoio refinam a busca do agente.", "cards": [], "caption": "Console proposto; fontes de dados a selecionar.", "claim": "proposta", "href": "insumo-a/#42"}, {"ato": "02", "click": "43", "scene": "POLIS-A2-S07", "h1": "Agente que cruza fontes", "h2": "O agente de pesquisa consulta governo, academia e notícias. Cada fonte acende no momento em que é consultada.", "cards": [{"value": "[X]", "label": "fontes consultadas por pergunta", "source": "Fontes a selecionar (planilha v2, A2-S07)"}], "caption": "Fontes reais a selecionar; nenhuma citação inventada.", "claim": "proposta", "href": "insumo-a/#43"}, {"ato": "02", "click": "44", "scene": "POLIS-A2-S07", "h1": "Agente que cruza fontes", "h2": "A síntese mostra a fonte de cada afirmação feita. Diferente de um chatbot, o agente usa ferramentas e dados. O argumento fica salvo para levar à sessão.", "cards": [], "caption": "Síntese ilustrativa; nível de confiança é hipótese.", "claim": "proposta", "href": "insumo-a/#44"}, {"ato": "02", "click": "45", "scene": "POLIS-A2-S08", "h1": "A evidência na sessão", "h2": "Antes da sessão, o argumento já está salvo no app. O vereador revisa a análise pronta no celular.", "cards": [], "caption": "Uso proposto; não é resultado implementado.", "claim": "proposta", "href": "insumo-a/#45"}, {"ato": "02", "click": "46", "scene": "POLIS-A2-S08", "h1": "A evidência na sessão", "h2": "Durante a sessão, o vereador pede a palavra pelo app. A simulação aparece no telão para todo o plenário. Um contador mostra as ocorrências da população sobre a pauta.", "cards": [], "caption": "Uso proposto; contador sem dados reais.", "claim": "proposta", "href": "insumo-a/#46"}, {"ato": "02", "click": "47", "scene": "POLIS-A2-S08", "h1": "A evidência na sessão", "h2": "Depois da sessão, o app acompanha o andamento da pauta. Cada decisão fica ligada às evidências usadas no debate.", "cards": [], "caption": "Uso proposto; acompanhamento a desenhar.", "claim": "proposta", "href": "insumo-a/#47"}, {"ato": "02", "click": "48", "scene": "POLIS-A2-S08", "h1": "A evidência na sessão", "h2": "O histórico guarda cada pauta como memória do mandato. A câmera se afasta e revela o globo no app.", "cards": [], "caption": "Transição para a cidade, no próximo ato.", "claim": "proposta", "href": "insumo-a/#48"}, {"ato": "03", "click": "49", "scene": "POLIS-A3-S01", "h1": "A cidade como sensor", "h2": "O globo do app desce até a cidade de Santos. Cada ocorrência registrada vira um ponto no mapa de calor.", "cards": [{"value": "[X]", "label": "ocorrências registradas no bairro", "source": "Dados demonstrativos (A VALIDAR)"}], "caption": "Dados demonstrativos; benchmarks OECD, FixMyStreet e Colab a validar.", "claim": "proposta", "href": "insumo-a/#49"}, {"ato": "03", "click": "50", "scene": "POLIS-A3-S01", "h1": "A cidade como sensor", "h2": "O cidadão escolhe o modelo Social e depois Saúde. Ele descreve filas no posto e anexa foto ou áudio.", "cards": [], "caption": "Ticket sem dado pessoal do cidadão.", "claim": "proposta", "href": "insumo-a/#50"}, {"ato": "03", "click": "51", "scene": "POLIS-A3-S01", "h1": "A cidade como sensor", "h2": "Agentes normalizam os relatos e geram tickets com campos fixos. O gráfico conta tickets por nível em duas séries. Acima do limiar, o bairro pulsa uma vez no mapa.", "cards": [{"value": "[X]", "label": "limiar de ocorrências para alerta", "source": "Exemplo do briefing; parâmetro A VALIDAR"}], "caption": "Limiar e contagens demonstrativos, não parâmetros validados.", "claim": "proposta", "href": "insumo-a/#51"}, {"ato": "03", "click": "52", "scene": "POLIS-A3-S01", "h1": "A cidade como sensor", "h2": "A ocorrência acima do limiar vira uma pauta da Câmara. O ciclo liga cidadão, dados e decisão pública sem parar.", "cards": [], "caption": "Fluxo proposto; hoje o caminho passa pela mídia.", "claim": "proposta", "href": "insumo-a/#52"}, {"ato": "03", "click": "53", "scene": "POLIS-A3-S01b", "h1": "Da ocorrência à pauta", "h2": "A Prefeitura recebe ocorrências organizadas por bairro, horário e nível. A gestão vê onde e quando a fila cresce.", "cards": [{"value": "[X]", "label": "ocorrências por bairro", "source": "Dados demonstrativos (GOV_02, R5)"}], "caption": "Painel da Prefeitura com dados demonstrativos.", "claim": "proposta", "href": "insumo-a/#53"}, {"ato": "03", "click": "54", "scene": "POLIS-A3-S01b", "h1": "Da ocorrência à pauta", "h2": "O painel dos parlamentares acende quatro blocos, um por vez. Saúde, filas no tempo, bairros e horários formam o problema.", "cards": [{"value": "[X]", "label": "ocorrências de saúde", "source": "Dados demonstrativos (GOV_02, R6)"}], "caption": "Números do painel são demonstrativos.", "claim": "proposta", "href": "insumo-a/#54"}, {"ato": "03", "click": "55", "scene": "POLIS-A3-S01b", "h1": "Da ocorrência à pauta", "h2": "A população influencia a pergunta central sobre filas na saúde. A pergunta entra na pauta e volta ao agente.", "cards": [{"value": "[X]", "label": "pessoas que apoiam a pergunta", "source": "Contador demonstrativo (GOV_02)"}], "caption": "Mesma pergunta central do agente no ATO 02.", "claim": "proposta", "href": "insumo-a/#55"}, {"ato": "03", "click": "56", "scene": "POLIS-A3-S02", "h1": "Oito entregas do sistema", "h2": "Quatro entregas estruturam inteligência e análise antes da sessão. Decompor, simular, visualizar e comparar preparam a pauta técnica.", "cards": [], "caption": "Referências OECD e Comissão Europeia a validar.", "claim": "proposta", "href": "insumo-a/#56"}, {"ato": "03", "click": "57", "scene": "POLIS-A3-S02", "h1": "Oito entregas do sistema", "h2": "Duas entregas qualificam a deliberação no plenário da Câmara. Argumentos usam evidências, e demandas sociais viram informação útil.", "cards": [], "caption": "Exemplos são aplicações propostas, não resultados implementados.", "claim": "proposta", "href": "insumo-a/#57"}, {"ato": "03", "click": "58", "scene": "POLIS-A3-S02", "h1": "Oito entregas do sistema", "h2": "Duas entregas ligam a decisão política à intervenção pública. Avaliações anteriores e instrumentos adequados orientam a escolha final.", "cards": [], "caption": "Exemplos propostos; referências institucionais a validar.", "claim": "proposta", "href": "insumo-a/#58"}, {"ato": "03", "click": "59", "scene": "POLIS-A3-S02", "h1": "Oito entregas do sistema", "h2": "Os oito cards se fecham em um pentágono. O ciclo volta ao início e a marca assina.", "cards": [], "caption": "Logo oficial da POLIS a inserir em SVG.", "claim": "proposta", "href": "insumo-a/#59"}], "three_d": [{"id": "3d-01", "href": "insumo-b/#p=0", "t": "01 · A decisão", "d": "Uma decisão política; dimensões social, econômica, ambiental e jurídica; um sistema interligado."}, {"id": "3d-02", "href": "insumo-b/#p=5", "t": "02 · Complexidade e ciência", "d": "Rede de relações, wicked problems, ciência de sistemas, referências e lacuna de acesso."}, {"id": "3d-03", "href": "insumo-b/#p=10", "t": "03 · Simulação de cenários", "d": "Do modelo ao território: trânsito, orla de Santos, corredor e comparação de cenários."}, {"id": "3d-04", "href": "insumo-b/#p=15", "t": "04 · A transformação POLIS", "d": "Um único sistema; do sistema ao dispositivo."}, {"id": "3d-05", "href": "insumo-b/#p=18", "t": "05 · Demonstração do produto", "d": "Ingestão, agentes, perguntas, cenários, evidências, comparação e argumentos salvos."}, {"id": "3d-06", "href": "insumo-b/#p=25", "t": "06 · Aplicação parlamentar", "d": "Plenário, pedido de palavra e telão."}, {"id": "3d-07", "href": "insumo-b/#p=28", "t": "07 · Síntese", "d": "Analisar. Simular. Decidir."}]};
-
-const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const KEY="polis.projeto3.sel";
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
-const label=id=>{const f=D.frames.find(x=>"f"+x.click===id);if(f)return "Clique "+f.click+" · "+f.h1;const t=D.three_d.find(x=>x.id===id);return t?"3D · "+t.t:id};
-function compose(sel){
-  const fr=sel.map(id=>D.frames.find(x=>"f"+x.click===id)).filter(Boolean);
-  const td=sel.map(id=>D.three_d.find(x=>x.id===id)).filter(Boolean);
-  const first=fr[0]||null, cards=[];
-  fr.forEach(f=>(f.cards||[]).forEach(c=>{if(cards.length<3&&!cards.some(x=>x.label===c.label))cards.push(c)}));
-  return {first,cards,td};
-}
-function fillSlide(root,sel){
-  const c=compose(sel),f=c.first,q=s=>root.querySelector(s);
-  q(".z1").innerHTML=f?`<h1>${esc(f.h1)}</h1><p class="h2">${esc(f.h2)}</p>${f.claim?`<span class="claim">${esc(f.claim)}</span>`:""}`:`<span class="tag">Z1 · H1 + H2</span>`;
-  q(".z2").innerHTML=c.cards.length?c.cards.map(k=>`<div class="card"><b>${esc(k.value)}</b><span>${esc(k.label)}</span><small>${esc(k.source)}</small></div>`).join(""):`<span class="tag">Z2 · cartões</span>`;
-  q(".dome").innerHTML=c.td.length?c.td.map(t=>`<div class="st"><b>${esc(t.t)}</b><span>${esc(t.d)}</span></div>`).join(""):`<span class="tag" style="left:560px;top:380px">Palco em domo</span>`;
-  q(".z3").innerHTML=f?esc(f.caption):`<span class="tag">Z3 · legenda</span>`;
-  ["z1","z2","dome","z3"].forEach(k=>q("."+k).classList.toggle("empty",!(k==="z1"?f:k==="z2"?c.cards.length:k==="dome"?c.td.length:f)));
-}
-
-
 const deck=document.getElementById("deck"),slides=[...deck.querySelectorAll(".slide")];
-const s=document.getElementById("s02");
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform="translate(-50%,-50%) scale("+k+")";window.stage&&stage.setScale&&stage.setScale(k)}
 addEventListener("resize",fit);fit();
-fillSlide(s,load());
-addEventListener("storage",()=>fillSlide(s,load()));
 
 /* Slide 01 · logo */
 const qs=new URLSearchParams(location.search),qa=document.getElementById("qa"),qaHead=document.getElementById("qaHead"),btn=document.getElementById("btnAnim");
@@ -235,12 +196,12 @@ let logo=null;logo=PolisLogo.mount(document.getElementById("stage"),{speed:+qs.g
 btn.addEventListener("click",()=>logo.toggle());
 qa.addEventListener("click",e=>{const b=qa.getBoundingClientRect();logo.seek((e.clientX-b.left)/b.width*PolisLogo.DUR)});
 
-/* Palco 3D compartilhado pelos slides 02–30 */
+/* Palco 3D compartilhado pelos slides 02–10 */
 const glEl=document.getElementById("gl");
 var stage=window.THREE&&window.InsumoB?PolisStage.mount(glEl,{}):{ok:false,go(){},snap(){},setActive(){}};
 if(!window.THREE)glEl.setAttribute("data-nogl","1");fit();
 
-/* Simulações de Santos (slides 13–14): controle deslizante de cenário → parâmetros → modelo → cena 3D, narrativa e indicadores.
+/* Simulações de Santos (slides 03–04): controle deslizante de cenário → parâmetros → modelo → cena 3D, narrativa e indicadores.
    Pressão p de 0 a 100 %. Âncoras: verde em 0 %, amarelo em 50 %, vermelho em 100 % (polis-sim-presets.json).
    Contínuos são interpolados; inteiros (faixas, guichês, equipe) seguem a zona: 0–33 % verde, 34–66 % amarelo, 67–100 % vermelho. */
 const SIM_FALLBACK={
@@ -264,19 +225,19 @@ const sg=(v,d)=>(v>0?"+":v<0?"−":"±")+nf(Math.abs(v),d);
 const m2=v=>v>=1000?nf(v/1000,1)+" km":nf(Math.round(v/10)*10,0)+" m";
 const FMT={veiculos:v=>nf(Math.round(v),0),velocidade:v=>nf(v,0)+" km/h",fila:m2,tempo:v=>nf(v,1)+" min",
   aguardando:v=>nf(v,0)+(v===1?" pessoa":" pessoas"),esperaMedia:v=>nf(Math.round(v),0)+" min",capacidade:v=>nf(v,0)+"/h",chegadas:v=>nf(v,0)+"/h"};
-const ZN={transito:["Fluxo livre","Atenção","Crítico"],posto:["Atendimento estável","Atenção","Crítico"]};
-const HEAD={transito:["Fluxo livre: a obra não limita a via","Atenção: fluxo pressionado pela obra","Crítico: a fila se propaga pela orla"],
-  posto:["Estável: a equipe absorve a demanda","Atenção: a unidade opera perto do limite","Crítico: a fila cresce a cada hora"]};
+const ZN={transito:["Fluxo favorável","Fluxo pressionado","Fluxo crítico"],posto:["Atendimento estável","Atendimento pressionado","Atendimento crítico"]};
+const HEAD={transito:["Fluxo livre: a obra não limita a via","Atenção: fluxo pressionado","Crítico: a fila se propaga pela orla"],
+  posto:["Estável: a equipe absorve a demanda","Atenção: unidade perto do limite","Crítico: a fila cresce a cada hora"]};
 const CROSS=[540,360,180],WORK0=594;
 function story(kind,P,st,base){
   if(kind==="transito"){
     const cls=P.faixas_bloqueadas>0,dem=Math.round(P.demanda/10)*10,itf=Math.round(P.interferencias_h);
-    let t=(cls?`A obra fecha 1 de 2 faixas (${nf(P.velocidade_obra,0)} km/h)`:"A obra ocupa o canteiro; as 2 faixas seguem abertas")+`, com demanda de ${nf(dem,0)} veíc/h`+(itf?` e ${itf} manobras/h. `:". ");
+    let t=(cls?`A obra fecha 1 de 2 faixas (${nf(P.velocidade_obra,0)} km/h)`:"A obra ocupa o canteiro e as 2 faixas seguem abertas")+`; ${nf(dem,0)} veíc/h`+(itf?`, ${itf} manobras/h. `:". ");
     const reach=CROSS.filter(x=>WORK0-x<=st.fila).length;
     t+=st.fila<30?"Os carros desaceleram na obra, sem formar fila. ":reach?`A fila tem ${m2(st.fila)} e alcança ${reach} cruzamento${reach>1?"s":""} anterior${reach>1?"es":""}. `:`Forma-se uma fila de ${m2(st.fila)} antes da obra. `;
     return t+`Percurso: ${nf(st.tempo,1)} min`+(base?` (${sg(st.tempo-base.tempo,1)} vs. início).`:".")}
   const g=Math.round(P.guiches),e=Math.round(P.enfermeiros),m=Math.round(P.medicos),cap=[g*60/P.recepcao_min,e*60/P.triagem_min,m*60/P.consulta_min],c=Math.min(...cap),k=cap.indexOf(c),a=P.chegadas_h;
-  let t=`Chegam ${nf(a,0)} pacientes/h; ${g} guichê${g>1?"s":""}, ${e} na triagem e ${m} médico${m>1?"s":""} atendem até ${nf(c,0)}/h (limite: ${["recepção","triagem","consultórios"][k]}). `;
+  let t=`Chegam ${nf(a,0)} pacientes/h. ${g} guichê${g>1?"s":""}, ${e} na triagem e ${m} médico${m>1?"s":""} atendem até ${nf(c,0)}/h (limite: ${["recepção","triagem","consultórios"][k]}). `;
   t+=a<.85*c?"A fila se mantém curta. ":a<c?"Perto do limite: a espera oscila e aumenta. ":"Demanda acima da capacidade: a fila cresce. ";
   return t+`${nf(st.aguardando,0)} aguardam, espera média de ${nf(Math.round(st.esperaMedia),0)} min`+(base?` (${sg(Math.round(st.esperaMedia-base.esperaMedia),0)} vs. início).`:".")}
 function table(kind,st,b){
@@ -302,10 +263,10 @@ document.querySelectorAll("[data-sim]").forEach(sec=>{
   sec.querySelector(".sim-reset").addEventListener("click",()=>S.set(P0,true));
   const cb=sec.querySelector(".sim-cmp");cb.addEventListener("click",()=>{S.cmp=!S.cmp;cb.setAttribute("aria-pressed",String(S.cmp));sec.classList.toggle("cmp",S.cmp);stage.setCompare&&stage.setCompare(kind,S.cmp);S.tick&&S.tick()});
   S.tick=()=>{if(!stage.stats)return;const st=stage.stats(kind),b=stage.stats(kind,true);if(!st)return;
-    sec.querySelectorAll("dd[data-k]").forEach(dd=>{const k=dd.dataset.k;if(k in st)dd.textContent=FMT[k](st[k])});
+    sec.querySelectorAll("[data-k]").forEach(dd=>{const k=dd.dataset.k;if(k in st)dd.textContent=FMT[k](st[k])});
     const P=paramsAt(kind,S.p),p=sec.querySelector(".sim-story p"),tb=sec.querySelector(".sim-story table");
     if(S.cmp){p.hidden=true;if(tb)tb.remove();p.insertAdjacentHTML("afterend",table(kind,st,b))}else{if(tb)tb.remove();p.hidden=false;p.textContent=story(kind,P,st,S.p!==P0?b:null)}
-    sec.querySelector(".clock").textContent="Hora simulada "+(kind==="posto"?hm(7,st.relogio):hm(17.5,st.relogio/60))+(stage.paused?" · pausado":"")};
+    sec.querySelector(".clock").textContent="Cenário demonstrativo · "+(kind==="posto"?hm(7,st.relogio):hm(17.5,st.relogio/60))+(stage.paused?" · pausado":"")};
   S.set(P0,false);
   stage.setBaseline&&stage.setBaseline(kind,paramsAt(kind,P0));
 });
@@ -314,7 +275,17 @@ fetch("polis-sim-presets.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).t
 // narrativa e indicadores: 4 vezes por segundo, separados do arraste
 setInterval(()=>{const sec=slides[cur];if(sec&&sec.dataset.sim&&SIM[sec.dataset.sim])SIM[sec.dataset.sim].tick()},250);
 
-/* Player · #01 … #06 */
+/* Slide 04 · rótulos das etapas sobre a maquete: seguem a câmera a cada quadro */
+const tagsEl=document.getElementById("tags3d"),ZS=window.PolisSantos?PolisSantos.ZONES:[];
+tagsEl.innerHTML=ZS.map(z=>`<span class="tag3d" data-f="${z.id}"><span class="flow-n">${z.n}</span>${z.nome}</span>`).join("");
+const tagEls=[...tagsEl.children];
+requestAnimationFrame(function tagLoop(){requestAnimationFrame(tagLoop);
+  const on=!!(slides[cur]&&slides[cur].dataset.sim==="posto"&&stage.screen&&stage.city&&stage.city.clinic>.6);
+  tagsEl.classList.toggle("on",on);if(!on)return;
+  ZS.forEach((z,i)=>{const p=stage.screen(z.x,z.y,z.z);tagEls[i].style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,calc(-100% - 12px))`})});
+
+/* Player · #01 … #10 */
+let openT=0;
 let cur=0,busy=false;
 function show(i,push,cut){cur=Math.max(0,Math.min(slides.length-1,i));
   slides.forEach((x,j)=>{x.classList.toggle("cut",!!cut);x.classList.toggle("on",j===cur);x.inert=j!==cur;x.setAttribute("aria-hidden",String(j!==cur))});
@@ -322,6 +293,9 @@ function show(i,push,cut){cur=Math.max(0,Math.min(slides.length-1,i));
   logo.setVisible(cur===0);if(cur===0&&!logo.playing)logo.play();
   const sc=slides[cur].dataset.scene;
   glEl.classList.toggle("cut",!!cut);glEl.classList.toggle("on",!!sc);
+  // recorte aberto (data-open): o pentágono do logo passa do domo; ao sair, fecha depois que a cena muda
+  if(slides[cur].hasAttribute("data-open")){clearTimeout(openT);glEl.classList.add("open")}
+  else if(!busy&&glEl.classList.contains("open")){clearTimeout(openT);openT=setTimeout(()=>{if(!slides[cur].hasAttribute("data-open"))glEl.classList.remove("open")},1000)}
   if(sc){stage.setActive(true);stage.go(sc)}else setTimeout(()=>{if(!slides[cur].dataset.scene)stage.setActive(false)},700);
   const n=String(cur+1).padStart(2,"0");
   document.getElementById("pos").textContent="Slide "+n+"/"+String(slides.length).padStart(2,"0")+" · "+slides[cur].getAttribute("aria-label").split("· ")[1];
