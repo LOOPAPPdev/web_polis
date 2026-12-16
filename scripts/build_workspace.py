@@ -8,15 +8,15 @@ frames = []
 for a in ("01", "02", "03"):
     for f in json.load(open(ROOT / f"out/ATO_{a}_frames.json", encoding="utf-8"))["frames"]:
         frames.append({"ato": a, "click": f["click"], "scene": f["scene_id"], "h1": f["h1"], "h2": f["h2"],
-                       "cards": f.get("cards") or [], "caption": f.get("caption", ""), "claim": f.get("claim", "")})
+                       "cards": f.get("cards") or [], "caption": f.get("caption", ""), "claim": f.get("claim", ""), "href": "insumo-a/#" + f["click"]})
 three_d = [
-    {"id": "3d-hero", "t": "Hero · anéis em rotação", "d": "Anéis concêntricos que giram com o scroll."},
-    {"id": "3d-01", "t": "01 · A decisão", "d": "Decisão no centro e dimensões social, econômica, ambiental e jurídica."},
-    {"id": "3d-02", "t": "02 · Complexidade e ciência", "d": "Rede de nós: sistemas, complexidade, simulação, lacuna de acesso."},
-    {"id": "3d-03", "t": "03 · Simulação de cenários", "d": "Mapa da orla, trânsito, corredor e gráfico A/B com intervalo."},
-    {"id": "3d-04", "t": "04 · Do sistema ao dispositivo", "d": "Celular com 7 telas: documento a sessão."},
-    {"id": "3d-05", "t": "05 · Aplicação parlamentar", "d": "Plenário em semicírculo e telão."},
-    {"id": "3d-06", "t": "06 · Síntese", "d": "Analisar. Simular. Decidir."},
+    {"id": "3d-hero", "href": "insumo-b/#topo", "t": "Hero · anéis em rotação", "d": "Anéis concêntricos que giram com o scroll."},
+    {"id": "3d-01", "href": "insumo-b/#decisao", "t": "01 · A decisão", "d": "Decisão no centro e dimensões social, econômica, ambiental e jurídica."},
+    {"id": "3d-02", "href": "insumo-b/#complexidade", "t": "02 · Complexidade e ciência", "d": "Rede de nós: sistemas, complexidade, simulação, lacuna de acesso."},
+    {"id": "3d-03", "href": "insumo-b/#cenarios", "t": "03 · Simulação de cenários", "d": "Mapa da orla, trânsito, corredor e gráfico A/B com intervalo."},
+    {"id": "3d-04", "href": "insumo-b/#produto", "t": "04 · Do sistema ao dispositivo", "d": "Celular com 7 telas: documento a sessão."},
+    {"id": "3d-05", "href": "insumo-b/#plenario", "t": "05 · Aplicação parlamentar", "d": "Plenário em semicírculo e telão."},
+    {"id": "3d-06", "href": "insumo-b/#sintese", "t": "06 · Síntese", "d": "Analisar. Simular. Decidir."},
 ]
 DATA = json.dumps({"frames": frames, "three_d": three_d}, ensure_ascii=False)
 
@@ -84,7 +84,7 @@ section{background:#fff;border:2px solid var(--k);padding:12px 16px;max-height:c
 section h2{margin:0 0 4px;font-size:18px}section p.sub{margin:0 0 10px;color:var(--g);font-size:14px}
 details{border-top:1px solid var(--l);padding:6px 0}summary{font-weight:700;cursor:pointer}
 .it{display:flex;gap:8px;padding:6px 0;font-size:14px;line-height:1.3}.it input{margin-top:3px;width:18px;height:18px;flex:none}
-.it small{display:block;color:var(--g)}
+.it small{display:block;color:var(--g)}.it label{flex:1;cursor:pointer}.open{font-size:13px;white-space:nowrap;align-self:flex-start;margin-top:2px}
 .tools{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
 .btn{border:2px solid var(--k);background:#fff;padding:8px 14px;font-weight:700;min-height:44px;text-decoration:none;color:var(--k);display:inline-flex;align-items:center}
 .btn.p{background:var(--k);color:#fff}
@@ -109,9 +109,9 @@ __FILL__
 const $=s=>document.querySelector(s);
 let sel=new Set(load());
 const atos={};D.frames.forEach(f=>(atos[f.ato]=atos[f.ato]||[]).push(f));
-const item=(id,t,s)=>`<label class="it"><input type="checkbox" data-id="${id}" ${sel.has(id)?"checked":""}><span>${esc(t)}<small>${esc(s)}</small></span></label>`;
-$("#listA").innerHTML=Object.keys(atos).map(a=>`<details ${a==="01"?"open":""}><summary>ATO ${a} · ${atos[a].length} cliques</summary>${atos[a].map(f=>item("f"+f.click,"Clique "+f.click+" · "+f.h1,f.h2)).join("")}</details>`).join("");
-$("#listB").innerHTML=D.three_d.map(t=>item(t.id,t.t,t.d)).join("");
+const item=(id,t,s,h)=>`<div class="it"><input type="checkbox" id="c-${id}" data-id="${id}" aria-label="Selecionar ${esc(t)}" ${sel.has(id)?"checked":""}><label for="c-${id}">${esc(t)}<small>${esc(s)}</small></label><a class="open" href="${h}" target="_blank" rel="noopener" aria-label="Abrir ${esc(t)}">abrir ↗</a></div>`;
+$("#listA").innerHTML=Object.keys(atos).map(a=>`<details ${a==="01"?"open":""}><summary>ATO ${a} · ${atos[a].length} cliques</summary>${atos[a].map(f=>item("f"+f.click,"Clique "+f.click+" · "+f.h1,f.h2,f.href)).join("")}</details>`).join("");
+$("#listB").innerHTML=D.three_d.map(t=>item(t.id,t.t,t.d,t.href)).join("");
 const big=$("#big"),mini=$("#mini");big.style.display="none";
 function render(){
   localStorage.setItem(KEY,JSON.stringify([...sel]));
@@ -153,11 +153,30 @@ addEventListener("storage",()=>fillSlide(s,load()));
 if(!location.hash)history.replaceState(null,"","#01");
 </script></body></html>"""
 
+NAV = """<nav id="wsnav" aria-label="Área de trabalho POLIS" style="position:fixed;__POS__;z-index:99999;display:flex;gap:2px;font:600 13px/1 Helvetica,Arial,sans-serif;background:#000;box-shadow:0 2px 8px rgba(0,0,0,.35)">__LINKS__</nav>"""
+def nav(prefix, cur, pos):
+    items = [("", "Área de trabalho", "area"), ("insumo-a/", "Insumo A", "a"), ("insumo-b/", "Insumo B", "b"), ("projeto3/#01", "Projeto 3", "p3")]
+    links = "".join(f'<a href="{prefix}{h}" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;{"background:#2767DB;" if k == cur else ""}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for h, t, k in items)
+    return NAV.replace("__POS__", pos).replace("__LINKS__", links)
+
 def mk(t, slide_id, bar):
     return (t.replace("__SLIDE__", SLIDE.replace("__ID__", slide_id).replace("__BAR__", bar))
              .replace("__CSS__", CSS).replace("__PCSS__", PCSS).replace("__DATA__", DATA).replace("__FILL__", FILL))
 
+import re, shutil
 (W / "projeto3").mkdir(parents=True, exist_ok=True)
-(W / "index.html").write_text(mk(work, "big", ""), encoding="utf-8")
-(W / "projeto3/index.html").write_text(mk(proj, "slide", BAR), encoding="utf-8")
+def inject(html, n): return html.replace("</body>", n + "</body>", 1)
+(W / "index.html").write_text(inject(mk(work, "big", ""), nav("", "area", "right:12px;bottom:12px")), encoding="utf-8")
+(W / "projeto3/index.html").write_text(inject(mk(proj, "slide", BAR), nav("../", "p3", "left:8px;top:8px")), encoding="utf-8")
+# Insumo A: player de slides completo (ATOS 01–03), sem alterar o original
+(W / "insumo-a").mkdir(exist_ok=True)
+a = (ROOT / "out/site/index.html").read_text(encoding="utf-8")
+(W / "insumo-a/index.html").write_text(inject(a, nav("../", "a", "left:8px;top:8px")), encoding="utf-8")
+# Insumo B: landing 3D (build estático de web_polisss: npx vite build -c vite.polis.config.ts)
+B = ROOT.parent / "web_polisss" / "dist-polis"
+if B.exists():
+    tgt = W / "insumo-b"; shutil.rmtree(tgt, ignore_errors=True); (tgt / "assets").mkdir(parents=True)
+    for f in (B / "assets").iterdir(): shutil.copy(f, tgt / "assets" / f.name)
+    h = (B / "polis.html").read_text(encoding="utf-8").replace("<title>POLIS — Insumo B · 3D", "<title>POLIS — Insumo B · 3D")
+    (tgt / "index.html").write_text(inject(h, nav("../", "b", "left:8px;bottom:12px")), encoding="utf-8")
 print("workspace:", *sorted(str(p.relative_to(W)) for p in W.rglob("*.html")))
