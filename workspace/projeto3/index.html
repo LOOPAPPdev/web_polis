@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLIS — Projeto 3 · clique 01</title>
+<style>
+:root{--k:#000;--g:#595960;--b:#2767DB;--w:#fff;--l:#E4E4E7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--k);background:#F4F4F5}
+a{color:var(--b)}:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+
+html,body{height:100%;overflow:hidden;background:#18181B}
+.slide{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--w);overflow:hidden}
+.z{position:absolute;border:2px dashed var(--l)}
+.z1{left:120px;top:120px;width:970px;height:280px}.z2{left:1398px;top:120px;width:402px;height:324px}
+.dome{left:360px;top:380px;width:1200px;height:500px;clip-path:ellipse(600px 500px at 50% 100%);border:0;background:repeating-linear-gradient(0deg,#fff 0 0,#fff 100%)}
+.z3{left:320px;top:896px;width:1280px;height:56px}
+.baseline{position:absolute;left:400px;top:879px;width:1120px;height:2px;background:var(--k)}
+.tag{position:absolute;left:8px;top:6px;font-size:16px;color:var(--g)}
+.bar{position:absolute;left:120px;right:120px;top:992px;height:56px;display:flex;align-items:center;gap:12px;font-size:18px;color:var(--g)}
+.bar button{min-width:56px;height:48px;border:2px solid var(--k);background:var(--w);font-weight:700;font-size:18px}
+.bar button:disabled{opacity:.4;cursor:not-allowed}
+.prog{flex:1;height:6px;background:var(--l);position:relative}.prog i{position:absolute;inset:0;background:var(--k)}
+.pos{min-width:250px;text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="slide" id="slide" role="group" aria-label="Slide 01 · clique 01 · em branco">
+  <div class="z z1"><span class="tag">Z1 · H1 + H2</span></div>
+  <div class="z z2"><span class="tag">Z2 · cartões</span></div>
+  <div class="z dome"><span class="tag" style="left:560px;top:380px">Palco em domo (tambor)</span></div>
+  <div class="baseline"></div>
+  <div class="z z3"><span class="tag">Z3 · legenda</span></div>
+  <div class="bar"><button disabled aria-label="Clique anterior">←</button><button disabled aria-label="Próximo clique">→</button>
+    <div class="prog" aria-hidden="true"><i></i></div><div class="pos">Slide 1/1 · clique 01</div></div>
+</div>
+<script>
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const e=document.getElementById("slide");e.style.transform="translate(-50%,-50%) scale("+s+")"}
+addEventListener("resize",fit);fit();if(!location.hash)history.replaceState(null,"","#01");
+</script></body></html>
