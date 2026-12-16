@@ -1,0 +1,124 @@
+/* =====================================================================
+   POLIS — Projeto 3 · Sistema de design (fonte única)
+   Origem: slide 01, animação do logo (POLIS_Home_Hero).
+   Regra: todo slide e todo design concorrente usa APENAS estes tokens.
+   Design concorrente → camada 4 (adaptadores) traduz as variáveis dele.
+   ===================================================================== */
+
+/* 1 · Fontes ----------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+/* 2 · Tokens primitivos ------------------------------------------------ */
+:root{
+  /* Cor — marca (extraída do lockup) */
+  --polis-ink:#1E2226;        /* símbolo P, texto principal   · 16.0:1 em branco */
+  --polis-blue:#1462CF;       /* faixa "POLIS", links ativos  ·  5.7:1 em branco */
+  --polis-navy:#0C2779;       /* faixa "INTELIGÊNCIA", CTA    · 13.3:1 em branco */
+  --polis-red:#D7191F;        /* faixa "GLOBAL", alerta, foco ·  5.2:1 em branco */
+  --polis-white:#FFFFFF;
+
+  /* Cor — neutros */
+  --polis-gray-700:#5A5F68;   /* texto secundário · 6.4:1 em branco */
+  --polis-gray-300:#D5D8DD;   /* divisória forte */
+  --polis-gray-200:#E6E7EA;   /* borda leve */
+  --polis-gray-100:#F2F3F5;   /* superfície */
+
+  /* Opacidade das faixas do lockup */
+  --polis-blue-alpha:.9;
+  --polis-navy-alpha:.92;
+
+  /* Tipografia */
+  --polis-font-display:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --polis-font-text:'IBM Plex Sans',system-ui,Arial,sans-serif;
+  --polis-weight-regular:400;
+  --polis-weight-medium:500;
+  --polis-weight-semibold:600;
+  --polis-weight-bold:700;
+  --polis-weight-black:800;
+  --polis-tracking-logo:.06em;
+  --polis-tracking-label:.04em;
+
+  /* Escala tipográfica do slide 1920×1080 (px) — 5 níveis */
+  --polis-size-display:96px;
+  --polis-size-h1:76px;
+  --polis-size-h2:44px;
+  --polis-size-body:30px;
+  --polis-size-small:24px;   /* mínimo legível em projeção */
+
+  /* Movimento — só estas três curvas */
+  --polis-ease-inout:cubic-bezier(.65,0,.35,1);   /* cúbica: metamorfose */
+  --polis-ease-out:cubic-bezier(.25,1,.5,1);      /* quártica: entrada  */
+  --polis-ease-settle:cubic-bezier(.76,0,.24,1);  /* quártica: saída    */
+  --polis-dur-fast:300ms;
+  --polis-dur-base:600ms;
+  --polis-dur-slow:1100ms;
+  --polis-logo-loop:7.4s;
+
+  /* Grade do slide (D-02 do HANDOFF) */
+  --polis-slide-w:1920px;
+  --polis-slide-h:1080px;
+  --polis-safe:120px;
+  --polis-gap:24px;
+  --polis-rule:2px;
+  --polis-radius:0;          /* POLIS não arredonda cantos */
+}
+
+/* 3 · Tokens semânticos (o que os slides usam) ------------------------ */
+:root{
+  --c-bg:var(--polis-white);
+  --c-surface:var(--polis-gray-100);
+  --c-text:var(--polis-ink);
+  --c-text-2:var(--polis-gray-700);
+  --c-border:var(--polis-gray-200);
+  --c-divider:var(--polis-gray-300);
+  --c-accent:var(--polis-blue);
+  --c-accent-strong:var(--polis-navy);
+  --c-alert:var(--polis-red);
+  --c-focus:var(--polis-blue);
+  --c-on-accent:var(--polis-white);
+  --c-stage:#111417;         /* fundo fora do slide (letterbox) */
+
+  /* Estado do dado (D-06): cor nunca sozinha, sempre com rótulo */
+  --c-claim-fato:var(--polis-navy);
+  --c-claim-hipotese:var(--polis-gray-700);
+  --c-claim-proposta:var(--polis-blue);
+
+  --f-display:var(--polis-font-display);
+  --f-text:var(--polis-font-text);
+}
+
+/* 4 · Adaptadores de designs concorrentes ----------------------------
+   Regra (MUST): um design externo entra só via este mapa.
+   QUANDO um insumo trouxer variáveis próprias, ENTÃO elas apontam para
+   tokens POLIS. Cores, fontes e raios externos não passam direto. */
+
+/* 4a · Workspace v1 (insumo A e área de trabalho: --k --g --b --w --l) */
+:root{
+  --k:var(--polis-ink);
+  --g:var(--polis-gray-700);
+  --b:var(--polis-blue);
+  --w:var(--polis-white);
+  --l:var(--polis-gray-200);
+}
+
+/* 4b · Modernist (insumo B: Archivo, vermelho #ec3013) */
+/* vale para a página inteira */
+:root{
+  --color-bg:var(--c-bg);
+  --color-surface:var(--c-surface);
+  --color-text:var(--c-text);
+  --color-accent:var(--polis-blue);
+  --color-accent-2:var(--polis-red);
+  --color-divider:var(--c-divider);
+  --font-heading:var(--f-display);
+  --font-body:var(--f-text);
+}
+
+/* 5 · Base ------------------------------------------------------------- */
+.polis-ds{font-family:var(--f-text);color:var(--c-text);-webkit-font-smoothing:antialiased}
+.polis-ds :focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+.polis-ds h1,.polis-ds h2,.polis-ds h3{font-family:var(--f-display);font-weight:var(--polis-weight-bold);color:var(--c-text)}
+
+@media (prefers-reduced-motion:reduce){
+  .polis-ds *{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+}
