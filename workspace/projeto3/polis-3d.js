@@ -2,19 +2,20 @@
    Dados das cenas: insumo-b-cenas.js (gerado, sem alteração). Este arquivo só:
    1) monta os mesmos objetos 3D com as cores do POLIS e fundo branco;
    2) enquadra a câmera a cada quadro para a cena inteira caber no domo (nunca corta);
-   3) acrescenta o passo "P": o pentágono do logo, ponte do slide 01.
+   3) acrescenta o passo "P": o pentágono do logo, ponte do slide 01;
+   4) cenas 3a–3c: maquete de Santos com simulações (polis-santos.js + polis-sim.js) no lugar da cidade do Insumo B.
    Uso: const st = PolisStage.mount(host); st.snap('P'); st.go('1a'); st.setActive(true); */
 (function (g) {
   'use strict';
   const B = g.InsumoB, { PI, TAU, RB, HL, NN, CARS, SEG, TIER_R, TIER_Y, clamp, clone, lerpObj, rrSetup, rrEval } = B;
   const UI = { scenario: 'B', adesao: 30 }; // estado padrão dos controles do Insumo B (cena 3e)
 
-  // Palco D-02 dentro do slide 1920×1080: domo = meia elipse 1200×500, base em y 880
-  const SLIDE = [1920, 1080], STAGE = { x: 360, y: 380, w: 1200, h: 500 }, FOV = 24;
-  const DOME = { cx: 960, cy: 880, rx: 600, ry: 500, m: .9, base: 868 }; // m = folga
-  const AX = { x: STAGE.x + STAGE.w / 2, y: STAGE.y + STAGE.h / 2 }; // eixo óptico (960, 630)
+  // Palco dentro do slide 1920×1080: domo dobrado = meia elipse 1680×670, base em y 950
+  const SLIDE = [1920, 1080], STAGE = { x: 120, y: 280, w: 1680, h: 670 }, FOV = 24;
+  const DOME = { cx: 960, cy: 950, rx: 840, ry: 670, m: .9, base: 938 }; // m = folga
+  const AX = { x: STAGE.x + STAGE.w / 2, y: STAGE.y + STAGE.h / 2 }; // eixo óptico (960, 615)
   const F = (STAGE.h / 2) / Math.tan(FOV / 2 * PI / 180); // px por unidade de tangente
-  const AIM = { x: 960, y: 650 }; // centro desejado da cena no domo
+  const AIM = { x: 960, y: 672 }, AIMS = [600, 640, 672, 720, 770, 820]; // centro da cena no domo: candidatos em y
 
   // Pentágono do slide 01 (lockup 1480 px em x 220, y 96; centro 907,450; raio 340 no viewBox 1776)
   const PCAM = 14.5, K = 1480 / 1776, UPX = PCAM / F;
@@ -27,7 +28,11 @@
       red: v('--polis-red', '#D7191F'), ink: v('--polis-ink', '#1E2226'), blue: v('--polis-blue', '#1462CF'),
       navy: v('--polis-navy', '#0C2779'), gray: v('--polis-gray-700', '#5A5F68'), faint: v('--polis-3d-faint', '#9AA0A8'),
       line: v('--polis-gray-300', '#D5D8DD'), ground: v('--polis-gray-200', '#E6E7EA'),
-      mass: v('--polis-3d-mass', '#33496F'), mass2: v('--polis-3d-mass-2', '#1E2D4C'), bg: v('--polis-white', '#FFFFFF')
+      mass: v('--polis-3d-mass', '#33496F'), mass2: v('--polis-3d-mass-2', '#1E2D4C'), bg: v('--polis-white', '#FFFFFF'),
+      mapRoad: v('--polis-map-road', '#C9CDD3'), mapBlock: v('--polis-map-block', '#EEF0F2'), mapPark: v('--polis-map-park', '#C6D8C8'),
+      mapSand: v('--polis-map-sand', '#EFE7D6'), mapWater: v('--polis-map-water', '#B7CDEA'), mapPort: v('--polis-map-port', '#DADDE2'),
+      mapBuilding: v('--polis-map-building', '#F7F8FA'), mapTower: v('--polis-map-tower', '#E2E7EF'), mapTree: v('--polis-map-tree', '#8DB59A'),
+      mapClinic: v('--polis-map-clinic', '#E3ECFA')
     };
   }
 
@@ -38,14 +43,26 @@
     o[0] = d * Math.cos(a); o[1] = d * Math.sin(a); o[2] = Math.cos(n); o[3] = Math.sin(n); return o;
   }
 
+  // Santos (3a–3c): maquete do PolisSantos no lugar da cidade do Insumo B
+  const SAN = g.PolisSantos;
+  function cityState(c, id) {
+    const v = SAN ? (SAN.VIEW[id] || SAN.VIEW.none) : { build: 0, cars: 0, clinic: 0, works: 0, fx0: -7.5, fx1: 7.5, fz0: -5.5, fz1: 8.5, fm: .3 };
+    c.city = Object.assign({}, c.city, v);
+  }
   function state(id) {
     if (id === 'P') { // último quadro do slide 01
       const r = B.cfg('1a', UI), c = r.c;
       c.rings.forEach((p, k) => { p.op = 0; p.pg = 1; p.r = PEN.r * (.3 + .7 * k / 6); p.px = PEN.x; p.py = PEN.y; p.rx = p.ry = 0; p.arc = 1; p.spin = 0; p.w = .04; });
       c.core.op = 0; c.core.s = .2; c.core.px = PEN.x; c.core.py = PEN.y;
-      c.pent = { op: 1, s: 1 }; c.fit = 0; return { c, mode: 'center', lock: true };
+      c.pent = { op: 1, s: 1 }; c.fit = 0; cityState(c, 'none'); return { c, mode: 'center', lock: true };
     }
-    const r = B.cfg(id, UI); r.c.rings.forEach(p => p.pg = 0); r.c.pent = { op: 0, s: .4 }; r.c.fit = 1; return r;
+    const r = B.cfg(id, UI); r.c.rings.forEach(p => p.pg = 0); r.c.pent = { op: 0, s: .4 }; r.c.fit = 1;
+    cityState(r.c, id);
+    if (SAN && SAN.CAM[id]) { // cenas de Santos: só a maquete, câmera isométrica própria
+      r.c.rings.forEach(p => p.op = 0); r.c.nodes.op = 0; r.c.core.op = 0;
+      const a = SAN.CAM[id]; Object.assign(r.c.cam, { px: a[0], py: a[1], pz: a[2], lx: a[3], ly: a[4], lz: a[5] });
+    }
+    return r;
   }
 
   function mount(host, opt) {
@@ -61,9 +78,10 @@
     const scene = new T.Scene(); scene.fog = new T.Fog(P.bg, 16, 42);
     const cam = new T.PerspectiveCamera(FOV, STAGE.w / STAGE.h, .1, 400);
     cam.setViewOffset(STAGE.w, STAGE.h, -STAGE.x, -STAGE.y, SLIDE[0], SLIDE[1]);
-    scene.add(new T.AmbientLight(0xffffff, .45));
-    scene.add(new T.HemisphereLight(P.blue, P.bg, .35));
-    const dl = new T.DirectionalLight(0xffffff, .95); dl.position.set(6, 10, 8); scene.add(dl);
+    const amb = new T.AmbientLight(0xffffff, .45), hemi = new T.HemisphereLight(P.blue, P.bg, .35);
+    const dl = new T.DirectionalLight(0xffffff, .95); dl.position.set(6, 10, 8); scene.add(amb, hemi, dl);
+    // Maquete: luz neutra (sem céu azul) para as cores claras não saturarem
+    const lightMix = k => { amb.intensity = .45 + .12 * k; hemi.intensity = .35 * (1 - k); dl.intensity = .95 - .43 * k; };
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const gg = {};
 
@@ -106,29 +124,8 @@
     const cg = new T.BufferGeometry(); cg.setAttribute('position', new T.BufferAttribute(new Float32Array(8 * 6), 3));
     gg.conn = new T.LineSegments(cg, new T.LineBasicMaterial({ color: P.gray, transparent: true, opacity: 0 })); gg.conn.frustumCulled = false; scene.add(gg.conn);
 
-    // Cidade (Insumo B)
-    const city = new T.Group(); scene.add(city);
-    gg.ground = new T.Mesh(new T.PlaneGeometry(15, 15), new T.MeshStandardMaterial({ color: P.ground, roughness: 1, transparent: true, opacity: 0 })); gg.ground.rotation.x = -PI / 2; gg.ground.position.y = -.01; city.add(gg.ground);
-    const rl = []; for (let m = 0; m < 10; m++) { const c = -6.3 + 1.4 * m; rl.push(new T.Vector3(-6.3, .01, c), new T.Vector3(6.3, .01, c), new T.Vector3(c, .01, -6.3), new T.Vector3(c, .01, 6.3)); }
-    gg.roads = new T.LineSegments(new T.BufferGeometry().setFromPoints(rl), new T.LineBasicMaterial({ color: P.blue, transparent: true, opacity: 0 })); city.add(gg.roads);
-    const bg = new T.BoxGeometry(1, 1, 1); bg.translate(0, .5, 0);
-    const bdata = [];
-    for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) for (let s = 0; s < 4; s++) {
-      const x = (i - 4) * 1.4 + (s % 2 ? .25 : -.25), z = (j - 4) * 1.4 + (s < 2 ? .25 : -.25), d = Math.hypot(x, z);
-      bdata.push({ x, z, d, h: .15 + rnd() * .6 + Math.max(0, 1 - d / 7) * .7, beach: j === 8 && s < 2 });
-    }
-    gg.blds = new T.InstancedMesh(bg, new T.MeshStandardMaterial({ color: '#ffffff', roughness: .85, metalness: .1 }), bdata.length);
-    const cb1 = new T.Color(P.mass2), cb2 = new T.Color(P.mass);
-    bdata.forEach((b, i) => gg.blds.setColorAt(i, b.beach ? cb2 : cb1)); gg.blds.frustumCulled = false; city.add(gg.blds);
-    gg.beach = new T.Mesh(new T.PlaneGeometry(13, .8), new T.MeshBasicMaterial({ color: P.line, transparent: true, opacity: 0 })); gg.beach.rotation.x = -PI / 2; gg.beach.position.set(0, .005, 6.75); city.add(gg.beach);
-    // Mar: mesma margem; largura limitada à cidade para caber no domo (no Insumo B a névoa escura escondia as pontas)
-    gg.water = new T.Mesh(new T.PlaneGeometry(15, 3.2), new T.MeshStandardMaterial({ color: P.navy, roughness: .3, metalness: .4, transparent: true, opacity: 0 })); gg.water.rotation.x = -PI / 2; gg.water.position.set(0, -.02, 8.75); city.add(gg.water);
-    gg.shore = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(-7.5, .01, 7.15), new T.Vector3(7.5, .01, 7.15)]), new T.LineBasicMaterial({ color: P.blue, transparent: true, opacity: 0 })); city.add(gg.shore);
-    const ig = new T.BoxGeometry(.16, .1, 1); ig.translate(0, 0, -.5);
-    gg.infra = new T.Mesh(ig, new T.MeshStandardMaterial({ color: P.red, emissive: P.red, emissiveIntensity: .45 })); gg.infra.position.set(.7, .2, 6.3); city.add(gg.infra);
-    const cdata = []; for (let i = 0; i < CARS; i++) { const dir = rnd() < .5 ? 1 : -1; cdata.push({ ax: rnd() < .5 ? 0 : 1, c: -6.3 + 1.4 * Math.floor(rnd() * 10), lane: .09 * dir, dir, u: rnd() * 12.6, sp: .9 + rnd() * .6 }); }
-    gg.cars = new T.InstancedMesh(new T.BoxGeometry(.15, .07, .08), new T.MeshBasicMaterial({ color: '#ffffff' }), CARS);
-    for (let i = 0; i < CARS; i++) gg.cars.setColorAt(i, cInk); gg.cars.frustumCulled = false; city.add(gg.cars); let lastCong = -1;
+    // Cidade: maquete de Santos (polis-santos.js) com simulações (polis-sim.js)
+    const san = SAN && g.PolisSim ? SAN.build(T, P) : null; if (san) scene.add(san.group);
 
     // Plenário (Insumo B)
     const ch = new T.Group(); scene.add(ch);
@@ -166,9 +163,7 @@
       cur.rings.forEach((p, k) => { if (p.op < .03) return; const m = gg.rings[k]; m.position.set(p.px, p.py, p.pz); m.rotation.set(p.rx, p.ry, 0); m.updateMatrixWorld(); for (let i = 0; i < 32; i++) { ringPoint(p, i / 32, o); tv.set(o[0] + o[2] * p.w, o[1] + o[3] * p.w, 0).applyMatrix4(m.matrixWorld); add(tv.x, tv.y, tv.z); } });
       if (cur.core.op > .03) { const r = .3 * cur.core.s * 1.05; add(cur.core.px - r, cur.core.py - r, 0); add(cur.core.px + r, cur.core.py + r, 0); add(cur.core.px, cur.core.py, r); }
       if (cur.nodes.op > .03) for (let i = 0; i < NN; i++) add(npos[i].x, npos[i].y, npos[i].z);
-      const C = cur.city;
-      if (C.build > .03) { const hmax = 1.6 * (1 + C.orla * .9); for (const x of [-7.5, 7.5]) for (const z of [-7.5, 7.5]) { add(x, 0, z); add(x * .85, hmax, z * .85); } }
-      if (C.water > .03) for (const x of [-7.5, 7.5]) add(x, 0, 10.35);
+      if (san && cur.city.build > .03) san.points(add);
       if (cur.ch.build > .03) { for (let i = 0; i <= 12; i++) { const a = PI + .18 + (PI - .36) * i / 12, r = TIER_R(5); add(r * Math.cos(a), TIER_Y(5) + .2, -r * Math.sin(a)); } for (const x of [-2.3, 2.3]) for (const y of [.55, 3.25]) add(x, y, -3.41); }
     }
     function project(sx, sy, d, out) { // out = [pior valor da elipse, centro x, centro y]
@@ -191,8 +186,11 @@
       collect(); if (!pts.length) return null;
       let sx = 0, sy = 0, d = d0;
       const search = () => { let lo = 1.5, hi = 260; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; project(sx, sy, m, pr); if (pr[0] <= 1) hi = m; else lo = m; } return hi; };
-      for (let it = 0; it < 3; it++) { d = search(); project(sx, sy, d, pr); sx += (pr[1] - AIM.x) / F * d; sy -= (pr[2] - AIM.y) / F * d; }
-      d = search();
+      const solve = ay => { sx = 0; sy = 0; for (let it = 0; it < 3; it++) { d = search(); project(sx, sy, d, pr); sx += (pr[1] - AIM.x) / F * d; sy -= (pr[2] - ay) / F * d; } d = search(); return d; };
+      // A altura do centro também é escolhida: a que deixa a cena maior dentro do domo (suavizada)
+      let best = 1e9, by = AIM.y; for (const ay of AIMS) { const dd = solve(ay); if (dd < best - 1e-3) { best = dd; by = ay; } }
+      fitS.ay = fitS.ay == null ? by : fitS.ay + (by - fitS.ay) * .15;
+      solve(fitS.ay);
       return { sx, sy, d };
     }
 
@@ -231,29 +229,9 @@
       gg.links.visible = cur.nodes.links > .004; gg.links.material.opacity = cur.nodes.links;
       if (gg.links.visible) { const a = gg.links.geometry.attributes.position.array; pairs.forEach((pp, j) => { const A = npos[pp[0]], Bn = npos[pp[1]]; a.set([A.x, A.y, A.z, Bn.x, Bn.y, Bn.z], j * 6); }); gg.links.geometry.attributes.position.needsUpdate = true; }
       gg.gapLine.visible = cur.nodes.gap > .004; gg.gapLine.material.opacity = cur.nodes.gap;
-      // cidade
-      const C = cur.city; city.visible = C.build > .003 || C.water > .003;
-      if (city.visible) {
-        gg.ground.material.opacity = C.build * .9; gg.roads.material.opacity = C.build * .45;
-        bdata.forEach((b, i) => { const e = clamp(C.build * 1.8 - b.d / 9 * .8); const h = b.h * (1 + (b.beach ? C.orla * 1.6 : 0)) * e * e * (3 - 2 * e); d.position.set(b.x, 0, b.z); d.rotation.set(0, 0, 0); d.scale.set(e > .001 ? .4 : 1e-4, Math.max(h, 1e-4), e > .001 ? .4 : 1e-4); d.updateMatrix(); gg.blds.setMatrixAt(i, d.matrix); });
-        gg.blds.instanceMatrix.needsUpdate = true;
-        gg.water.material.opacity = C.water * .95; gg.beach.material.opacity = C.water * .3; gg.shore.material.opacity = C.water * .8;
-        gg.infra.visible = C.infra > .005; gg.infra.scale.z = Math.max(.001, 12.6 * C.infra);
-        const n = Math.round(C.traffic * CARS), f = 1.3 - C.traffic;
-        for (let i = 0; i < CARS; i++) {
-          const c = cdata[i];
-          if (i >= n) { d.scale.setScalar(1e-4); d.position.set(0, -5, 0); }
-          else {
-            if (!red) c.u = (((c.u + dt * c.sp * f * c.dir) % 12.6) + 12.6) % 12.6;
-            const u = -6.3 + c.u; d.scale.setScalar(1);
-            if (c.ax === 0) { d.position.set(u, .05, c.c + c.lane); d.rotation.set(0, 0, 0); } else { d.position.set(c.c + c.lane, .05, u); d.rotation.set(0, PI / 2, 0); }
-          }
-          d.updateMatrix(); gg.cars.setMatrixAt(i, d.matrix);
-        }
-        gg.cars.instanceMatrix.needsUpdate = true;
-        const cong = clamp((C.traffic - .3) / .6);
-        if (Math.abs(cong - lastCong) > .01) { lastCong = cong; const col = cInk.clone().lerp(cRed, cong); for (let i = 0; i < CARS; i++) gg.cars.setColorAt(i, col); gg.cars.instanceColor.needsUpdate = true; }
-      }
+      // cidade (maquete + simulações)
+      if (san) san.update(dt, cur.city, red);
+      lightMix(clamp(cur.city.build));
       // plenário
       const H = cur.ch; ch.visible = H.build > .003;
       if (ch.visible) {
@@ -297,9 +275,16 @@
       ok: true, STEP_IDS: B.STEP_IDS,
       get id() { return st.id; },
       go(id) { const r = state(id); tgt = r.c; st.mode = r.mode; st.lock = r.lock; st.id = id; },
-      snap(id) { api.go(id); cur = clone(tgt); lay[st.mode].forEach((p, i) => npos[i].set(p[0], p[1], p[2])); fitS.ok = false; st.last = 0; frame(performance.now()); },
+      snap(id) { api.go(id); cur = clone(tgt); lay[st.mode].forEach((p, i) => npos[i].set(p[0], p[1], p[2])); fitS.ok = false; fitS.ay = null; st.last = 0; frame(performance.now()); },
       setActive(v) { st.active = v; if (v && !st.raf) { st.last = 0; st.raf = requestAnimationFrame(loop); } },
       setScale(s) { setPR(s); },
+      // Simulações de Santos: kind = 'transito' | 'posto'
+      setPreset(kind, params) { san && san.setPreset(kind, params); },
+      setAccent(kind, hex) { san && san.setAccent(kind, hex); },
+      setPaused(v) { san && san.setPaused(v); },
+      get paused() { return !!(san && san.paused); },
+      stats(kind) { return san ? san.stats(kind) : null; },
+      get sims() { return san ? san.sims : null; }, // teste
       // Teste: pior valor da elipse do domo para os pontos visíveis, com a câmera atual (≤ 1 = dentro)
       // Teste com a câmera real: pior ponto visível no domo (≤ 1 = dentro; base em y 880)
       check() {

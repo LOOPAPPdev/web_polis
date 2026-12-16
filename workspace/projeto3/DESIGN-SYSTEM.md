@@ -33,6 +33,11 @@ flowchart LR
 | `--polis-gray-700` | `#5A5F68` | 6.4:1 | texto secundário, hipótese |
 | `--polis-3d-mass` | `#33496F` | — | cadeiras e tribuna 3D |
 | `--polis-3d-faint` | `#9AA0A8` | — | anéis externos 3D (decorativo) |
+| `--polis-sim-green` | `#1B7F45` | 5.0:1 | card e acento "verde" (texto branco sobre ele) |
+| `--polis-sim-yellow` | `#E0A100` | — | card "amarelo", só preenchimento (texto ink: 7.1:1) |
+| `--polis-sim-yellow-ink` | `#7A5600` | 6.6:1 | amarelo como texto em branco |
+| `--polis-sim-red` | = `--polis-red` | 5.2:1 | card e acento "vermelho" |
+| `--polis-map-*` | road, block, building, tower, park, tree, sand, water, port, clinic | — | maquete de Santos (tons claros) |
 | Display | Source Serif 4 · 600/700/800 | — | títulos, logo |
 | Texto | IBM Plex Sans · 400/500/600 | — | corpo, interface |
 | Escala | 96 / 76 / 44 / 30 / 24 px | — | display, h1, h2, corpo, legenda |
@@ -56,8 +61,8 @@ flowchart LR
 ```mermaid
 flowchart LR
   S1[01 Abertura<br/>P + INTELIGÊNCIA / SISTÊMICA / LEGISLATIVA] -->|logo termina no pentágono| S2[02–06<br/>1 Decisão]
-  S2 --> S3[07–11<br/>2 Complexidade] --> S4[12–16<br/>3 Cenários] --> S5[17–19<br/>4 Transformação]
-  S5 --> S6[20–26<br/>5 Produto] --> S7[27–29<br/>6 Plenário] --> S8[30–32<br/>7 Síntese] --> S9[33 Insumos]
+  S2 --> S3[07–11<br/>2 Complexidade] --> S4[12–14<br/>3 Santos: maquete, trânsito, posto] --> S5[15–17<br/>4 Transformação]
+  S5 --> S6[18–24<br/>5 Produto] --> S7[25–27<br/>6 Plenário] --> S8[28–30<br/>7 Síntese] --> S9[31 Insumos]
 ```
 
 | Regra | Como é cumprida |
@@ -65,10 +70,35 @@ flowchart LR
 | Importar 100% das cenas do Insumo B | `scripts/build_projeto3_cenas.py` copia constantes, formas e `cfg()` dos 31 passos, sem alteração → `insumo-b-cenas.js` |
 | Nenhum texto nem painel | Rótulos 3D, títulos, cartões, celular com telas e controles não são importados; só ids |
 | Fundo branco | Fundo e névoa brancos; cores pelo adaptador Insumo B 3D |
-| O domo nunca corta | A cada quadro, a câmera mantém o ângulo do Insumo B e ajusta distância e centro para todo ponto visível caber na meia elipse 1200×500 (base y 880). Medido: pior ponto 0,81 de 1,0 nos 31 passos e nas transições |
+| O domo nunca corta | A cada quadro, a câmera mantém o ângulo do Insumo B e ajusta distância e centro para todo ponto visível caber na meia elipse 1680×670 (base y 950; domo dobrado). Medido: pior ponto 0,81 de 1,0 nos 31 passos e nas transições |
 | 01 → 02 sem corte | O logo avança até o pentágono; o palco começa no mesmo pentágono e o divide nos anéis de 1a |
 
 Teste: `PolisStage` expõe `stage.check()` (≤ 1 = dentro do domo).
+
+## Santos · simulação ilustrativa (slides 12–14)
+
+```mermaid
+flowchart LR
+  K[Card verde / amarelo / vermelho] --> J[polis-sim-presets.json<br/>valor · unidade · fonte]
+  J --> M1[TrafficSim<br/>IDM + MOBIL + obra + cruzamentos]
+  J --> M2[ClinicSim<br/>eventos discretos, 3 etapas]
+  M1 --> V[Maquete 3D<br/>polis-santos.js]
+  M2 --> V
+  M1 --> I[Indicadores]
+  M2 --> I
+```
+
+| Regra | Como é cumprida |
+|---|---|
+| Cenas 3a–3e do Insumo B → 3 slides | 12 maquete isométrica · 13 orla no pico com obra · 14 posto de saúde em corte |
+| Card aciona preset, não só cor | `stage.setPreset(kind, parametros)` muda o modelo; a cena e os números vêm do modelo |
+| Trânsito (FHWA) | Entrada Poisson pela demanda, IDM (distância de segurança), troca de faixa MOBIL, faixa fechada e velocidade reduzida na obra, manobras da obra, fila nos cruzamentos. Fila = trecho a montante com v < 40 % da desejada (mesma regra pinta o carro com o acento) |
+| Posto (DES) | Chegadas Poisson, serviço Gama (cv configurável), recepção → triagem → consulta com c servidores |
+| Fonte do dado | Cada parâmetro tem `fonte`: dado real · estimativa · hipótese de demonstração. Hoje: todos hipótese/estimativa → aviso "Não é previsão para Santos" |
+| Domo nunca corta | Fora da caixa de foco da cena, ladrilhos e prédios encolhem até sumir; o enquadramento usa só o que fica visível |
+| Sem controles técnicos | Só os 3 cards. Espaço pausa a simulação (atalho). Relógio: "Hora simulada" |
+
+Teste de modelo (node): verde sem fila; vermelho com fila > 1 km e 3 cruzamentos bloqueados em 15 min; vermelho → verde libera a fila aos poucos; posto verde estável, vermelho com 46 aguardando em 4 h.
 
 ## Animação do logo (7,4 s, loop)
 

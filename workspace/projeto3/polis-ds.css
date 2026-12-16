@@ -28,6 +28,24 @@
   --polis-3d-mass-2:#1E2D4C;  /* prédios da cidade */
   --polis-3d-faint:#9AA0A8;   /* anéis externos, decorativos */
 
+  /* Cor — maquete urbana (cenas de Santos, slides 12–14) */
+  --polis-map-road:#C9CDD3;      /* vias */
+  --polis-map-block:#EEF0F2;     /* quadras */
+  --polis-map-building:#F7F8FA;  /* edifícios baixos */
+  --polis-map-tower:#E2E7EF;     /* torres da orla */
+  --polis-map-park:#C6D8C8;      /* jardim da orla, Monte Serrat, ilha */
+  --polis-map-tree:#8DB59A;
+  --polis-map-sand:#EFE7D6;
+  --polis-map-water:#B7CDEA;     /* mar e canais */
+  --polis-map-port:#DADDE2;
+  --polis-map-clinic:#E3ECFA;    /* piso do posto em corte */
+
+  /* Cor — cenários de simulação (cards verde / amarelo / vermelho) */
+  --polis-sim-green:#1B7F45;     /* 5.0:1 em branco · texto branco sobre ele */
+  --polis-sim-yellow:#E0A100;    /* só preenchimento · texto ink sobre ele (7.1:1) */
+  --polis-sim-yellow-ink:#7A5600;/* amarelo para texto em branco · 6.6:1 */
+  --polis-sim-red:var(--polis-red);
+
   /* Opacidade das faixas do lockup */
   --polis-blue-alpha:.9;
   --polis-navy-alpha:.92;

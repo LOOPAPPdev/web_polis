@@ -1,0 +1,98 @@
+{
+  "aviso": "Simulação ilustrativa. Todos os parâmetros abaixo são hipóteses de demonstração: não há dados observacionais locais de Santos neste arquivo. O resultado não é previsão validada. Para usar dados reais, troque 'valor' e 'fonte' (dado real | estimativa | hipótese de demonstração).",
+  "metodo": {
+    "transito": "Microssimulação (FHWA, Traffic Analysis Toolbox v.3 e FHWA-HOP-18-036): demanda de entrada (Poisson), acompanhamento de veículos IDM, troca de faixa MOBIL simplificada, obra com faixa fechada e velocidade reduzida, interferências da obra e filas nos cruzamentos.",
+    "posto": "Simulação de eventos discretos (filas M/G/c em série: recepção → triagem → consulta), chegadas de Poisson e tempos de serviço Gama com coeficiente de variação configurável."
+  },
+  "transito": {
+    "verde": {
+      "rotulo": "Fluxo favorável",
+      "descricao": "Obra no canteiro central. Demanda normal.",
+      "parametros": {
+        "demanda": { "valor": 1500, "unidade": "veíc/h no sentido da obra", "fonte": "hipótese de demonstração", "nota": "Ordem de grandeza de avenida urbana com 2 faixas." },
+        "demanda_oposta": { "valor": 900, "unidade": "veíc/h", "fonte": "hipótese de demonstração" },
+        "velocidade_desejada": { "valor": 50, "unidade": "km/h", "fonte": "estimativa", "nota": "Limite usual de via arterial urbana (CTB, art. 61)." },
+        "tempo_seguranca": { "valor": 1.2, "unidade": "s", "fonte": "hipótese de demonstração", "nota": "Parâmetro T do modelo IDM." },
+        "faixas_bloqueadas": { "valor": 0, "unidade": "faixas", "fonte": "hipótese de demonstração" },
+        "velocidade_obra": { "valor": 40, "unidade": "km/h", "fonte": "hipótese de demonstração" },
+        "interferencias_h": { "valor": 0, "unidade": "manobras/h", "fonte": "hipótese de demonstração" },
+        "duracao_interferencia": { "valor": 15, "unidade": "s", "fonte": "hipótese de demonstração" },
+        "demanda_transversal": { "valor": 200, "unidade": "veíc/h por cruzamento", "fonte": "hipótese de demonstração" }
+      }
+    },
+    "amarelo": {
+      "rotulo": "Pressão intermediária",
+      "descricao": "Uma faixa fechada. Demanda de pico.",
+      "parametros": {
+        "demanda": { "valor": 1600, "unidade": "veíc/h no sentido da obra", "fonte": "hipótese de demonstração" },
+        "demanda_oposta": { "valor": 1100, "unidade": "veíc/h", "fonte": "hipótese de demonstração" },
+        "velocidade_desejada": { "valor": 50, "unidade": "km/h", "fonte": "estimativa" },
+        "tempo_seguranca": { "valor": 1.3, "unidade": "s", "fonte": "hipótese de demonstração" },
+        "faixas_bloqueadas": { "valor": 1, "unidade": "faixas", "fonte": "hipótese de demonstração" },
+        "velocidade_obra": { "valor": 30, "unidade": "km/h", "fonte": "hipótese de demonstração" },
+        "interferencias_h": { "valor": 4, "unidade": "manobras/h", "fonte": "hipótese de demonstração" },
+        "duracao_interferencia": { "valor": 15, "unidade": "s", "fonte": "hipótese de demonstração" },
+        "demanda_transversal": { "valor": 300, "unidade": "veíc/h por cruzamento", "fonte": "hipótese de demonstração" }
+      }
+    },
+    "vermelho": {
+      "rotulo": "Cenário crítico",
+      "descricao": "Faixa fechada, pico máximo e manobras da obra.",
+      "parametros": {
+        "demanda": { "valor": 2700, "unidade": "veíc/h no sentido da obra", "fonte": "hipótese de demonstração", "nota": "Acima da capacidade de uma faixa: a fila cresce." },
+        "demanda_oposta": { "valor": 1300, "unidade": "veíc/h", "fonte": "hipótese de demonstração" },
+        "velocidade_desejada": { "valor": 45, "unidade": "km/h", "fonte": "hipótese de demonstração" },
+        "tempo_seguranca": { "valor": 1.6, "unidade": "s", "fonte": "hipótese de demonstração" },
+        "faixas_bloqueadas": { "valor": 1, "unidade": "faixas", "fonte": "hipótese de demonstração" },
+        "velocidade_obra": { "valor": 20, "unidade": "km/h", "fonte": "hipótese de demonstração" },
+        "interferencias_h": { "valor": 15, "unidade": "manobras/h", "fonte": "hipótese de demonstração" },
+        "duracao_interferencia": { "valor": 20, "unidade": "s", "fonte": "hipótese de demonstração" },
+        "demanda_transversal": { "valor": 400, "unidade": "veíc/h por cruzamento", "fonte": "hipótese de demonstração" }
+      }
+    }
+  },
+  "posto": {
+    "verde": {
+      "rotulo": "Atendimento estável",
+      "descricao": "12 chegadas/h. Equipe completa.",
+      "parametros": {
+        "chegadas_h": { "valor": 12, "unidade": "pacientes/h", "fonte": "hipótese de demonstração" },
+        "guiches": { "valor": 2, "unidade": "guichês", "fonte": "hipótese de demonstração" },
+        "recepcao_min": { "valor": 3, "unidade": "min", "fonte": "hipótese de demonstração" },
+        "enfermeiros": { "valor": 2, "unidade": "salas de triagem", "fonte": "hipótese de demonstração" },
+        "triagem_min": { "valor": 6, "unidade": "min", "fonte": "hipótese de demonstração" },
+        "medicos": { "valor": 3, "unidade": "consultórios", "fonte": "hipótese de demonstração" },
+        "consulta_min": { "valor": 12, "unidade": "min", "fonte": "hipótese de demonstração" },
+        "variabilidade": { "valor": 0.6, "unidade": "coef. de variação", "fonte": "hipótese de demonstração", "nota": "Tempos de serviço com distribuição Gama." }
+      }
+    },
+    "amarelo": {
+      "rotulo": "Pressão intermediária",
+      "descricao": "14 chegadas/h. Triagem mais lenta.",
+      "parametros": {
+        "chegadas_h": { "valor": 14, "unidade": "pacientes/h", "fonte": "hipótese de demonstração" },
+        "guiches": { "valor": 2, "unidade": "guichês", "fonte": "hipótese de demonstração" },
+        "recepcao_min": { "valor": 3, "unidade": "min", "fonte": "hipótese de demonstração" },
+        "enfermeiros": { "valor": 2, "unidade": "salas de triagem", "fonte": "hipótese de demonstração" },
+        "triagem_min": { "valor": 7, "unidade": "min", "fonte": "hipótese de demonstração" },
+        "medicos": { "valor": 3, "unidade": "consultórios", "fonte": "hipótese de demonstração" },
+        "consulta_min": { "valor": 12, "unidade": "min", "fonte": "hipótese de demonstração" },
+        "variabilidade": { "valor": 0.6, "unidade": "coef. de variação", "fonte": "hipótese de demonstração" }
+      }
+    },
+    "vermelho": {
+      "rotulo": "Cenário crítico",
+      "descricao": "18 chegadas/h. Equipe reduzida.",
+      "parametros": {
+        "chegadas_h": { "valor": 18, "unidade": "pacientes/h", "fonte": "hipótese de demonstração", "nota": "Acima da capacidade dos consultórios: a fila cresce." },
+        "guiches": { "valor": 1, "unidade": "guichês", "fonte": "hipótese de demonstração" },
+        "recepcao_min": { "valor": 4, "unidade": "min", "fonte": "hipótese de demonstração" },
+        "enfermeiros": { "valor": 1, "unidade": "salas de triagem", "fonte": "hipótese de demonstração" },
+        "triagem_min": { "valor": 7, "unidade": "min", "fonte": "hipótese de demonstração" },
+        "medicos": { "valor": 2, "unidade": "consultórios", "fonte": "hipótese de demonstração" },
+        "consulta_min": { "valor": 14, "unidade": "min", "fonte": "hipótese de demonstração" },
+        "variabilidade": { "valor": 0.6, "unidade": "coef. de variação", "fonte": "hipótese de demonstração" }
+      }
+    }
+  }
+}
