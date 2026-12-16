@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera out/ATO01_frames.json: copy (PT), cartões Z2, legenda Z3, alt e prompt Gemini (EN) por clique."""
+"""Gera out/ATO_01_frames.json: copy (PT), cartões Z2, legenda Z3, alt e prompt Gemini (EN) por clique."""
 import importlib.util, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -128,33 +128,40 @@ F = [
   "Same stage as the previous frame, now the balloon and the photo rectangle have gone and the main globe returns to the centre at x 960 at 340 px, lowest point on y 870. On the orbit ellipse, three small globes of 90 px travel at the left, right and back of the orbit; each carries one outlined country region and a small empty speech balloon of 70 by 40 px. The front small globe is drawn in black; the other two are drawn in #6B6B73 to show that they wait their turn. The three country regions use three different hatch patterns: diagonal lines, dots and horizontal lines."),
  ("19","POLIS-A1-S05",
   "A órbita de problemas agora gira dentro da cabeça. Pouca evidência na decisão abre a pergunta: como decidir melhor?",
-  [C("1988","teoria da carga cognitiva","Sweller (1988), doi:10.1207/s15516709cog1202_4"), C("Q1","como decidir melhor?","Planilha v2, pergunta_ligada")],
+  [C("1988","teoria da carga cognitiva","Sweller (1988), doi:10.1207/s15516709cog1202_4")],
   "Evidência: ligação com o legislativo é hipótese.", "hipótese",
   "Perfil de cabeça com uma pequena órbita dentro; à esquerda surge a primeira figura, uma balança quase vazia.",
   "On the stage, a large flat side-profile silhouette of a generic human head, facing right, outlined with a 4 px black stroke and white inside, 340 px tall, centred on x 960 with the neck base on y 870 and no facial features. Inside the head, a small tilted orbit ellipse 200 px wide circles a tiny globe of 50 px: the orbit of the previous scene, now shrunk inside the mind. Three figure positions surround the head: left at x 620, y 700; top at x 960, y 470; right at x 1300, y 700. Figure 1 appears at the left: a 120 px circle with a solid 4 px black outline holding a black pictogram of a balance scale with one almost empty pan, standing for decisions with little evidence. The top and right positions show only small 12 px #6B6B73 dots."),
  ("20","POLIS-A1-S05",
   "Sem visualizar cenários, os argumentos ficam frágeis no debate. Daí surge a pergunta: como ver e simular cenários?",
-  [C("Q2","como ver e simular cenários?","Planilha v2, pergunta_ligada")],
+  [C("1988","teoria da carga cognitiva","Sweller (1988), doi:10.1207/s15516709cog1202_4")],
   "Visão: ligação com o legislativo é hipótese.", "hipótese",
   "Surge a segunda figura no topo, um olho com a linha de visão interrompida, ligada à primeira.",
   "Same stage as the previous frame, now figure 2 appears at the top position: a 120 px circle with a dashed 4 px black outline holding a black pictogram of an eye whose line of sight is broken into short dashes, standing for the inability to see and simulate scenarios. Figure 1 dims to #6B6B73. A 2 px black line links figure 1 to figure 2 around the outside of the head."),
  ("21","POLIS-A1-S05",
   "Sem cruzar dados, a análise fica rasa e isolada. Daí surge a pergunta: como achar padrões nos dados? Essas perguntas guiam todo o restante da apresentação.",
-  [C("Q3","como achar padrões?","Planilha v2, pergunta_ligada")],
+  [C("1988","teoria da carga cognitiva","Sweller (1988), doi:10.1207/s15516709cog1202_4")],
   "Padrão: ligação com o legislativo é hipótese.", "hipótese",
   "A terceira figura, pontos soltos, surge à direita; linhas ligam as três figuras em volta da cabeça.",
   "Same stage as the previous frame, now figure 3 appears at the right position: a 120 px circle with a double 3 px black outline holding a pictogram of scattered, disconnected black dots that never form a line, standing for patterns lost because data are never crossed. Figures 1 and 2 return to full black. Three 2 px black lines link all three figures into a closed triangle around the head, and the small orbit inside the head turns into three short black arrows pointing upward, ready to rise out of the stage."),
 ]
 
+plan = json.load(open(ROOT.parent / "out" / "plan.json", encoding="utf-8"))
+assert plan["ato"] == "ATO 01", "rodar plan do ATO 01 antes"
+pc = {c["click"]: c for c in plan["clicks"]}
 frames = []
 for click, sid, h2, cards, cap, claim, alt, p2 in F:
+    c = pc[click]
+    tr = {"type": c["transition"], "face": c["face"]}
+    if c["transition"] == "roleta":
+        tr.update(step_deg=plan["drum"]["step_deg"], dir=1)
     s = SCENES[sid]
     frames.append({"click": click, "scene_id": sid, "h1": s["h1"], "h2": h2, "cards": cards,
                    "caption": cap, "claim": claim, "alt": alt,
-                   "colors": {"bg": BG, "text": "#000000", "graphics": s["g"]},
+                   "colors": {"bg": BG, "text": "#000000", "graphics": s["g"]}, "transition": tr,
                    "prompt_en": "\n\n".join([pf.P1, p2, s["p3"] + " " + pf.P3_END])})
 
-out = ROOT.parent / "out" / "ATO01_frames.json"
+out = ROOT.parent / "out" / "ATO_01_frames.json"
 json.dump({"ato": "ATO 01", "source": {"spreadsheet_id": SHEET, "tab": "Cenas"}, "frames": frames},
           open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"build: {len(frames)} quadros → {out}")

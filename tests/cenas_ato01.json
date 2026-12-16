@@ -1,0 +1,81 @@
+{
+ "values": [
+  [
+   "scene_id",
+   "ordem",
+   "ato",
+   "cena_titulo",
+   "click_inicio",
+   "click_fim",
+   "n_clicks",
+   "storyboard_tecnico",
+   "origem_insume"
+  ],
+  [
+   "POLIS-A0-S00",
+   "0",
+   "ATO 0",
+   "Abertura POLIS",
+   "1",
+   "1",
+   "1",
+   "Quadro 16:9. SVG central. Morph 1,2 s, ease-in-out. Sem texto secundário.",
+   "INSUME › ATO 0 LOGO"
+  ],
+  [
+   "POLIS-A1-S01",
+   "1",
+   "ATO 01",
+   "Wicked problem na pauta",
+   "2",
+   "3",
+   "2",
+   "C02: card + texto de 12 palavras. C03: giro 180° no eixo Y + 3 bullets. Loop: elemento visual → texto → giro → elemento → texto.",
+   "x"
+  ],
+  [
+   "POLIS-A1-S02",
+   "2",
+   "ATO 01",
+   "Processo AS-IS de pré-análise",
+   "4",
+   "9",
+   "6",
+   "C04 documento inteiro ao centro. C05 zoom ator A. C06 ator B. C07 ator C. C08 documento passa por A, B, C. C09 ciclo completo e projeção no plenário. Cada ator: 12 palavras + 3 bullets + 1 imagem.",
+   "x"
+  ],
+  [
+   "POLIS-A1-S03",
+   "3",
+   "ATO 01",
+   "Pauta densa no celular",
+   "10",
+   "14",
+   "5",
+   "C10 documento. C11 entra no celular. C12 mão + scroll rápido. C13 plenário. C14 calendário marca 2 pautas por semana.",
+   "x"
+  ],
+  [
+   "POLIS-A1-S04",
+   "4",
+   "ATO 01",
+   "Problema de interpretação de dados no mundo",
+   "15",
+   "18",
+   "4",
+   "C15 globo gira e para no país A. C16 bandeira preenche + foto do parlamento. C17 balão de evidência + texto. C18 países A, B, C em órbita.",
+   "x"
+  ],
+  [
+   "POLIS-A1-S05",
+   "5",
+   "ATO 01",
+   "Consequências do problema",
+   "19",
+   "21",
+   "3",
+   "C19 figura 1 + EVIDÊNCIA + Q1. C20 figura 2 + VISÃO + Q2. C21 figura 3 + PADRÃO + Q3; 3 linhas ligam as figuras.",
+   "x"
+  ]
+ ]
+}

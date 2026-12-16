@@ -2,7 +2,7 @@
 """Monta out/site/: index.html (player de slides) e storyboard/index.html (revisão)."""
 import json, pathlib, shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-fr = json.load(open(ROOT / "out/ATO01_frames.json", encoding="utf-8"))["frames"]
+fr = json.load(open(ROOT / "out/ATO_01_frames.json", encoding="utf-8"))["frames"]
 keep = ["click", "scene_id", "h1", "h2", "cards", "caption", "claim", "alt"]
 data = json.dumps([{k: f[k] for k in keep} for f in fr], ensure_ascii=False)
 tpl = (ROOT / "web/slides.template.html").read_text(encoding="utf-8")

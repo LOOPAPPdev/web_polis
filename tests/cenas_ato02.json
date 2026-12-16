@@ -1,0 +1,103 @@
+{
+ "values": [
+  [
+   "scene_id",
+   "ordem",
+   "ato",
+   "cena_titulo",
+   "click_inicio",
+   "click_fim",
+   "n_clicks",
+   "storyboard_tecnico",
+   "origem_insume"
+  ],
+  [
+   "POLIS-A2-S01",
+   "6",
+   "ATO 02",
+   "Global benchmark",
+   "22",
+   "24",
+   "3",
+   "C22 caso A — Finlândia: comitê de prospectiva. C23 caso B — Brasil: IA Ulysses na Câmara dos Deputados. C24 caso C — IPU: diretrizes globais; caso D — 4º parlamento (A INVESTIGAR). Os 4 casos (Worldwide Cases A–D) orbitam; o globo vira o motor.",
+   "x"
+  ],
+  [
+   "POLIS-A2-S02",
+   "7",
+   "ATO 02",
+   "POLIS ENG: ciência, métodos e tecnologia",
+   "25",
+   "29",
+   "5",
+   "C25 motor vazio no retângulo. C26 Ciência + citação. C27 Métodos (Iceberg, Meadows, quali + quanti). C28 Tecnologia: cadeia LLM → DB → Parlament Intel → Hugging Face + Query Agent e Agent; engrenagens giram juntas. C29 o documento passa pelo motor e sai como holograma.",
+   "x"
+  ],
+  [
+   "POLIS-A2-S03",
+   "8",
+   "ATO 02",
+   "Wicked problem A: saúde, filas e espera",
+   "30",
+   "32",
+   "3",
+   "C30 o texto da pauta entra no Pastel [TEXT] (pentágono de 5 dimensões) e segue para o Query Agent; seletor de case: Filas saúde (ativo) | Trânsito praia. C31 dinâmica PASTEL: como o problema influencia outras áreas. C32 estoque (pacientes na fila) e fluxos (entrada, atendimento) + 1 laço de reforço e 1 de equilíbrio.",
+   "x"
+  ],
+  [
+   "POLIS-A2-S04",
+   "9",
+   "ATO 02",
+   "Estruturação: Iceberg + Meadows",
+   "33",
+   "35",
+   "3",
+   "C33 mapeamento + chunks do documento. C34 classificação e decomposição nos 4 níveis do Iceberg. C35 Iceberg + 12 pontos de Meadows + quali e quanti.",
+   "x"
+  ],
+  [
+   "POLIS-A2-S05",
+   "10",
+   "ATO 02",
+   "Rede complexa → ENG translate",
+   "36",
+   "37",
+   "2",
+   "C36 rede densa, com muitas variáveis e laços. C37 varredura do ENG translate: palavras → elementos e imagens (antes e depois lado a lado).",
+   "x"
+  ],
+  [
+   "POLIS-A2-S06",
+   "11",
+   "ATO 02",
+   "Respostas G1 e G2 + simulação A, B, C = R1",
+   "38",
+   "41",
+   "4",
+   "C38 G1: pontos de alavancagem, balanceamento, roadmap. C39 G2: visualização e simulação. C40 cenários A, B, C rodam em paralelo. C41 comparação = resultado R1.",
+   "x"
+  ],
+  [
+   "POLIS-A2-S07",
+   "12",
+   "ATO 02",
+   "Agente LLM: 3 perguntas e dados globais = R2",
+   "42",
+   "44",
+   "3",
+   "C42 o Agent recebe a pauta e a pergunta central 'Como resolver o problema de filas na saúde?' + 2 perguntas de apoio. C43 o Query Agent faz a busca cruzada global (Academia, GOV, news, benchmark). C44 síntese com a fonte de cada afirmação + Key Info SAVE; comparação curta chatbot x agente.",
+   "x"
+  ],
+  [
+   "POLIS-A2-S08",
+   "13",
+   "ATO 02",
+   "Encerramento: parlamentar com o app",
+   "45",
+   "48",
+   "4",
+   "C45 antes da sessão: argumento salvo no app. C46 durante: pede a palavra e espelha a simulação no telão, com o contador de ocorrências da população ligadas à pauta. C47 depois: acompanhamento. C48 histórico; zoom out mostra o globo dentro do app.",
+   "x"
+  ]
+ ]
+}
