@@ -1,13 +1,941 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>POLIS — Insumo B · 3D</title>
-    <script type="module" crossorigin src="./assets/polis-D0YMSX8W.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/polis-Cq89MA0R.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  <nav id="wsnav" aria-label="Área de trabalho POLIS" style="position:fixed;left:8px;bottom:12px;z-index:99999;display:flex;gap:2px;font:600 13px/1 Helvetica,Arial,sans-serif;background:#000;box-shadow:0 2px 8px rgba(0,0,0,.35)"><a href="../" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;">Área de trabalho</a><a href="../insumo-a/" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;">Insumo A</a><a href="../insumo-b/" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;background:#2767DB;" aria-current="page">Insumo B</a><a href="../projeto3/#01" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;">Projeto 3</a></nav></body>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLIS — Apresentação interativa</title>
+<link rel="stylesheet" href="_ds/modernist-10b713db-f594-4f1e-8d46-8fe33c8b004f/styles.css">
+<script src="_ds/modernist-10b713db-f594-4f1e-8d46-8fe33c8b004f/_ds_bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#05070D;overflow:hidden;height:100%}
+a{color:#4A9BEA}a:hover{color:#DCE7F8}
+input[type=range]{accent-color:#EC3013}
+button:focus-visible{outline:2px solid #EC3013;outline-offset:2px}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="position:fixed;inset:0;background:#05070D;overflow:hidden;font-family:'Archivo',sans-serif;color:#F3F2F2;">
+<div ref="{{ stageRef }}" onClick="{{ onStageClick }}" data-screen-label="POLIS" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:{{ stageTf }};overflow:hidden;background:#05070D;cursor:pointer;">
+
+<div ref="{{ glRef }}" style="position:absolute;inset:0;"></div>
+<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,7,13,.86) 0%,rgba(5,7,13,.4) 36%,rgba(5,7,13,0) 54%);"></div>
+
+<div style="position:absolute;inset:0;pointer-events:none;">
+<sc-for list="{{ labels }}" as="lb" hint-placeholder-count="0">
+<div data-lbl="{{ lb.id }}" style="position:absolute;left:0;top:0;opacity:0;display:flex;align-items:center;gap:12px;will-change:transform,opacity;white-space:nowrap;">
+<span style="width:12px;height:12px;background:{{ lb.sq }};flex:none;"></span>
+<span style="font-family:'IBM Plex Mono',monospace;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#F3F2F2;text-shadow:0 1px 8px #05070D;">{{ lb.text }}</span>
+</div>
+</sc-for>
+</div>
+
+<!-- Chamber main screen content -->
+<div ref="{{ scrRef }}" style="position:absolute;left:0;top:0;width:1200px;height:676px;transform-origin:0 0;opacity:0;background:#FFFFFF;color:#1B1F27;display:flex;flex-direction:column;pointer-events:none;will-change:transform,opacity;">
+<div style="height:72px;background:#0B1F4B;color:#FFFFFF;display:flex;align-items:center;gap:28px;padding:0 40px;">
+<div style="font-weight:700;font-size:24px;letter-spacing:.26em;">POLIS</div>
+<div style="width:2px;height:28px;background:rgba(255,255,255,.4);"></div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:18px;">Sessão ordinária · [data]</div>
+<div style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:18px;">Apresentado por: vereadora [nome]</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;padding:30px 40px 24px;">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:16px;letter-spacing:.06em;color:#52627A;">PROPOSIÇÃO ILUSTRATIVA · MOBILIDADE URBANA</div>
+<div style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:46px;line-height:1.05;">Faixa exclusiva de ônibus na avenida da orla</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:2px solid #1B1F27;padding-top:20px;flex:1;">
+<div style="display:flex;flex-direction:column;gap:10px;">
+<div style="display:flex;align-items:center;gap:10px;"><span style="width:14px;height:14px;background:repeating-linear-gradient(45deg,#3F4D63 0 2px,transparent 2px 4px);border:1px solid #3F4D63;"></span><span style="font-size:20px;font-weight:600;">Cenários · projeção</span></div>
+<svg width="340" height="170" viewBox="0 0 340 170" style="display:block;">
+<line x1="0" y1="99" x2="340" y2="99" stroke="#B8C2D1" stroke-width="1"></line>
+<path d="{{ sc.A.band }}" fill="#B8C2D1" fill-opacity=".35"></path>
+<path d="{{ sc.A.line }}" fill="none" stroke="#52627A" stroke-width="2" stroke-dasharray="6 5"></path>
+<path d="{{ sc.B.band }}" fill="#1A3D9C" fill-opacity=".18"></path>
+<path d="{{ sc.B.line }}" fill="none" stroke="#1A3D9C" stroke-width="3"></path>
+</svg>
+<div style="font-size:17px;color:#3A4150;">Cenário A: {{ rangeA }}</div>
+<div style="font-size:17px;color:#1A3D9C;font-weight:600;">Cenário B: {{ rangeB }}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;">
+<div style="font-size:20px;font-weight:600;">Evidências</div>
+<div style="display:flex;justify-content:space-between;border-bottom:1px solid #B8C2D1;padding-bottom:8px;font-size:18px;"><span>A favor</span><span style="font-family:'IBM Plex Mono',monospace;">3</span></div>
+<div style="display:flex;justify-content:space-between;border-bottom:1px solid #B8C2D1;padding-bottom:8px;font-size:18px;"><span>Contra</span><span style="font-family:'IBM Plex Mono',monospace;">2</span></div>
+<div style="display:flex;gap:10px;align-items:center;font-size:16px;"><span style="width:12px;height:12px;background:#1A3D9C;"></span><span>Fatos com fonte</span></div>
+<div style="display:flex;gap:10px;align-items:center;font-size:16px;"><span style="width:12px;height:12px;border:2px dashed #7A5200;background:#FFF1CC;box-sizing:border-box;"></span><span>Hipóteses</span></div>
+<div style="display:flex;gap:10px;align-items:center;font-size:16px;"><span style="width:12px;height:12px;background:repeating-linear-gradient(45deg,#3F4D63 0 2px,transparent 2px 4px);border:1px solid #3F4D63;"></span><span>Projeções com intervalo</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;">
+<div style="font-size:20px;font-weight:600;">Comparação internacional</div>
+<div style="display:flex;justify-content:space-between;border-bottom:1px solid #B8C2D1;padding-bottom:8px;font-size:18px;"><span>Cidade A</span><span style="font-family:'IBM Plex Mono',monospace;">−9%</span></div>
+<div style="display:flex;justify-content:space-between;border-bottom:1px solid #B8C2D1;padding-bottom:8px;font-size:18px;"><span>Cidade B</span><span style="font-family:'IBM Plex Mono',monospace;">−4%</span></div>
+<div style="display:flex;justify-content:space-between;border-bottom:1px solid #B8C2D1;padding-bottom:8px;font-size:18px;"><span>Cidade C</span><span style="font-family:'IBM Plex Mono',monospace;">n.d.</span></div>
+<div style="font-size:15px;color:#52627A;">Dados ilustrativos. Condições que diferem: [a inserir].</div>
+</div>
+</div>
+<div style="font-size:14px;color:#52627A;">O POLIS apoia a compreensão e a avaliação de decisões públicas. Não determina o voto, não substitui o agente público e não garante resultados.</div>
+</div>
+</div>
+
+<!-- Phone -->
+<div ref="{{ phoneRef }}" data-interactive="1" style="position:absolute;left:0;top:0;width:400px;height:840px;opacity:0;transform-origin:0 0;cursor:default;will-change:transform,opacity;">
+<div style="position:absolute;inset:0;border-radius:56px;background:#0E1320;box-shadow:0 0 0 2px #2A3550,0 40px 120px rgba(0,0,0,.65);padding:12px;box-sizing:border-box;">
+<div style="position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#FFFFFF;color:#1B1F27;display:flex;flex-direction:column;">
+<div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:600;">
+<span>9:41</span>
+<span style="width:96px;height:26px;background:#0E1320;border-radius:14px;"></span>
+<span style="display:flex;gap:4px;align-items:center;"><span style="width:18px;height:10px;border:1.5px solid #1B1F27;border-radius:3px;box-sizing:border-box;padding:1px;"><span style="display:block;height:100%;width:70%;background:#1B1F27;"></span></span></span>
+</div>
+<div style="height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:2px solid #1B1F27;">
+<span style="font-weight:700;font-size:18px;letter-spacing:.24em;color:#0B1F4B;">POLIS</span>
+<span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#52627A;border:1px solid #52627A;padding:2px 6px;">PL ILUSTRATIVO</span>
+<button onClick="{{ tab6 }}" style="all:unset;margin-left:auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ t6c }};">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+</button>
+</div>
+
+<div style="flex:1;position:relative;overflow:hidden;padding:18px 22px;">
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#52627A;">01 · DOCUMENTO</div>
+<div style="font-size:24px;font-weight:600;line-height:1.15;">Nova análise</div>
+<div style="border:2px dashed #B8C2D1;padding:14px;display:flex;flex-direction:column;gap:12px;">
+<div style="display:flex;gap:12px;align-items:center;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1A3D9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+<div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:15px;font-weight:600;">PL_orla_2026.pdf</span><span style="font-size:12px;color:#52627A;">Exemplo · 24 páginas</span></div>
+<span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1A3D9C;">{{ ingestPct }}</span>
+</div>
+<div style="height:6px;background:#EEF1F5;"><div style="height:100%;width:{{ aW }};background:#1A3D9C;transition:width 1.4s cubic-bezier(.2,0,0,1);"></div></div>
+</div>
+<div style="display:flex;flex-direction:column;">
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #B8C2D1;opacity:{{ aOp }};transition:opacity .4s 1s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;">Texto integral</span><span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1E7A4C;">LIDO</span></div>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #B8C2D1;opacity:{{ aOp }};transition:opacity .4s 1.25s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;">Justificativa</span><span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1E7A4C;">LIDO</span></div>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #B8C2D1;opacity:{{ aOp }};transition:opacity .4s 1.5s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:15px;">Anexos técnicos (3)</span><span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1E7A4C;">LIDO</span></div>
+</div>
+<div style="border:1px solid #B8C2D1;padding:14px;display:flex;flex-direction:column;gap:8px;opacity:{{ aOp }};transition:opacity .5s 1.8s;">
+<span style="align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#1A3D9C;border:1px solid #1A3D9C;padding:2px 6px;">MOBILIDADE URBANA</span>
+<span style="font-size:18px;font-weight:600;line-height:1.2;">Faixa exclusiva de ônibus na avenida da orla</span>
+<span style="font-size:13px;color:#52627A;">Proposição ilustrativa usada nesta demonstração.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#52627A;">02 · ANÁLISE</div>
+<div style="font-size:24px;font-weight:600;line-height:1.15;">Agentes por dimensão</div>
+<div style="display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:2px solid #1B1F27;">
+<div style="display:flex;justify-content:space-between;"><span style="font-size:15px;font-weight:600;">Agente social</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1E7A4C;opacity:{{ aOp }};transition:opacity .3s 1s;">CONCLUÍDO</span></div>
+<div style="height:4px;background:#EEF1F5;"><div style="height:100%;width:{{ aW }};background:#1A3D9C;transition:width 1s cubic-bezier(.2,0,0,1);"></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid #B8C2D1;">
+<div style="display:flex;justify-content:space-between;"><span style="font-size:15px;font-weight:600;">Agente econômico</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1E7A4C;opacity:{{ aOp }};transition:opacity .3s 1.4s;">CONCLUÍDO</span></div>
+<div style="height:4px;background:#EEF1F5;"><div style="height:100%;width:{{ aW }};background:#1A3D9C;transition:width 1.4s cubic-bezier(.2,0,0,1);"></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid #B8C2D1;">
+<div style="display:flex;justify-content:space-between;"><span style="font-size:15px;font-weight:600;">Agente ambiental</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1E7A4C;opacity:{{ aOp }};transition:opacity .3s 1.8s;">CONCLUÍDO</span></div>
+<div style="height:4px;background:#EEF1F5;"><div style="height:100%;width:{{ aW }};background:#1A3D9C;transition:width 1.8s cubic-bezier(.2,0,0,1);"></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid #B8C2D1;border-bottom:1px solid #B8C2D1;">
+<div style="display:flex;justify-content:space-between;"><span style="font-size:15px;font-weight:600;">Agente jurídico</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1E7A4C;opacity:{{ aOp }};transition:opacity .3s 2.2s;">CONCLUÍDO</span></div>
+<div style="height:4px;background:#EEF1F5;"><div style="height:100%;width:{{ aW }};background:#1A3D9C;transition:width 2.2s cubic-bezier(.2,0,0,1);"></div></div>
+</div>
+<div style="font-size:13px;color:#52627A;">Classificação das afirmações</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;opacity:{{ aOp }};transition:opacity .4s 2.4s;">
+<span style="display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:#DCE7F8;color:#1A3D9C;font-size:13px;font-weight:600;"><span style="width:10px;height:10px;background:#1A3D9C;"></span>Fatos 7</span>
+<span style="display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:#FFF1CC;color:#7A5200;font-size:13px;font-weight:600;"><span style="width:10px;height:10px;border:2px dashed #7A5200;box-sizing:border-box;"></span>Hipóteses 4</span>
+<span style="display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;background:#EEF1F5;color:#3F4D63;font-size:13px;font-weight:600;"><span style="width:10px;height:10px;background:repeating-linear-gradient(45deg,#3F4D63 0 2px,transparent 2px 4px);border:1px solid #3F4D63;"></span>Projeções 2</span>
+</div>
+<div style="font-size:12px;color:#52627A;">Contagens ilustrativas.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#52627A;">03 · PERGUNTAS</div>
+<div style="font-size:24px;font-weight:600;line-height:1.15;">Perguntas estratégicas</div>
+<div style="display:flex;flex-direction:column;border-bottom:1px solid #B8C2D1;">
+<sc-for list="{{ qs }}" as="q" hint-placeholder-count="4">
+<button onClick="{{ q.toggle }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid #B8C2D1;opacity:{{ aOp }};transition:opacity .4s;">
+<span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#1A3D9C;letter-spacing:.06em;">{{ q.tag }}</span>
+<span style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:15px;font-weight:600;line-height:1.3;flex:1;">{{ q.q }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#52627A;">{{ q.sign }}</span></span>
+<sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+<span style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
+<span style="font-size:13px;color:#3A4150;line-height:1.4;">{{ q.why }}</span>
+<span style="align-self:flex-start;display:flex;align-items:center;gap:6px;height:24px;padding:0 8px;background:#FFF1CC;color:#7A5200;font-size:12px;font-weight:600;"><span style="width:9px;height:9px;border:2px dashed #7A5200;box-sizing:border-box;"></span>Hipótese</span>
+</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#52627A;">04 · CENÁRIOS</div>
+<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:24px;font-weight:600;">Simulação</span><span style="display:flex;align-items:center;gap:6px;height:24px;padding:0 8px;background:#EEF1F5;color:#3F4D63;font-size:12px;font-weight:600;"><span style="width:9px;height:9px;background:repeating-linear-gradient(45deg,#3F4D63 0 2px,transparent 2px 4px);border:1px solid #3F4D63;"></span>Projeção</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;border:2px solid #1B1F27;">
+<button onClick="{{ pickA }}" style="all:unset;cursor:pointer;height:44px;padding:0 12px;font-size:13px;font-weight:600;background:{{ segA.bg }};color:{{ segA.fg }};">A · Manter</button>
+<button onClick="{{ pickB }}" style="all:unset;cursor:pointer;height:44px;padding:0 12px;font-size:13px;font-weight:600;background:{{ segB.bg }};color:{{ segB.fg }};">B · Faixa + corredor</button>
+</div>
+<svg width="316" height="150" viewBox="0 0 316 150" style="display:block;border-bottom:1px solid #B8C2D1;">
+<line x1="0" y1="87" x2="316" y2="87" stroke="#B8C2D1" stroke-width="1"></line>
+<path d="{{ pc.A.band }}" fill="#B8C2D1" fill-opacity="{{ pc.A.bandOp }}"></path>
+<path d="{{ pc.A.line }}" fill="none" stroke="#52627A" stroke-width="2" stroke-dasharray="5 4" stroke-opacity="{{ pc.A.lineOp }}"></path>
+<path d="{{ pc.B.band }}" fill="#1A3D9C" fill-opacity="{{ pc.B.bandOp }}"></path>
+<path d="{{ pc.B.line }}" fill="none" stroke="#1A3D9C" stroke-width="2.5" stroke-opacity="{{ pc.B.lineOp }}"></path>
+</svg>
+<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#52627A;"><span>ANO 0</span><span>TEMPO MÉDIO · ÍNDICE 100</span><span>ANO 10</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;font-size:14px;"><span style="color:#3A4150;">A: {{ rangeA }}</span><span style="color:#1A3D9C;font-weight:600;">B: {{ rangeB }}</span></div>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#3A4150;">Adesão ao transporte coletivo · {{ adesao }}%<input type="range" min="0" max="100" value="{{ adesao }}" onInput="{{ onAdesao }}" style="width:100%;"></label>
+<div style="font-size:12px;color:#52627A;border-top:1px solid #B8C2D1;padding-top:8px;">Limitação: modelo ilustrativo. Variáveis e fontes a definir.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#52627A;">05 · EVIDÊNCIAS</div>
+<div style="font-size:24px;font-weight:600;line-height:1.15;">A favor e contra</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid #1B1F27;">
+<button onClick="{{ evPro }}" style="all:unset;cursor:pointer;height:44px;font-size:14px;font-weight:600;color:{{ evProC }};border-bottom:4px solid {{ evProB }};">A favor (3)</button>
+<button onClick="{{ evCon }}" style="all:unset;cursor:pointer;height:44px;font-size:14px;font-weight:600;color:{{ evConC }};border-bottom:4px solid {{ evConB }};">Contra (2)</button>
+</div>
+<sc-for list="{{ evList }}" as="e" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid #B8C2D1;opacity:{{ aOp }};transition:opacity .4s;">
+<span style="align-self:flex-start;display:flex;align-items:center;gap:6px;height:24px;padding:0 8px;background:{{ e.chipBg }};color:{{ e.chipFg }};font-size:12px;font-weight:600;"><span style="width:9px;height:9px;box-sizing:border-box;background:{{ e.gBg }};border:{{ e.gBorder }};"></span>{{ e.lab }}</span>
+<span style="font-size:15px;line-height:1.35;">{{ e.t }}</span>
+<span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#52627A;">{{ e.src }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#52627A;">06 · COMPARAÇÃO</div>
+<div style="font-size:24px;font-weight:600;line-height:1.15;">Cidades comparáveis</div>
+<div style="font-size:12px;color:#7A5200;background:#FFF1CC;padding:6px 8px;">Dados ilustrativos. Fontes a inserir.</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));font-size:13px;opacity:{{ aOp }};transition:opacity .5s;">
+<span style="padding:8px 0;border-bottom:2px solid #1B1F27;font-weight:600;">Indicador</span><span style="padding:8px 0;border-bottom:2px solid #1B1F27;font-weight:600;text-align:right;">A</span><span style="padding:8px 0;border-bottom:2px solid #1B1F27;font-weight:600;text-align:right;">B</span><span style="padding:8px 0;border-bottom:2px solid #1B1F27;font-weight:600;text-align:right;">C</span>
+<span style="padding:8px 0;border-bottom:1px solid #B8C2D1;">Faixa (km)</span><span style="padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;font-family:'IBM Plex Mono',monospace;">12</span><span style="padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;font-family:'IBM Plex Mono',monospace;">8</span><span style="padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;font-family:'IBM Plex Mono',monospace;">5</span>
+<span style="padding:8px 0;border-bottom:1px solid #B8C2D1;">Tempo de viagem</span><span style="padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;font-family:'IBM Plex Mono',monospace;">−9%</span><span style="padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;font-family:'IBM Plex Mono',monospace;">−4%</span><span style="padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;font-family:'IBM Plex Mono',monospace;">n.d.</span>
+<span style="padding:8px 0;border-bottom:1px solid #B8C2D1;">Anos em operação</span><span style="padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;font-family:'IBM Plex Mono',monospace;">6</span><span style="padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;font-family:'IBM Plex Mono',monospace;">3</span><span style="padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;font-family:'IBM Plex Mono',monospace;">1</span>
+<span style="grid-column:1 / -1;padding:12px 0 6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#52627A;">CONDIÇÕES QUE DIFEREM</span>
+<span style="padding:8px 0;border-bottom:1px solid #B8C2D1;">População</span><span style="grid-column:span 3;padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;color:#52627A;">[a inserir]</span>
+<span style="padding:8px 0;border-bottom:1px solid #B8C2D1;">Região / clima</span><span style="grid-column:span 3;padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;color:#52627A;">[a inserir]</span>
+<span style="padding:8px 0;border-bottom:1px solid #B8C2D1;">Orçamento</span><span style="grid-column:span 3;padding:8px 0;border-bottom:1px solid #B8C2D1;text-align:right;color:#52627A;">[a inserir]</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#52627A;">07 · SESSÃO</div>
+<div style="font-size:24px;font-weight:600;line-height:1.15;">Argumentos para a sessão</div>
+<div style="font-size:13px;color:#52627A;">Próxima sessão ordinária · [data]</div>
+<div style="display:flex;flex-direction:column;border-top:2px solid #1B1F27;">
+<sc-for list="{{ args }}" as="ag" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #B8C2D1;">
+<span style="width:20px;height:20px;flex:none;border:2px solid #1A3D9C;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:{{ ag.bg }};transition:background .3s;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:4px;"><span style="font-size:14px;line-height:1.35;">{{ ag.t }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#52627A;">{{ ag.k }}</span></span>
+</div>
+</sc-for>
+</div>
+<button onClick="{{ doSave }}" style="all:unset;cursor:pointer;height:48px;padding:0 16px;display:flex;align-items:center;font-size:15px;font-weight:600;background:{{ saveBg }};color:#FFFFFF;transition:background .3s;">{{ saveLabel }}</button>
+<div style="font-size:13px;color:#1E7A4C;opacity:{{ savedOp }};transition:opacity .4s;">Disponível no plenário durante a sessão.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSplash }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:#0B1F4B;color:#FFFFFF;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:32px 28px 48px;">
+<div style="width:56px;height:56px;border:3px solid #EC3013;border-radius:50%;border-right-color:transparent;transform:rotate(-30deg);"></div>
+<div style="font-weight:700;font-size:44px;letter-spacing:.24em;">POLIS</div>
+<div style="font-size:16px;line-height:1.4;color:#DCE7F8;">Compreender sistemas. Antecipar consequências. Apoiar decisões.</div>
+</div>
+</sc-if>
+</div>
+
+<div style="height:68px;flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid #1B1F27;">
+<button onClick="{{ tab0 }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ t0c }};font-size:10px;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>Documento</button>
+<button onClick="{{ tab1 }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ t1c }};font-size:10px;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>Análise</button>
+<button onClick="{{ tab3 }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ t3c }};font-size:10px;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>Cenários</button>
+<button onClick="{{ tab4 }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ t4c }};font-size:10px;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="M7 21h10"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path></svg>Evidências</button>
+<button onClick="{{ tab5 }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{ t5c }};font-size:10px;font-weight:600;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>Comparar</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Narrative text panel -->
+<div style="position:absolute;left:120px;top:196px;width:680px;display:flex;flex-direction:column;gap:28px;pointer-events:none;opacity:{{ panelOp }};transform:{{ panelTf }};transition:opacity .32s ease, transform .6s cubic-bezier(.2,0,0,1);">
+<div style="display:flex;gap:16px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:22px;letter-spacing:.08em;text-transform:uppercase;"><span style="color:#EC3013;">{{ kNum }}</span><span style="width:40px;height:2px;background:#EC3013;"></span><span style="color:#B9C2CF;">{{ kName }}</span></div>
+<div style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:80px;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;">{{ title }}</div>
+<div style="font-size:30px;line-height:1.4;color:#C5CDD8;text-wrap:pretty;">{{ body }}</div>
+<div style="display:flex;flex-direction:column;">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="0">
+<div style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:20px 0;border-top:2px solid rgba(243,242,242,.22);">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:20px;color:#EC3013;text-transform:uppercase;letter-spacing:.04em;padding-top:5px;">{{ it.tag }}</div>
+<div style="display:flex;flex-direction:column;gap:6px;"><div style="font-size:30px;font-weight:600;line-height:1.15;">{{ it.h }}</div><div style="font-size:24px;line-height:1.35;color:#B9C2CF;">{{ it.p }}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- Scenario comparison controls -->
+<div data-interactive="1" style="position:absolute;right:120px;top:196px;width:560px;background:rgba(5,7,13,.9);border:2px solid rgba(243,242,242,.3);padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;cursor:default;opacity:{{ cmpOp }};pointer-events:{{ cmpPe }};transform:{{ cmpTf }};transition:opacity .4s, transform .6s cubic-bezier(.2,0,0,1);">
+<div style="display:flex;align-items:center;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:20px;letter-spacing:.06em;"><span style="width:16px;height:16px;background:repeating-linear-gradient(45deg,#B8C2D1 0 2px,transparent 2px 5px);border:1px solid #B8C2D1;"></span><span>PROJEÇÃO · DADOS ILUSTRATIVOS</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;border:2px solid #F3F2F2;">
+<button onClick="{{ pickA }}" style="all:unset;cursor:pointer;min-height:64px;padding:8px 16px;font-size:22px;font-weight:600;background:{{ cSegA.bg }};color:{{ cSegA.fg }};">A · Manter como está</button>
+<button onClick="{{ pickB }}" style="all:unset;cursor:pointer;min-height:64px;padding:8px 16px;font-size:22px;font-weight:600;background:{{ cSegB.bg }};color:{{ cSegB.fg }};">B · Faixa + corredor</button>
+</div>
+<label style="display:flex;flex-direction:column;gap:10px;font-size:22px;color:#C5CDD8;"><span style="display:flex;justify-content:space-between;"><span>Adesão ao transporte coletivo</span><span style="font-family:'IBM Plex Mono',monospace;color:#F3F2F2;">{{ adesao }}%</span></span><input type="range" min="0" max="100" value="{{ adesao }}" onInput="{{ onAdesao }}" style="width:100%;height:28px;"></label>
+<svg width="496" height="220" viewBox="0 0 496 220" style="display:block;border-bottom:2px solid rgba(243,242,242,.3);">
+<line x1="0" y1="128" x2="496" y2="128" stroke="rgba(243,242,242,.25)" stroke-width="1"></line>
+<path d="{{ cc.A.band }}" fill="#B8C2D1" fill-opacity="{{ cc.A.bandOp }}"></path>
+<path d="{{ cc.A.line }}" fill="none" stroke="#B8C2D1" stroke-width="2" stroke-dasharray="6 5" stroke-opacity="{{ cc.A.lineOp }}"></path>
+<path d="{{ cc.B.band }}" fill="#EC3013" fill-opacity="{{ cc.B.bandOp }}"></path>
+<path d="{{ cc.B.line }}" fill="none" stroke="#EC3013" stroke-width="3" stroke-opacity="{{ cc.B.lineOp }}"></path>
+</svg>
+<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:18px;color:#9AA6B8;"><span>ANO 0</span><span>TEMPO MÉDIO DE DESLOCAMENTO · 100</span><span>ANO 10</span></div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:24px;"><span style="color:#C5CDD8;">A: {{ rangeA }}</span><span style="color:#F3F2F2;font-weight:600;">B: {{ rangeB }}</span></div>
+<div style="font-size:20px;color:#9AA6B8;border-top:2px solid rgba(243,242,242,.2);padding-top:14px;">Limitação: modelo ilustrativo. Premissas, variáveis e fontes a definir.</div>
+</div>
+
+<!-- Scene 7 -->
+<div style="position:absolute;left:120px;top:170px;display:flex;flex-direction:column;pointer-events:none;opacity:{{ w7aOp }};transform:{{ w7aTf }};transition:opacity .5s, transform .8s cubic-bezier(.2,0,0,1);">
+<div style="font-weight:900;font-size:150px;line-height:.98;letter-spacing:-.02em;">ANALISAR.</div>
+<div style="font-weight:900;font-size:150px;line-height:.98;letter-spacing:-.02em;">SIMULAR.</div>
+<div style="font-weight:900;font-size:150px;line-height:.98;letter-spacing:-.02em;color:#EC3013;">DECIDIR.</div>
+</div>
+<div style="position:absolute;left:120px;right:120px;top:660px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;pointer-events:none;opacity:{{ w7bOp }};transform:{{ w7bTf }};transition:opacity .5s, transform .8s cubic-bezier(.2,0,0,1);">
+<div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #F3F2F2;padding-top:20px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:22px;color:#EC3013;">01</span><span style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:44px;line-height:1.05;">Antes da sessão</span><span style="font-size:26px;line-height:1.35;color:#C5CDD8;">Analisar a proposição, as evidências e as perguntas estratégicas.</span></div>
+<div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #F3F2F2;padding-top:20px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:22px;color:#EC3013;">02</span><span style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:44px;line-height:1.05;">Durante a sessão</span><span style="font-size:26px;line-height:1.35;color:#C5CDD8;">Apresentar cenários e argumentos no plenário.</span></div>
+<div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #F3F2F2;padding-top:20px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:22px;color:#EC3013;">03</span><span style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:44px;line-height:1.05;">Comparação internacional</span><span style="font-size:26px;line-height:1.35;color:#C5CDD8;">Ver o que outras cidades fizeram, e em que condições.</span></div>
+</div>
+<div style="position:absolute;left:120px;top:210px;width:860px;display:flex;flex-direction:column;gap:32px;pointer-events:none;opacity:{{ w7cOp }};transform:{{ w7cTf }};transition:opacity .6s, transform .9s cubic-bezier(.2,0,0,1);">
+<div style="font-weight:700;font-size:200px;line-height:.9;letter-spacing:.14em;">POLIS</div>
+<div style="font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:48px;line-height:1.15;">Compreender sistemas. Antecipar consequências. Apoiar decisões.</div>
+<div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid rgba(243,242,242,.3);padding-top:24px;">
+<span style="font-family:'IBM Plex Mono',monospace;font-size:20px;color:#EC3013;letter-spacing:.06em;">VALOR ESTRATÉGICO</span>
+<span style="font-size:30px;line-height:1.35;">Ciência de sistemas acessível a quem decide — com fontes visíveis e incerteza declarada.</span>
+</div>
+<div style="font-size:22px;line-height:1.45;color:#9AA6B8;">O POLIS apoia a compreensão e a avaliação de decisões públicas. Não determina o voto, não substitui o agente público e não garante resultados.</div>
+</div>
+
+<!-- HUD top -->
+<div style="position:absolute;left:120px;right:120px;top:0;height:104px;display:flex;align-items:center;gap:28px;border-bottom:2px solid rgba(243,242,242,.2);pointer-events:none;">
+<div style="font-weight:700;font-size:28px;letter-spacing:.28em;">POLIS</div>
+<div style="width:2px;height:32px;background:rgba(243,242,242,.3);"></div>
+<div style="display:flex;gap:16px;align-items:baseline;font-family:'IBM Plex Mono',monospace;font-size:22px;letter-spacing:.06em;text-transform:uppercase;"><span style="color:#EC3013;">{{ sceneNum }}</span><span>{{ sceneName }}</span></div>
+<div style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:22px;color:#9AA6B8;letter-spacing:.06em;">{{ stepLabel }}</div>
+</div>
+
+<!-- HUD bottom -->
+<div data-interactive="1" style="position:absolute;left:120px;right:120px;bottom:44px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:end;cursor:default;">
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;">
+<sc-for list="{{ scenes }}" as="s" hint-placeholder-count="7">
+<button onClick="{{ s.go }}" title="{{ s.name }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-height:44px;justify-content:flex-end;">
+<div style="position:relative;height:4px;background:rgba(243,242,242,.2);"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ s.fill }};background:{{ s.bar }};transition:width .6s cubic-bezier(.2,0,0,1);"></div></div>
+<div style="display:flex;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:18px;color:{{ s.color }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span>{{ s.num }}</span><span>{{ s.short }}</span></div>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;">
+<button onClick="{{ openIndex }}" title="Cenas (M)" style="all:unset;box-sizing:border-box;width:64px;height:64px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(243,242,242,.45);color:#F3F2F2;cursor:pointer;" style-hover="background:rgba(243,242,242,.12);">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path></svg>
+</button>
+<button onClick="{{ toggleFs }}" title="Tela cheia (F)" style="all:unset;box-sizing:border-box;width:64px;height:64px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(243,242,242,.45);color:#F3F2F2;cursor:pointer;" style-hover="background:rgba(243,242,242,.12);">
+<sc-if value="{{ fsOff }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg></sc-if>
+<sc-if value="{{ fs }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></svg></sc-if>
+</button>
+<button onClick="{{ prev }}" title="Anterior (←)" style="all:unset;box-sizing:border-box;width:64px;height:64px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(243,242,242,.45);color:#F3F2F2;cursor:pointer;opacity:{{ prevOp }};" style-hover="background:rgba(243,242,242,.12);">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+<button onClick="{{ next }}" title="Próximo (→)" style="all:unset;box-sizing:border-box;width:112px;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 18px;background:#EC3013;color:#FFFFFF;cursor:pointer;font-weight:600;font-size:20px;opacity:{{ nextOp }};" style-hover="background:#C9260C;">
+<span>{{ nextLabel }}</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="position:absolute;right:120px;bottom:132px;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#9AA6B8;pointer-events:none;opacity:{{ hintOp }};transition:opacity .6s;">Clique ou → para avançar · F tela cheia · M cenas</div>
+
+<sc-if value="{{ noGL }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:120px;top:130px;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#E0A100;pointer-events:none;">Modo sem 3D: este dispositivo não oferece WebGL.</div>
+</sc-if>
+
+<sc-if value="{{ indexOpen }}" hint-placeholder-val="{{ false }}">
+<div data-interactive="1" onClick="{{ closeIndex }}" style="position:absolute;inset:0;background:rgba(5,7,13,.94);display:flex;flex-direction:column;padding:140px 120px 80px;gap:32px;cursor:default;">
+<div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-family:'IBM Plex Mono',monospace;font-size:22px;letter-spacing:.08em;color:#EC3013;">CENAS · ESC PARA FECHAR</span></div>
+<div style="display:flex;flex-direction:column;border-bottom:2px solid rgba(243,242,242,.25);">
+<sc-for list="{{ scenes }}" as="s" hint-placeholder-count="7">
+<button onClick="{{ s.goClose }}" style="all:unset;cursor:pointer;display:grid;grid-template-columns:120px minmax(0,1fr);align-items:baseline;padding:16px 0;border-top:2px solid rgba(243,242,242,.25);color:{{ s.color }};" style-hover="background:rgba(243,242,242,.06);">
+<span style="font-family:'IBM Plex Mono',monospace;font-size:28px;">{{ s.num }}</span>
+<span style="font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:52px;line-height:1.1;">{{ s.name }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;cinematic&quot;,&quot;reduced&quot;],&quot;default&quot;:&quot;cinematic&quot;,&quot;tsType&quot;:&quot;'cinematic'|'reduced'&quot;,&quot;section&quot;:&quot;Apresentação&quot;},&quot;labels3d&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Apresentação&quot;},&quot;parallax&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Apresentação&quot;},&quot;hints&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Apresentação&quot;}}">
+const PI = Math.PI, TAU = PI * 2;
+const SCENES = ['A decisão', 'Complexidade e ciência', 'Simulação de cenários', 'A transformação POLIS', 'Demonstração do produto', 'Aplicação parlamentar', 'Síntese'];
+const SHORT = ['Decisão', 'Complexidade', 'Cenários', 'Transformação', 'Produto', 'Plenário', 'Síntese'];
+const STEPS = [
+  { id: '1a', title: 'Uma decisão política', body: 'No centro, uma proposição legislativa em análise na câmara municipal.' },
+  { id: '1b', title: 'Dimensão social', body: 'Quem é afetado: moradores, trabalhadores, usuários de serviços públicos.' },
+  { id: '1c', title: 'Dimensão econômica', body: 'Custos, orçamento, emprego e atividade local — no curto e no longo prazo.' },
+  { id: '1d', title: 'Dimensões ambiental e jurídica', body: 'Efeitos sobre o território e os recursos naturais. Competências, normas e limites legais.' },
+  { id: '1e', title: 'Um sistema interligado', body: 'As dimensões não giram isoladas. Uma mudança em uma delas altera as outras.' },
+  { id: '2a', title: 'Uma rede de relações', body: 'Atores, variáveis e consequências formam uma rede. Cada nó influencia outros nós.' },
+  { id: '2b', title: 'Wicked problems', body: 'Problemas públicos sem formulação única nem solução definitiva. Cada intervenção muda o próprio problema.', items: [{ tag: 'Origem', h: 'Rittel e Webber, 1973', p: 'Conceito formulado no campo do planejamento urbano.' }] },
+  { id: '2c', title: 'Ciência para sistemas complexos', body: 'Três campos ajudam a ler o problema antes de agir.', items: [{ tag: 'Sistemas', h: 'Ciência de sistemas', p: 'Mapeia relações e ciclos de retroalimentação.' }, { tag: 'Complexidade', h: 'Teoria da complexidade', p: 'Explica efeitos que emergem da interação entre as partes.' }, { tag: 'Simulação', h: 'Simulação computacional', p: 'Testa hipóteses em modelos antes de testá-las na cidade.' }] },
+  { id: '2d', title: 'Referências internacionais', body: 'Instituições que aplicam ciência de sistemas a decisões públicas.', items: [{ tag: 'EUA', h: 'MIT', p: 'Dinâmica de sistemas. [Caso e fonte a confirmar]' }, { tag: 'Reino Unido', h: '[Instituição a confirmar]', p: '[Caso e fonte a confirmar]' }, { tag: 'Países Baixos', h: '[Instituição a confirmar]', p: '[Caso e fonte a confirmar]' }] },
+  { id: '2e', title: 'A lacuna de acesso', body: 'Os modelos existem, mas raramente chegam a quem vota. Linguagem técnica, tempo e acesso separam a análise científica da decisão parlamentar.' },
+  { id: '3a', title: 'Do modelo ao território', body: 'A rede é projetada sobre a cidade. Cada nó passa a ser um ponto do território.' },
+  { id: '3b', title: 'Trânsito', body: 'Fluxos de veículos nos eixos viários. Quanto maior o volume, menor a velocidade.' },
+  { id: '3c', title: 'Orla de Santos', body: 'Uma faixa densa entre a cidade e o mar. Decisões ali afetam mobilidade, comércio e paisagem.' },
+  { id: '3d', title: 'Projetos de infraestrutura', body: 'Um novo corredor entra no modelo. O sistema reage em cadeia.' },
+  { id: '3e', title: 'Comparar cenários', body: 'Premissas diferentes levam a resultados possíveis diferentes. Ajuste a premissa e compare os intervalos.' },
+  { id: '4a', title: 'Um único sistema', body: 'Dimensões, rede e território convergem em uma só unidade.' },
+  { id: '4b', title: 'Do sistema ao dispositivo', body: 'A complexidade fica no modelo. Na tela, o essencial para decidir.' },
+  { id: '4c', title: 'POLIS', body: 'Inteligência legislativa sistêmica para câmaras municipais.' },
+  { id: '5a', title: 'Ingestão de documentos', body: 'O vereador envia a proposição. O POLIS lê o texto, a justificativa e os anexos.' },
+  { id: '5b', title: 'Análise por agentes', body: 'Agentes especializados analisam cada dimensão e classificam cada afirmação: fato, hipótese ou projeção.' },
+  { id: '5c', title: 'Perguntas estratégicas', body: 'As lacunas do texto viram perguntas para levar ao debate.' },
+  { id: '5d', title: 'Simulação de cenários', body: 'Os resultados aparecem como intervalos, nunca como um número único.' },
+  { id: '5e', title: 'Evidências a favor e contra', body: 'Cada argumento mostra seu status e sua fonte.' },
+  { id: '5f', title: 'Comparação internacional', body: 'Outras cidades — e as condições que as diferenciam.' },
+  { id: '5g', title: 'Argumentos salvos', body: 'O material fica pronto para a próxima sessão parlamentar.' },
+  { id: '6a', title: 'O plenário', body: 'A análise sai do celular e chega à sessão.' },
+  { id: '6b', title: 'Pedido de palavra', body: 'Uma vereadora consulta o POLIS e levanta a mão.' },
+  { id: '6c', title: 'No telão do plenário', body: 'A análise feita antes da sessão aparece para todos os presentes.' },
+  { id: '7a', title: 'Analisar. Simular. Decidir.', panel: false },
+  { id: '7b', title: 'Três momentos', panel: false },
+  { id: '7c', title: 'POLIS', panel: false }
+];
+STEPS.forEach(s => { s.sc = parseInt(s.id[0], 10) - 1; });
+const SCENE_START = SCENES.map((_, i) => STEPS.findIndex(s => s.sc === i));
+
+const RB = [
+  { r: .72, w: .045, arc: .86, start: .10, spin: .06, color: '#EC3013' },
+  { r: 1.3, w: .05, arc: .78, start: .30, spin: .035, color: '#DCE7F8' },
+  { r: 1.8, w: .05, arc: .72, start: .62, spin: -.028, color: '#4A9BEA' },
+  { r: 2.3, w: .05, arc: .80, start: .05, spin: .022, color: '#2F6FDB' },
+  { r: 2.8, w: .05, arc: .68, start: .45, spin: -.018, color: '#B8C2D1' },
+  { r: 3.35, w: .022, arc: .9, start: .2, spin: .01, color: '#52627A' },
+  { r: 3.85, w: .016, arc: .6, start: .7, spin: -.008, color: '#52627A' }
+];
+const TILT = [[0, 0], [.38, -.22], [-.28, .42], [.55, .18], [-.46, -.34], [.12, .22], [-.18, -.1]];
+const LABELS = [
+  { id: 'core', text: 'Decisão política', red: 1 }, { id: 'social', text: 'Social' }, { id: 'econ', text: 'Econômica' }, { id: 'env', text: 'Ambiental' }, { id: 'legal', text: 'Jurídica' },
+  { id: 'mit', text: 'MIT' }, { id: 'uk', text: 'Reino Unido' }, { id: 'nl', text: 'Países Baixos' },
+  { id: 'sci', text: 'Análise científica' }, { id: 'parl', text: 'Decisão parlamentar', red: 1 }, { id: 'gap', text: 'Lacuna de acesso' },
+  { id: 'traffic', text: 'Trânsito' }, { id: 'orla', text: 'Orla de Santos' }, { id: 'infra', text: 'Novo corredor', red: 1 },
+  { id: 'seat', text: 'Vereadora pede a palavra', red: 1 }
+];
+const HL = [5, 23, 41];
+const NN = 72, CARS = 240, SEG = 160;
+const TIER_R = k => 2.3 + (k - 1) * .55, TIER_Y = k => (k - 1) * .24;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const clone = o => JSON.parse(JSON.stringify(o));
+function lerpObj(c, t, k) { for (const key in t) { const v = t[key]; if (typeof v === 'number') c[key] += (v - c[key]) * k; else if (v && typeof v === 'object') lerpObj(c[key], v, k); } }
+
+const QS = [
+  { tag: 'ECONÔMICA', q: 'Qual o custo de implantação e quem financia?', why: 'O texto não indica a fonte dos recursos.' },
+  { tag: 'SOCIAL', q: 'Quais bairros ganham e quais perdem tempo de deslocamento?', why: 'Os efeitos podem se distribuir de forma desigual no território.' },
+  { tag: 'AMBIENTAL', q: 'Qual o efeito esperado sobre emissões na orla?', why: 'Depende da adesão ao transporte coletivo — premissa a testar.' },
+  { tag: 'JURÍDICA', q: 'A medida é de competência municipal?', why: 'Verificar normas de trânsito e convênios aplicáveis.' }
+];
+const GLY = {
+  fact: { lab: 'Fato', chipBg: '#DCE7F8', chipFg: '#1A3D9C', gBg: '#1A3D9C', gBorder: '0' },
+  hyp: { lab: 'Hipótese', chipBg: '#FFF1CC', chipFg: '#7A5200', gBg: 'transparent', gBorder: '2px dashed #7A5200' },
+  proj: { lab: 'Projeção', chipBg: '#EEF1F5', chipFg: '#3F4D63', gBg: 'repeating-linear-gradient(45deg,#3F4D63 0 2px,transparent 2px 4px)', gBorder: '1px solid #3F4D63' }
+};
+const EV = {
+  pro: [
+    { s: 'fact', t: 'A avenida da orla concentra linhas de ônibus nos horários de pico.', src: 'FONTE: [A INSERIR]' },
+    { s: 'hyp', t: 'A faixa exclusiva reduz o tempo de viagem no transporte coletivo.', src: 'FONTE: [A INSERIR]' },
+    { s: 'proj', t: 'Tempo médio de deslocamento menor no cenário B, dentro de um intervalo.', src: 'MODELO POLIS · ILUSTRATIVO' }
+  ],
+  con: [
+    { s: 'hyp', t: 'A perda de vagas de estacionamento afeta o comércio local.', src: 'FONTE: [A INSERIR]' },
+    { s: 'proj', t: 'Congestionamento temporário durante a obra do corredor.', src: 'MODELO POLIS · ILUSTRATIVO' }
+  ]
+};
+const ARGS = [
+  { t: 'Perguntar a fonte de financiamento da obra.', k: 'PERGUNTA · ECONÔMICA' },
+  { t: 'Cenário B: intervalo de tempo médio menor que A.', k: 'PROJEÇÃO · CENÁRIOS' },
+  { t: 'Impacto no comércio local ainda é hipótese.', k: 'EVIDÊNCIA · CONTRA' },
+  { t: 'Cidades comparadas têm condições diferentes.', k: 'COMPARAÇÃO' }
+];
+
+function series(scn, a) {
+  const out = [];
+  for (let t = 0; t <= 10; t++) {
+    let m;
+    if (scn === 'A') m = 100 + t * (2.2 - a * .012);
+    else m = t < 2 ? 100 + t * 1.6 : 103.2 + (t - 2) * (.9 - a * .032);
+    const sp = 1 + t * .85;
+    out.push({ m, lo: m - sp, hi: m + sp });
+  }
+  return out;
+}
+function chart(w, h, a, active) {
+  const Y = v => (h - (v - 75) / 60 * h).toFixed(1), X = t => (t / 10 * w).toFixed(1);
+  const mk = (k) => {
+    const s = series(k, a);
+    const line = s.map((p, t) => (t ? 'L' : 'M') + X(t) + ' ' + Y(p.m)).join(' ');
+    const band = s.map((p, t) => (t ? 'L' : 'M') + X(t) + ' ' + Y(p.hi)).join(' ') + ' ' + s.slice().reverse().map((p, i) => 'L' + X(10 - i) + ' ' + Y(p.lo)).join(' ') + ' Z';
+    const on = active === k;
+    return { line, band, bandOp: on ? .3 : .12, lineOp: on ? 1 : .45 };
+  };
+  return { A: mk('A'), B: mk('B') };
+}
+function rangeTxt(scn, a) { const p = series(scn, a)[10]; return 'entre ' + Math.round(p.lo) + ' e ' + Math.round(p.hi) + ' em 10 anos'; }
+
+function rrSetup(w, h, rad) {
+  const hw = w / 2, hh = h / 2, ix = hw - rad, iy = hh - rad, al = rad * PI / 2;
+  const L = (x0, y0, x1, y1, nx, ny) => ({ t: 0, x0, y0, x1, y1, nx, ny, len: Math.hypot(x1 - x0, y1 - y0) });
+  const A = (cx, cy, a0) => ({ t: 1, cx, cy, a0, len: al });
+  const segs = [L(hw, 0, hw, iy, 1, 0), A(ix, iy, 0), L(ix, hh, -ix, hh, 0, 1), A(-ix, iy, PI / 2), L(-hw, iy, -hw, -iy, -1, 0), A(-ix, -iy, PI), L(-ix, -hh, ix, -hh, 0, -1), A(ix, -iy, 3 * PI / 2), L(hw, -iy, hw, 0, 1, 0)];
+  let tot = 0; segs.forEach(s => tot += s.len);
+  return { segs, tot, rad };
+}
+function rrEval(S, t, o) {
+  let d = t * S.tot;
+  for (const s of S.segs) {
+    if (d <= s.len || s === S.segs[S.segs.length - 1]) {
+      const f = s.len ? Math.min(1, d / s.len) : 0;
+      if (s.t === 0) { o[0] = s.x0 + (s.x1 - s.x0) * f; o[1] = s.y0 + (s.y1 - s.y0) * f; o[2] = s.nx; o[3] = s.ny; }
+      else { const a = s.a0 + f * PI / 2; o[0] = s.cx + S.rad * Math.cos(a); o[1] = s.cy + S.rad * Math.sin(a); o[2] = Math.cos(a); o[3] = Math.sin(a); }
+      return o;
+    }
+    d -= s.len;
+  }
+  return o;
+}
+
+function cfg(id, st) {
+  const c = {
+    cam: { px: 0, py: .3, pz: 9.5, lx: -2.2, ly: 0, lz: 0 },
+    rings: RB.map(b => ({ op: 0, r: b.r, w: b.w, arc: b.arc, start: b.start, rx: 0, ry: 0, px: 0, py: 0, pz: 0, morph: 0, pw: 2, ph: 4.2, rad: .26, spin: b.spin })),
+    core: { op: 0, s: 1, px: 0, py: 0 }, nodes: { op: 0, links: 0, hl: 0, gap: 0 }, conn: 0,
+    city: { build: 0, traffic: 0, water: 0, orla: 0, infra: 0 }, ch: { build: 0, hl: 0, hand: 0, screen: 0 }, phone: 0, lb: {}
+  };
+  LABELS.forEach(l => c.lb[l.id] = 0);
+  let mode = 'center', lock = false;
+  const R = c.rings, tilt = (k, m) => { R[k].rx = TILT[k][0] * m; R[k].ry = TILT[k][1] * m; };
+  const cam = a => Object.assign(c.cam, { px: a[0], py: a[1], pz: a[2], lx: a[3], ly: a[4], lz: a[5] });
+  const S = id[0], sub = id.charCodeAt(1) - 97;
+  const phoneRings = () => { R.forEach((r, k) => { r.op = k >= 5 ? .7 : 1; r.r = .55 + k * .36; r.w = .04; r.arc = 1; r.spin = 0; r.morph = 1; r.pw = 2 + k * .08; r.ph = 4.2 + k * .08; r.rad = .26 + k * .04; r.w = k === 0 ? .03 : .025; }); lock = true; };
+  if (S === '1') {
+    c.core.op = 1; R[0].op = 1; R[5].op = .22; R[6].op = .16; tilt(5, 1); tilt(6, 1);
+    for (let k = 1; k <= 4; k++) {
+      const on = k <= 2 ? sub >= k : sub >= 3;
+      if (on) { R[k].op = 1; tilt(k, sub === 4 ? 1.7 : 1); } else { R[k].r *= .35; R[k].arc = .1; }
+    }
+    if (sub === 4) { R.forEach(r => r.spin *= 2.2); c.conn = .5; tilt(5, 1.6); tilt(6, 1.6); }
+    c.lb.core = 1; if (sub >= 1) c.lb.social = 1; if (sub >= 2) c.lb.econ = 1; if (sub >= 3) { c.lb.env = 1; c.lb.legal = 1; }
+    cam([[0, .2, 9.5, -2.2, 0, 0], [1.4, 1.1, 8.8, -2, 0, 0], [-1.2, 1.7, 9, -2, 0, 0], [2.2, 2.4, 10.2, -2.1, 0, 0], [5.2, 3.2, 9, -1.9, 0, 0]][sub]);
+  } else if (S === '2') {
+    R.forEach((r, k) => { r.op = k === 0 ? .45 : .13; r.r *= 1.45; tilt(k, 1.4); r.spin *= 1.6; });
+    c.core.op = .95; c.core.s = .75; mode = 'network'; c.nodes.op = 1; c.nodes.links = sub === 0 ? .55 : .38;
+    if (sub === 3) { c.nodes.hl = 1; c.lb.mit = c.lb.uk = c.lb.nl = 1; }
+    if (sub === 4) { mode = 'gap'; R.forEach(r => r.op = 0); c.core.px = 3.6; c.core.s = .6; c.nodes.gap = 1; c.lb.sci = c.lb.parl = c.lb.gap = 1; }
+    cam([[0, 1.2, 11, -2.2, 0, 0], [3.6, 2.2, 10, -1.8, 0, 0], [-3.2, .9, 10.5, -2.2, 0, 0], [0, 3.6, 10.5, -2.3, 0, 0], [0, .6, 12.5, -1.3, 0, 0]][sub]);
+  } else if (S === '3') {
+    R.forEach((r, k) => { r.op = k === 0 ? 0 : .16; r.rx = -PI / 2; r.ry = 0; r.r = 7 + k * .42; r.py = .03; r.w = .05; r.spin *= .5; });
+    mode = 'grid'; c.nodes.op = sub === 0 ? .9 : .3;
+    c.city.build = 1; c.city.water = sub >= 2 ? 1 : .45; c.city.orla = sub >= 2 ? 1 : 0;
+    c.city.traffic = [0, .55, .38, .5, 0][sub]; if (sub === 3) c.city.infra = 1;
+    if (sub === 4) { const a = st.adesao / 100; c.city.traffic = st.scenario === 'A' ? clamp(.95 - a * .45, .1, 1) : clamp(.72 - a * .55, .1, 1); c.city.infra = st.scenario === 'B' ? 1 : 0; }
+    if (sub === 1) c.lb.traffic = 1; if (sub === 2) c.lb.orla = 1; if (sub === 3) c.lb.infra = 1;
+    cam([[0, 10, 13, -2.5, 0, 1], [5, 3.2, 6.5, .5, 0, .5], [9, 3.4, 13, 0, .6, 5.2], [-7, 6, 7.5, .5, 0, 0], [0, 12.5, 10.5, 0, 0, 1.4]][sub]);
+  } else if (S === '4') {
+    if (sub === 0) { R.forEach((r, k) => { r.op = k >= 5 ? .7 : 1; r.r = .55 + k * .36; r.w = .04; r.arc = 1; r.spin = 0; }); lock = true; c.core.op = 1; c.core.s = .55; cam([0, 0, 14.5, 0, 0, 0]); }
+    else { phoneRings(); cam(sub === 1 ? [0, 0, 9.5, 0, 0, 0] : [0, 0, 7.5, 0, 0, 0]); if (sub === 2) c.phone = 1; }
+  } else if (S === '5') {
+    phoneRings(); R.forEach((r, k) => r.op = .42 - k * .04); c.phone = 1; cam([0, 0, 7.5, -1.7, 0, 0]);
+  } else if (S === '6') {
+    R.forEach((r, k) => { r.rx = -PI / 2; r.ry = 0; r.start = .5; r.arc = .5; r.w = .035; r.op = .8; r.spin = 0; });
+    lock = true; R[0].r = 1.2; R[0].py = .02; R[0].op = .9;
+    for (let k = 1; k <= 5; k++) { R[k].r = TIER_R(k); R[k].py = TIER_Y(k); }
+    R[6].r = 5; R[6].py = 1.25; R[6].op = .35;
+    c.ch.build = 1; if (sub >= 1) { c.ch.hl = 1; c.ch.hand = 1; } if (sub === 1) c.lb.seat = 1; if (sub === 2) c.ch.screen = 1;
+    cam([[0, 5.6, 10.5, 0, .6, -.4], [5.4, 2.6, 5.8, 1.4, .6, 1.6], [-1.9, 1.9, 3.4, -1.9, 1.9, -3.4]][sub]);
+  } else if (S === '7') {
+    c.core.op = 1;
+    if (sub === 0) { R.forEach((r, k) => { r.op = k >= 5 ? .4 : 1; tilt(k, 1.3); r.px = 4; r.spin *= 1.4; }); c.core.px = 4; c.core.s = .9; }
+    if (sub === 1) { R.forEach((r, k) => { r.op = k >= 5 ? .3 : .85; tilt(k, 1.3); r.px = 4.6; r.py = 1.9; r.r *= .62; r.w *= .8; }); c.core.px = 4.6; c.core.py = 1.9; c.core.s = .6; }
+    if (sub === 2) { R.forEach((r, k) => { r.op = k >= 5 ? .5 : 1; tilt(k, .4); r.px = 3.6; r.spin *= .8; }); c.core.px = 3.6; c.core.s = .9; }
+    cam(sub === 2 ? [0, 0, 10, 0, 0, 0] : [0, 0, 11, 0, 0, 0]);
+  }
+  return { c, mode, lock };
+}
+
+class Component extends DCLogic {
+  state = { step: 0, shown: 0, panelVis: true, sc: .5, ox: 0, oy: 0, fs: false, indexOpen: false, scenario: 'B', adesao: 30, appScreen: -1, appAnim: false, qOpen: 0, evTab: 'pro', saved: false, noGL: false };
+  rootRef = React.createRef(); stageRef = React.createRef(); glRef = React.createRef(); phoneRef = React.createRef(); scrRef = React.createRef();
+
+  componentDidMount() {
+    let s = 0;
+    try { const h = /p=(\d+)/.exec(location.hash || ''); s = parseInt(h ? h[1] : (localStorage.getItem('polis-step') || '0'), 10); } catch (e) {}
+    if (!(s >= 0 && s < STEPS.length)) s = 0;
+    this.setState({ step: s, shown: s });
+    this.stepSide(s);
+    this.mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.onResize = () => {
+      const el = this.rootRef.current; if (!el) return;
+      const w = el.clientWidth, h = el.clientHeight, sc = Math.min(w / 1920, h / 1080);
+      this.setState({ sc, ox: (w - 1920 * sc) / 2, oy: (h - 1080 * sc) / 2 });
+      if (this.g && this.g.renderer) this.g.renderer.setPixelRatio(Math.min(2, (window.devicePixelRatio || 1) * sc));
+    };
+    window.addEventListener('resize', this.onResize); this.onResize();
+    this.onKey = e => {
+      const k = e.key;
+      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) && (k === 'ArrowLeft' || k === 'ArrowRight')) return;
+      if (k === 'Escape') { if (this.state.indexOpen) this.setState({ indexOpen: false }); return; }
+      if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); this.goTo(this.state.step + 1); }
+      else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); this.goTo(this.state.step - 1); }
+      else if (k === 'Home') this.goTo(0);
+      else if (k === 'End') this.goTo(STEPS.length - 1);
+      else if (k === 'f' || k === 'F') this.toggleFs();
+      else if (k === 'm' || k === 'M') this.setState(s => ({ indexOpen: !s.indexOpen }));
+      else if (/^[1-7]$/.test(k)) this.goTo(SCENE_START[+k - 1]);
+    };
+    window.addEventListener('keydown', this.onKey);
+    this.onFs = () => this.setState({ fs: !!document.fullscreenElement });
+    document.addEventListener('fullscreenchange', this.onFs);
+    this.mx = 0; this.my = 0;
+    this.onMove = e => { this.mx = e.clientX / window.innerWidth - .5; this.my = e.clientY / window.innerHeight - .5; };
+    window.addEventListener('pointermove', this.onMove);
+    let tries = 0;
+    const wait = () => { if (window.THREE) this.init3D(); else if (++tries < 200) this.t3 = setTimeout(wait, 50); else this.setState({ noGL: true }, () => this.staticFallback()); };
+    wait();
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf); clearTimeout(this.t3); clearTimeout(this.pt); clearTimeout(this.at); clearTimeout(this.svt);
+    window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); window.removeEventListener('pointermove', this.onMove);
+    document.removeEventListener('fullscreenchange', this.onFs);
+    if (this.g && this.g.renderer) { this.g.renderer.dispose(); const c = this.g.renderer.domElement; c.parentNode && c.parentNode.removeChild(c); }
+  }
+  staticFallback() {
+    const p = this.phoneRef.current; if (p) { p.style.transform = 'translate(1180px,120px) scale(1)'; p.style.opacity = STEPS[this.state.step].sc === 4 || STEPS[this.state.step].id === '4c' ? 1 : 0; }
+  }
+  reduced() { return (this.mq && this.mq.matches) || this.props.motion === 'reduced'; }
+
+  retarget(i = this.state.step, st = this.state) {
+    const r = cfg(STEPS[i].id, st); this.tgt = r.c; this.mode = r.mode; this.lock = r.lock;
+    if (this.state.noGL) this.staticFallback();
+  }
+  goTo(i) {
+    i = Math.round(clamp(i, 0, STEPS.length - 1));
+    if (i === this.state.step) return;
+    clearTimeout(this.pt);
+    this.setState({ step: i, panelVis: false });
+    this.retarget(i);
+    try { localStorage.setItem('polis-step', String(i)); history.replaceState(null, '', '#p=' + i); } catch (e) {}
+    this.pt = setTimeout(() => this.setState({ shown: i, panelVis: true }), this.reduced() ? 100 : 320);
+    this.stepSide(i);
+  }
+  stepSide(i) {
+    const id = STEPS[i].id; clearTimeout(this.svt);
+    if (id[0] === '5') { this.setApp(id.charCodeAt(1) - 97); if (id === '5g') { this.setState({ saved: false }); this.svt = setTimeout(() => this.setState({ saved: true }), 1400); } }
+    else if (id === '4c') this.setState({ appScreen: -1 });
+  }
+  setApp(n) { clearTimeout(this.at); this.setState({ appScreen: n, appAnim: false }); this.at = setTimeout(() => this.setState({ appAnim: true }), 90); }
+
+  init3D() {
+    const T = window.THREE, g = this.g = {};
+    try { g.renderer = new T.WebGLRenderer({ antialias: true }); } catch (e) { g.renderer = null; }
+    if (!g.renderer || !g.renderer.getContext()) { g.renderer = null; this.setState({ noGL: true }); }
+    if (g.renderer) {
+      g.renderer.setSize(1920, 1080, false); g.renderer.setPixelRatio(Math.min(2, (window.devicePixelRatio || 1) * this.state.sc)); g.renderer.setClearColor('#05070D');
+      const cv = g.renderer.domElement; cv.style.width = '100%'; cv.style.height = '100%'; cv.style.display = 'block';
+      this.glRef.current && this.glRef.current.appendChild(cv);
+    }
+    const scene = g.scene = new T.Scene(); scene.fog = new T.Fog('#05070D', 16, 42);
+    g.cam = new T.PerspectiveCamera(40, 1920 / 1080, .1, 120);
+    scene.add(new T.AmbientLight(0xffffff, .45));
+    scene.add(new T.HemisphereLight('#4A9BEA', '#05070D', .35));
+    const dl = new T.DirectionalLight(0xffffff, .95); dl.position.set(6, 10, 8); scene.add(dl);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+    // Rings: ribbon meshes rebuilt each frame (morph + openings)
+    g.rings = RB.map(b => {
+      const geo = new T.BufferGeometry(); const pos = new Float32Array((SEG + 1) * 6); geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+      const idx = []; for (let i = 0; i < SEG; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } geo.setIndex(idx);
+      const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: b.color, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
+      m.frustumCulled = false; scene.add(m); return m;
+    });
+    this.spinT = RB.map(() => 0);
+    g.core = new T.Mesh(new T.SphereGeometry(.3, 40, 40), new T.MeshStandardMaterial({ color: '#EC3013', emissive: '#EC3013', emissiveIntensity: .35, roughness: .45, transparent: true }));
+    scene.add(g.core);
+
+    // Network nodes
+    const lay = g.lay = { center: [], network: [], gap: [], grid: [] };
+    const sph = (r) => { const u = rnd(), v = rnd(), rr = r * Math.cbrt(rnd()), th = TAU * u, ph = Math.acos(2 * v - 1); return [rr * Math.sin(ph) * Math.cos(th), rr * Math.cos(ph), rr * Math.sin(ph) * Math.sin(th)]; };
+    for (let i = 0; i < NN; i++) {
+      lay.center.push([0, 0, 0]);
+      const p = sph(1); const rr = 1.3 + 2.2 * Math.hypot(p[0], p[1], p[2]); const l = Math.hypot(p[0], p[1], p[2]) || 1;
+      lay.network.push([p[0] / l * rr * 1.25, p[1] / l * rr * .8, p[2] / l * rr]);
+      const q = sph(i < 60 ? 1.8 : .6); lay.gap.push(i < 60 ? [q[0] - 3.6, q[1] * .9, q[2]] : [q[0] + 3.6, q[1], q[2]]);
+      const id = (i * 7) % 100; lay.grid.push([-6.3 + 1.4 * (id % 10), .05, -6.3 + 1.4 * Math.floor(id / 10)]);
+    }
+    g.npos = lay.center.map(p => new T.Vector3(p[0], p[1], p[2]));
+    g.nodes = new T.InstancedMesh(new T.SphereGeometry(.07, 12, 12), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0 }), NN);
+    const cPale = new T.Color('#DCE7F8'), cBlue = new T.Color('#4A9BEA'), cRed = new T.Color('#EC3013');
+    for (let i = 0; i < NN; i++) g.nodes.setColorAt(i, HL.includes(i) ? cBlue : (i >= 60 ? cRed : cPale));
+    g.nodes.frustumCulled = false; scene.add(g.nodes);
+    const pairs = []; for (let i = 0; i < NN; i++) { const grp = i < 60; const d = []; for (let j = 0; j < NN; j++) if (j !== i && (j < 60) === grp) { const a = lay.network[i], b = lay.network[j]; d.push([j, (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2]); } d.sort((x, y) => x[1] - y[1]); d.slice(0, 2).forEach(x => pairs.push([i, x[0]])); }
+    g.pairs = pairs;
+    const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.BufferAttribute(new Float32Array(pairs.length * 6), 3));
+    g.links = new T.LineSegments(lg, new T.LineBasicMaterial({ color: '#4A9BEA', transparent: true, opacity: 0 })); g.links.frustumCulled = false; scene.add(g.links);
+    const gg = new T.BufferGeometry().setFromPoints([new T.Vector3(-1.6, 0, 0), new T.Vector3(3.0, 0, 0)]);
+    g.gapLine = new T.Line(gg, new T.LineDashedMaterial({ color: '#DCE7F8', dashSize: .18, gapSize: .14, transparent: true, opacity: 0 })); g.gapLine.computeLineDistances(); scene.add(g.gapLine);
+    const cg = new T.BufferGeometry(); cg.setAttribute('position', new T.BufferAttribute(new Float32Array(8 * 6), 3));
+    g.conn = new T.LineSegments(cg, new T.LineBasicMaterial({ color: '#DCE7F8', transparent: true, opacity: 0 })); g.conn.frustumCulled = false; scene.add(g.conn);
+
+    // City
+    const city = g.city = new T.Group(); scene.add(city);
+    g.ground = new T.Mesh(new T.PlaneGeometry(15, 15), new T.MeshStandardMaterial({ color: '#0A101D', roughness: 1, transparent: true, opacity: 0 })); g.ground.rotation.x = -PI / 2; g.ground.position.y = -.01; city.add(g.ground);
+    const rl = []; for (let m = 0; m < 10; m++) { const c = -6.3 + 1.4 * m; rl.push(new T.Vector3(-6.3, .01, c), new T.Vector3(6.3, .01, c), new T.Vector3(c, .01, -6.3), new T.Vector3(c, .01, 6.3)); }
+    g.roads = new T.LineSegments(new T.BufferGeometry().setFromPoints(rl), new T.LineBasicMaterial({ color: '#2F6FDB', transparent: true, opacity: 0 })); city.add(g.roads);
+    const bg = new T.BoxGeometry(1, 1, 1); bg.translate(0, .5, 0);
+    g.bdata = [];
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) for (let s = 0; s < 4; s++) {
+      const x = (i - 4) * 1.4 + (s % 2 ? .25 : -.25), z = (j - 4) * 1.4 + (s < 2 ? .25 : -.25), d = Math.hypot(x, z);
+      g.bdata.push({ x, z, d, h: .15 + rnd() * .6 + Math.max(0, 1 - d / 7) * .7, beach: j === 8 && s < 2 });
+    }
+    g.blds = new T.InstancedMesh(bg, new T.MeshStandardMaterial({ color: '#ffffff', roughness: .85, metalness: .1 }), g.bdata.length);
+    const cb1 = new T.Color('#1E2D4C'), cb2 = new T.Color('#33496F');
+    g.bdata.forEach((b, i) => g.blds.setColorAt(i, b.beach ? cb2 : cb1)); g.blds.frustumCulled = false; city.add(g.blds);
+    g.beach = new T.Mesh(new T.PlaneGeometry(13, .8), new T.MeshBasicMaterial({ color: '#BCCFE4', transparent: true, opacity: 0 })); g.beach.rotation.x = -PI / 2; g.beach.position.set(0, .005, 6.75); city.add(g.beach);
+    g.water = new T.Mesh(new T.PlaneGeometry(40, 16), new T.MeshStandardMaterial({ color: '#12306A', roughness: .3, metalness: .4, transparent: true, opacity: 0 })); g.water.rotation.x = -PI / 2; g.water.position.set(0, -.02, 15.15); city.add(g.water);
+    g.shore = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(-20, .01, 7.15), new T.Vector3(20, .01, 7.15)]), new T.LineBasicMaterial({ color: '#4A9BEA', transparent: true, opacity: 0 })); city.add(g.shore);
+    const ig = new T.BoxGeometry(.16, .1, 1); ig.translate(0, 0, -.5);
+    g.infra = new T.Mesh(ig, new T.MeshStandardMaterial({ color: '#EC3013', emissive: '#EC3013', emissiveIntensity: .45 })); g.infra.position.set(.7, .2, 6.3); city.add(g.infra);
+    g.cdata = []; for (let i = 0; i < CARS; i++) { const dir = rnd() < .5 ? 1 : -1; g.cdata.push({ ax: rnd() < .5 ? 0 : 1, c: -6.3 + 1.4 * Math.floor(rnd() * 10), lane: .09 * dir, dir, u: rnd() * 12.6, sp: .9 + rnd() * .6 }); }
+    g.cars = new T.InstancedMesh(new T.BoxGeometry(.15, .07, .08), new T.MeshBasicMaterial({ color: '#ffffff' }), CARS);
+    for (let i = 0; i < CARS; i++) g.cars.setColorAt(i, cPale); g.cars.frustumCulled = false; city.add(g.cars); g.lastCong = -1;
+    g.cPale = cPale; g.cRed = cRed;
+
+    // Chamber
+    const ch = g.chamber = new T.Group(); scene.add(ch);
+    g.sdata = []; let best = 1e9;
+    for (let k = 1; k <= 5; k++) { const n = 12 + (k - 1) * 3, r = TIER_R(k) - .22; for (let s = 0; s < n; s++) { const a = PI + .18 + (PI - .36) * s / (n - 1); const sd = { x: r * Math.cos(a), z: -r * Math.sin(a), y: TIER_Y(k), ry: -a - PI / 2, k }; g.sdata.push(sd); if (k === 3) { const dd = Math.abs(a - 1.72 * PI); if (dd < best) { best = dd; g.hlSeat = g.sdata.length - 1; } } } }
+    const sg = new T.BoxGeometry(.2, .16, .18); sg.translate(0, .08, 0);
+    g.seats = new T.InstancedMesh(sg, new T.MeshStandardMaterial({ color: '#ffffff', roughness: .8 }), g.sdata.length);
+    const cs = new T.Color('#33496F'); g.sdata.forEach((s, i) => g.seats.setColorAt(i, cs)); g.cSeat = cs; g.seats.frustumCulled = false; ch.add(g.seats);
+    g.screen = new T.Mesh(new T.PlaneGeometry(4.4, 2.48), new T.MeshBasicMaterial({ color: '#0B1F4B', transparent: true, opacity: 0 })); g.screen.position.set(0, 1.9, -3.4); ch.add(g.screen);
+    g.frame = new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(4.55, 2.63)), new T.LineBasicMaterial({ color: '#B8C2D1', transparent: true, opacity: 0 })); g.frame.position.set(0, 1.9, -3.41); ch.add(g.frame);
+    g.podium = new T.Mesh(new T.BoxGeometry(1.4, .5, .5), new T.MeshStandardMaterial({ color: '#33496F', transparent: true, opacity: 0 })); g.podium.position.set(0, .25, -1.7); ch.add(g.podium);
+    const hg = new T.BoxGeometry(.05, 1, .05); hg.translate(0, .5, 0);
+    g.hand = new T.Mesh(hg, new T.MeshBasicMaterial({ color: '#EC3013' })); const hs = g.sdata[g.hlSeat]; g.hand.position.set(hs.x + .06, hs.y + .16, hs.z); ch.add(g.hand);
+
+    const r0 = cfg(STEPS[this.state.step].id, this.state); this.tgt = r0.c; this.mode = r0.mode; this.lock = r0.lock; this.cur = clone(r0.c);
+    lay[this.mode].forEach((p, i) => g.npos[i].set(p[0], p[1], p[2]));
+    g.dummy = new T.Object3D(); g.v = new T.Vector3(); g.tmp = [0, 0, 0, 0]; g.anc = Array.from({ length: 5 }, () => new T.Vector3()); g.lookV = new T.Vector3();
+    this.last = 0; this.T = 0;
+    this.raf = requestAnimationFrame(this.loop);
+  }
+
+  ringPoint(p, t, o) {
+    const a = TAU * t; let x = p.r * Math.cos(a), y = p.r * Math.sin(a), nx = Math.cos(a), ny = Math.sin(a);
+    if (p.morph > .001) { const S = p._S || rrSetup(p.pw, p.ph, p.rad); rrEval(S, ((t % 1) + 1) % 1, this.g.tmp); const m = p.morph, q = this.g.tmp; x += (q[0] - x) * m; y += (q[1] - y) * m; nx += (q[2] - nx) * m; ny += (q[3] - ny) * m; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; }
+    o[0] = x; o[1] = y; o[2] = nx; o[3] = ny; return o;
+  }
+
+  loop = (now) => {
+    this.raf = requestAnimationFrame(this.loop);
+    const g = this.g, T = window.THREE; if (!g || !this.cur) return;
+    const dt = this.last ? Math.min(.05, (now - this.last) / 1000) : .016; this.last = now; this.T += dt;
+    const red = this.reduced(), kk = red ? 1 : 1 - Math.exp(-dt * 2.4), kc = red ? 1 : 1 - Math.exp(-dt * 1.7);
+    const cur = this.cur, tgt = this.tgt;
+    lerpObj(cur.cam, tgt.cam, kc);
+    lerpObj(cur.rings, tgt.rings, kk); lerpObj(cur.core, tgt.core, kk); lerpObj(cur.nodes, tgt.nodes, kk);
+    lerpObj(cur.city, tgt.city, kk * .8); lerpObj(cur.ch, tgt.ch, kk * .8); lerpObj(cur.lb, tgt.lb, red ? 1 : 1 - Math.exp(-dt * 4));
+    cur.conn += (tgt.conn - cur.conn) * kk; cur.phone += (tgt.phone - cur.phone) * (red ? 1 : 1 - Math.exp(-dt * 3));
+    const o = [0, 0, 0, 0];
+    // rings
+    cur.rings.forEach((p, k) => {
+      const m = g.rings[k];
+      if (this.lock) this.spinT[k] += (Math.round(this.spinT[k]) - this.spinT[k]) * kk; else if (!red) this.spinT[k] += p.spin * dt;
+      m.visible = p.op > .004; if (!m.visible) return;
+      m.material.opacity = p.op; m.position.set(p.px, p.py, p.pz); m.rotation.set(p.rx, p.ry, 0);
+      p._S = p.morph > .001 ? rrSetup(p.pw, p.ph, p.rad) : null;
+      const a = m.geometry.attributes.position.array, hw = p.w / 2;
+      for (let i = 0; i <= SEG; i++) {
+        this.ringPoint(p, p.start + this.spinT[k] + p.arc * i / SEG, o);
+        a[i * 6] = o[0] - o[2] * hw; a[i * 6 + 1] = o[1] - o[3] * hw; a[i * 6 + 2] = 0; a[i * 6 + 3] = o[0] + o[2] * hw; a[i * 6 + 4] = o[1] + o[3] * hw; a[i * 6 + 5] = 0;
+      }
+      m.geometry.attributes.position.needsUpdate = true;
+    });
+    g.core.visible = cur.core.op > .004; g.core.material.opacity = cur.core.op; g.core.scale.setScalar(Math.max(.001, cur.core.s * (1 + (red ? 0 : .04 * Math.sin(this.T * 2))))); g.core.position.set(cur.core.px, cur.core.py, 0);
+    // nodes
+    const L = g.lay[this.mode], d = g.dummy;
+    g.nodes.visible = cur.nodes.op > .004; g.nodes.material.opacity = cur.nodes.op;
+    for (let i = 0; i < NN; i++) {
+      const P = g.npos[i], Q = L[i], ki = red ? 1 : kk * (.55 + .45 * ((i * 37) % 11) / 10);
+      P.x += (Q[0] - P.x) * ki; P.y += (Q[1] - P.y) * ki; P.z += (Q[2] - P.z) * ki;
+      let s = (this.mode === 'grid' ? .6 : 1) * Math.min(1, cur.nodes.op * 2); if (HL.includes(i)) s *= 1 + 1.6 * cur.nodes.hl;
+      d.position.copy(P); d.rotation.set(0, 0, 0); d.scale.setScalar(Math.max(s, 1e-4)); d.updateMatrix(); g.nodes.setMatrixAt(i, d.matrix);
+    }
+    g.nodes.instanceMatrix.needsUpdate = true;
+    g.links.visible = cur.nodes.links > .004; g.links.material.opacity = cur.nodes.links;
+    if (g.links.visible) { const a = g.links.geometry.attributes.position.array; g.pairs.forEach((pr, j) => { const A = g.npos[pr[0]], B = g.npos[pr[1]]; a.set([A.x, A.y, A.z, B.x, B.y, B.z], j * 6); }); g.links.geometry.attributes.position.needsUpdate = true; }
+    g.gapLine.visible = cur.nodes.gap > .004; g.gapLine.material.opacity = cur.nodes.gap;
+    // city
+    const C = cur.city; g.city.visible = C.build > .003 || C.water > .003;
+    if (g.city.visible) {
+      g.ground.material.opacity = C.build * .9; g.roads.material.opacity = C.build * .45;
+      g.bdata.forEach((b, i) => { const e = clamp(C.build * 1.8 - b.d / 9 * .8); const h = b.h * (1 + (b.beach ? C.orla * 1.6 : 0)) * e * e * (3 - 2 * e); d.position.set(b.x, 0, b.z); d.rotation.set(0, 0, 0); d.scale.set(e > .001 ? .4 : 1e-4, Math.max(h, 1e-4), e > .001 ? .4 : 1e-4); d.updateMatrix(); g.blds.setMatrixAt(i, d.matrix); });
+      g.blds.instanceMatrix.needsUpdate = true;
+      g.water.material.opacity = C.water * .95; g.beach.material.opacity = C.water * .3; g.shore.material.opacity = C.water * .8;
+      g.infra.visible = C.infra > .005; g.infra.scale.z = Math.max(.001, 12.6 * C.infra);
+      const n = Math.round(C.traffic * CARS), f = 1.3 - C.traffic;
+      for (let i = 0; i < CARS; i++) {
+        const c = g.cdata[i];
+        if (i >= n) { d.scale.setScalar(1e-4); d.position.set(0, -5, 0); }
+        else {
+          if (!red) c.u = (((c.u + dt * c.sp * f * c.dir) % 12.6) + 12.6) % 12.6;
+          const u = -6.3 + c.u; d.scale.setScalar(1);
+          if (c.ax === 0) { d.position.set(u, .05, c.c + c.lane); d.rotation.set(0, 0, 0); } else { d.position.set(c.c + c.lane, .05, u); d.rotation.set(0, PI / 2, 0); }
+        }
+        d.updateMatrix(); g.cars.setMatrixAt(i, d.matrix);
+      }
+      g.cars.instanceMatrix.needsUpdate = true;
+      const cong = clamp((C.traffic - .3) / .6);
+      if (Math.abs(cong - g.lastCong) > .01) { g.lastCong = cong; const col = g.cPale.clone().lerp(g.cRed, cong); for (let i = 0; i < CARS; i++) g.cars.setColorAt(i, col); g.cars.instanceColor.needsUpdate = true; }
+    }
+    // chamber
+    const H = cur.ch; g.chamber.visible = H.build > .003;
+    if (g.chamber.visible) {
+      g.sdata.forEach((s, i) => { const e = clamp(H.build * 2 - (s.k - 1) * .2); d.position.set(s.x, s.y, s.z); d.rotation.set(0, s.ry, 0); d.scale.setScalar(Math.max(e, 1e-4)); d.updateMatrix(); g.seats.setMatrixAt(i, d.matrix); });
+      g.seats.instanceMatrix.needsUpdate = true;
+      g.seats.setColorAt(g.hlSeat, g.cSeat.clone().lerp(g.cRed, H.hl)); g.seats.instanceColor.needsUpdate = true;
+      g.screen.material.opacity = H.build * .95; g.frame.material.opacity = H.build * .8; g.podium.material.opacity = H.build;
+      g.hand.visible = H.hand > .01; g.hand.scale.y = Math.max(.001, H.hand * .7);
+    }
+    // camera
+    const par = (this.props.parallax ?? true) && !red;
+    g.cam.position.set(cur.cam.px + (par ? this.mx * .4 : 0), cur.cam.py - (par ? this.my * .3 : 0), cur.cam.pz);
+    g.lookV.set(cur.cam.lx, cur.cam.ly, cur.cam.lz); g.cam.lookAt(g.lookV);
+    g.scene.updateMatrixWorld(); g.cam.updateMatrixWorld();
+    // connectors (scene 1)
+    const anc = g.anc; anc[0].copy(g.core.position);
+    for (let k = 1; k <= 4; k++) { const p = cur.rings[k]; this.ringPoint(p, p.start + this.spinT[k] + p.arc, o); anc[k].set(o[0], o[1], 0).applyMatrix4(g.rings[k].matrixWorld); }
+    g.conn.visible = cur.conn > .004; g.conn.material.opacity = cur.conn;
+    if (g.conn.visible) { const a = g.conn.geometry.attributes.position.array, pr = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [2, 3], [3, 4], [4, 1]]; pr.forEach((q, j) => { const A = anc[q[0]], B = anc[q[1]]; a.set([A.x, A.y, A.z, B.x, B.y, B.z], j * 6); }); g.conn.geometry.attributes.position.needsUpdate = true; }
+    if (g.renderer) g.renderer.render(g.scene, g.cam);
+    // DOM: labels
+    const root = this.stageRef.current; if (!root) return;
+    if (!this.lblEls || !this.lblEls.length || !this.lblEls[0].isConnected) this.lblEls = Array.from(root.querySelectorAll('[data-lbl]'));
+    const show3 = (this.props.labels3d ?? true) && !!g.renderer;
+    const hs = g.sdata[g.hlSeat];
+    const pos = {
+      core: [cur.core.px, cur.core.py + .45, 0], social: anc[1], econ: anc[2], env: anc[3], legal: anc[4],
+      mit: g.npos[5], uk: g.npos[23], nl: g.npos[41], sci: [-3.6, 2.1, 0], parl: [3.6, 1.0, 0], gap: [.4, .3, 0],
+      traffic: [.7, .35, -2.8], orla: [-2.5, 2.4, 6.4], infra: [.7, .6, -1.5], seat: [hs.x, hs.y + 1.05, hs.z]
+    };
+    const v = g.v;
+    this.lblEls.forEach(el => {
+      const id = el.getAttribute('data-lbl'), op = show3 ? (cur.lb[id] || 0) : 0;
+      if (op < .01) { el.style.opacity = 0; return; }
+      const p = pos[id]; if (p.isVector3) v.copy(p); else v.set(p[0], p[1], p[2]);
+      v.project(g.cam); if (v.z > 1) { el.style.opacity = 0; return; }
+      el.style.opacity = op.toFixed(3); el.style.transform = 'translate(' + ((v.x + 1) * 960 + 14).toFixed(1) + 'px,' + ((1 - v.y) * 540 - 14).toFixed(1) + 'px)';
+    });
+    // DOM: phone
+    const ph = this.phoneRef.current;
+    if (ph) {
+      ph.style.opacity = cur.phone.toFixed(3); ph.style.pointerEvents = cur.phone > .5 ? 'auto' : 'none'; ph.style.visibility = cur.phone > .01 ? 'visible' : 'hidden';
+      if (cur.phone > .01) {
+        v.set(0, 0, 0).project(g.cam); const cx = (v.x + 1) * 960, cy = (1 - v.y) * 540;
+        v.set(0, 2.1, 0).project(g.cam); const ty = (1 - v.y) * 540; const s = Math.max(.05, 2 * (cy - ty) / 840);
+        ph.style.transform = 'translate(' + (cx - 200 * s).toFixed(1) + 'px,' + (cy - 420 * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+      }
+    }
+    // DOM: chamber screen
+    const sr = this.scrRef.current;
+    if (sr) {
+      sr.style.opacity = H.screen.toFixed(3); sr.style.visibility = H.screen > .01 ? 'visible' : 'hidden';
+      if (H.screen > .01) {
+        v.set(-2.2, 3.14, -3.39).project(g.cam); const x0 = (v.x + 1) * 960, y0 = (1 - v.y) * 540;
+        v.set(2.2, .66, -3.39).project(g.cam); const x1 = (v.x + 1) * 960;
+        sr.style.transform = 'translate(' + x0.toFixed(1) + 'px,' + y0.toFixed(1) + 'px) scale(' + ((x1 - x0) / 1200).toFixed(4) + ')';
+      }
+    }
+  };
+
+  renderVals() {
+    const st = this.state, step = STEPS[st.step], shown = STEPS[st.shown], scI = step.sc;
+    const subs = STEPS.filter(s => s.sc === scI), subI = subs.indexOf(step);
+    const pad = n => String(n).padStart(2, '0');
+    const red = this.reduced();
+    const panelOn = st.panelVis && shown.panel !== false;
+    const a = st.adesao;
+    const blue = '#1A3D9C', slate = '#52627A';
+    const tabC = n => (st.appScreen === n || (n === 1 && st.appScreen === 2)) ? blue : slate;
+    const app = n => () => this.setApp(n);
+    const is7 = step.id[0] === '7';
+    const pick = s => () => this.setState({ scenario: s }, () => this.retarget());
+    const seg = (on, dark) => on ? { bg: dark ? '#EC3013' : '#1B1F27', fg: '#FFFFFF' } : { bg: 'transparent', fg: dark ? '#F3F2F2' : '#1B1F27' };
+    return {
+      rootRef: this.rootRef, stageRef: this.stageRef, glRef: this.glRef, phoneRef: this.phoneRef, scrRef: this.scrRef,
+      stageTf: 'translate(' + st.ox + 'px,' + st.oy + 'px) scale(' + st.sc + ')',
+      onStageClick: e => { if (e.target.closest && e.target.closest('[data-interactive]')) return; this.goTo(this.state.step + 1); },
+      labels: LABELS.map(l => ({ id: l.id, text: l.text, sq: l.red ? '#EC3013' : '#F3F2F2' })),
+      kNum: pad(shown.sc + 1), kName: SCENES[shown.sc], title: shown.title, body: shown.body || '', items: shown.items || [],
+      panelOp: panelOn ? 1 : 0, panelTf: panelOn || red ? 'translateY(0)' : 'translateY(18px)',
+      sceneNum: pad(scI + 1), sceneName: SCENES[scI], stepLabel: 'PASSO ' + pad(subI + 1) + ' / ' + pad(subs.length),
+      scenes: SCENES.map((n, i) => {
+        const cnt = STEPS.filter(s => s.sc === i).length;
+        const fill = i < scI ? 100 : i > scI ? 0 : (subI + 1) / cnt * 100;
+        return { num: pad(i + 1), name: n, short: SHORT[i], fill: fill + '%', bar: i === scI ? '#EC3013' : '#F3F2F2', color: i === scI ? '#F3F2F2' : '#9AA6B8', go: () => this.goTo(SCENE_START[i]), goClose: () => { this.setState({ indexOpen: false }); this.goTo(SCENE_START[i]); } };
+      }),
+      next: () => this.goTo(this.state.step + 1), prev: () => this.goTo(this.state.step - 1),
+      nextOp: st.step === STEPS.length - 1 ? .4 : 1, prevOp: st.step === 0 ? .35 : 1, nextLabel: 'Próximo',
+      toggleFs: () => this.toggleFs(), fs: st.fs, fsOff: !st.fs,
+      openIndex: () => this.setState({ indexOpen: true }), closeIndex: e => { if (e.target === e.currentTarget) this.setState({ indexOpen: false }); }, indexOpen: st.indexOpen,
+      hintOp: st.step === 0 && (this.props.hints ?? true) ? 1 : 0, noGL: st.noGL,
+      cmpOp: step.id === '3e' ? 1 : 0, cmpPe: step.id === '3e' ? 'auto' : 'none', cmpTf: step.id === '3e' || red ? 'translateX(0)' : 'translateX(40px)',
+      pickA: pick('A'), pickB: pick('B'), cSegA: seg(st.scenario === 'A', true), cSegB: seg(st.scenario === 'B', true), segA: seg(st.scenario === 'A', false), segB: seg(st.scenario === 'B', false),
+      adesao: a, onAdesao: e => { const v = +e.target.value; this.setState({ adesao: v }, () => this.retarget()); },
+      cc: chart(496, 220, a, st.scenario), pc: chart(316, 150, a, st.scenario), sc: chart(340, 170, a, 'B'),
+      rangeA: rangeTxt('A', a), rangeB: rangeTxt('B', a),
+      w7aOp: step.id === '7a' || step.id === '7b' ? 1 : 0, w7aTf: step.id === '7b' ? 'translateY(-40px) scale(.82)' : (is7 && step.id !== '7c') || red ? 'translateY(0)' : 'translateY(30px)',
+      w7bOp: step.id === '7b' ? 1 : 0, w7bTf: step.id === '7b' || red ? 'translateY(0)' : 'translateY(40px)',
+      w7cOp: step.id === '7c' ? 1 : 0, w7cTf: step.id === '7c' || red ? 'translateY(0)' : 'translateY(30px)',
+      isSplash: st.appScreen === -1,
+      s0: st.appScreen === 0, s1: st.appScreen === 1, s2: st.appScreen === 2, s3: st.appScreen === 3, s4: st.appScreen === 4, s5: st.appScreen === 5, s6: st.appScreen === 6,
+      aW: st.appAnim ? '100%' : '0%', aOp: st.appAnim ? 1 : 0, ingestPct: st.appAnim ? '100%' : '0%',
+      tab0: app(0), tab1: app(1), tab3: app(3), tab4: app(4), tab5: app(5), tab6: () => { this.setApp(6); this.setState({ saved: false }); clearTimeout(this.svt); this.svt = setTimeout(() => this.setState({ saved: true }), 1200); },
+      t0c: tabC(0), t1c: tabC(1), t3c: tabC(3), t4c: tabC(4), t5c: tabC(5), t6c: st.appScreen === 6 ? '#EC3013' : slate,
+      qs: QS.map((q, i) => ({ ...q, open: st.qOpen === i, sign: st.qOpen === i ? '−' : '+', toggle: () => this.setState(s => ({ qOpen: s.qOpen === i ? -1 : i })) })),
+      evPro: () => this.setState({ evTab: 'pro' }), evCon: () => this.setState({ evTab: 'con' }),
+      evProC: st.evTab === 'pro' ? '#1B1F27' : slate, evConC: st.evTab === 'con' ? '#1B1F27' : slate,
+      evProB: st.evTab === 'pro' ? '#1A3D9C' : 'transparent', evConB: st.evTab === 'con' ? '#1A3D9C' : 'transparent',
+      evList: EV[st.evTab].map(e => ({ ...GLY[e.s], t: e.t, src: e.src })),
+      args: ARGS.map(x => ({ ...x, bg: st.saved ? '#1A3D9C' : '#FFFFFF' })),
+      doSave: () => this.setState({ saved: true }), saveBg: st.saved ? '#1E7A4C' : '#1A3D9C', saveLabel: st.saved ? 'Salvo para a sessão' : 'Salvar para a sessão', savedOp: st.saved ? 1 : 0
+    };
+  }
+  toggleFs() {
+    const el = this.rootRef.current; if (!el) return;
+    if (!document.fullscreenElement) { const f = el.requestFullscreen || el.webkitRequestFullscreen; if (f) { const r = f.call(el); r && r.catch && r.catch(() => {}); } }
+    else document.exitFullscreen && document.exitFullscreen();
+  }
+}
+</script>
+<nav id="wsnav" aria-label="Área de trabalho POLIS" style="position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:99999;display:flex;gap:2px;font:600 13px/1 Helvetica,Arial,sans-serif;background:#000;box-shadow:0 2px 8px rgba(0,0,0,.35)"><a href="../" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;">Área de trabalho</a><a href="../insumo-a/" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;">Insumo A</a><a href="../insumo-b/" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;background:#2767DB;" aria-current="page">Insumo B</a><a href="../projeto3/#01" style="color:#fff;text-decoration:none;padding:10px 12px;min-height:36px;display:inline-flex;align-items:center;">Projeto 3</a></nav></body>
 </html>

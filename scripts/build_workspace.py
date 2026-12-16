@@ -10,13 +10,13 @@ for a in ("01", "02", "03"):
         frames.append({"ato": a, "click": f["click"], "scene": f["scene_id"], "h1": f["h1"], "h2": f["h2"],
                        "cards": f.get("cards") or [], "caption": f.get("caption", ""), "claim": f.get("claim", ""), "href": "insumo-a/#" + f["click"]})
 three_d = [
-    {"id": "3d-hero", "href": "insumo-b/#topo", "t": "Hero · anéis em rotação", "d": "Anéis concêntricos que giram com o scroll."},
-    {"id": "3d-01", "href": "insumo-b/#decisao", "t": "01 · A decisão", "d": "Decisão no centro e dimensões social, econômica, ambiental e jurídica."},
-    {"id": "3d-02", "href": "insumo-b/#complexidade", "t": "02 · Complexidade e ciência", "d": "Rede de nós: sistemas, complexidade, simulação, lacuna de acesso."},
-    {"id": "3d-03", "href": "insumo-b/#cenarios", "t": "03 · Simulação de cenários", "d": "Mapa da orla, trânsito, corredor e gráfico A/B com intervalo."},
-    {"id": "3d-04", "href": "insumo-b/#produto", "t": "04 · Do sistema ao dispositivo", "d": "Celular com 7 telas: documento a sessão."},
-    {"id": "3d-05", "href": "insumo-b/#plenario", "t": "05 · Aplicação parlamentar", "d": "Plenário em semicírculo e telão."},
-    {"id": "3d-06", "href": "insumo-b/#sintese", "t": "06 · Síntese", "d": "Analisar. Simular. Decidir."},
+    {"id": "3d-01", "href": "insumo-b/#p=0", "t": "01 · A decisão", "d": "Uma decisão política; dimensões social, econômica, ambiental e jurídica; um sistema interligado."},
+    {"id": "3d-02", "href": "insumo-b/#p=5", "t": "02 · Complexidade e ciência", "d": "Rede de relações, wicked problems, ciência de sistemas, referências e lacuna de acesso."},
+    {"id": "3d-03", "href": "insumo-b/#p=10", "t": "03 · Simulação de cenários", "d": "Do modelo ao território: trânsito, orla de Santos, corredor e comparação de cenários."},
+    {"id": "3d-04", "href": "insumo-b/#p=15", "t": "04 · A transformação POLIS", "d": "Um único sistema; do sistema ao dispositivo."},
+    {"id": "3d-05", "href": "insumo-b/#p=18", "t": "05 · Demonstração do produto", "d": "Ingestão, agentes, perguntas, cenários, evidências, comparação e argumentos salvos."},
+    {"id": "3d-06", "href": "insumo-b/#p=25", "t": "06 · Aplicação parlamentar", "d": "Plenário, pedido de palavra e telão."},
+    {"id": "3d-07", "href": "insumo-b/#p=28", "t": "07 · Síntese", "d": "Analisar. Simular. Decidir."},
 ]
 DATA = json.dumps({"frames": frames, "three_d": three_d}, ensure_ascii=False)
 
@@ -95,7 +95,7 @@ ol{padding-left:20px;margin:6px 0;font-size:14px}ol li{margin:4px 0}
 <header><h1>POLIS</h1><span>Área de trabalho · insumos → Projeto 3</span></header>
 <main>
 <section aria-labelledby="a1"><h2 id="a1">Insumo A · Projeto atual</h2><p class="sub">Storyboard ATO 01–03 (59 cliques). O 1º clique marcado dá H1, H2, selo e legenda; os cartões vêm de todos (máx. 3).</p><div id="listA"></div></section>
-<section aria-labelledby="a2"><h2 id="a2">Insumo B · 3D (POLIS Landing)</h2><p class="sub">Capítulos do scrollytelling. Entram no palco em domo.</p><div id="listB"></div></section>
+<section aria-labelledby="a2"><h2 id="a2">Insumo B · 3D (POLIS Apresentação)</h2><p class="sub">7 cenas da apresentação 3D (31 passos). Entram no palco em domo.</p><div id="listB"></div></section>
 <section aria-labelledby="a3"><h2 id="a3">Projeto 3 · slide 01 · clique 01</h2>
 <div class="mini" id="mini" role="img" aria-label="Pré-visualização do slide 01"></div>
 <div aria-live="polite"><strong id="cnt"></strong><ol id="sel"></ol></div>
@@ -172,11 +172,7 @@ def inject(html, n): return html.replace("</body>", n + "</body>", 1)
 (W / "insumo-a").mkdir(exist_ok=True)
 a = (ROOT / "out/site/index.html").read_text(encoding="utf-8")
 (W / "insumo-a/index.html").write_text(inject(a, nav("../", "a", "left:8px;top:8px")), encoding="utf-8")
-# Insumo B: landing 3D (build estático de web_polisss: npx vite build -c vite.polis.config.ts)
-B = ROOT.parent / "web_polisss" / "dist-polis"
-if B.exists():
-    tgt = W / "insumo-b"; shutil.rmtree(tgt, ignore_errors=True); (tgt / "assets").mkdir(parents=True)
-    for f in (B / "assets").iterdir(): shutil.copy(f, tgt / "assets" / f.name)
-    h = (B / "polis.html").read_text(encoding="utf-8").replace("<title>POLIS — Insumo B · 3D", "<title>POLIS — Insumo B · 3D")
-    (tgt / "index.html").write_text(inject(h, nav("../", "b", "left:8px;bottom:12px")), encoding="utf-8")
+# Insumo B: apresentação 3D (POLIS Apresentacao.dc.html + support.js + _ds, copiados do design)
+ib = W / "insumo-b"
+(ib / "index.html").write_text(inject((ib / "apresentacao.dc.html").read_text(encoding="utf-8"), nav("../", "b", "left:50%;top:6px;transform:translateX(-50%)")), encoding="utf-8")
 print("workspace:", *sorted(str(p.relative_to(W)) for p in W.rglob("*.html")))
