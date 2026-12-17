@@ -1,0 +1,20 @@
+/* DS-01 · Semântica invariável nas três views (§3.3). A cor nunca é o único sinal:
+   cada tipo também tem ícone e forma ou linha própria (ver components/shared/EntityMark). */
+:root{
+  --sem-origem:#4B5563;      /* FileText · borda sólida */
+  --sem-ator:#4B5563;        /* User · contorno em caixa */
+  --sem-variavel:#6D4AC4;    /* Circle · sublinhado sólido */
+  --sem-causal:#111418;      /* ArrowRight · sólida (+), tracejada (−) */
+  --sem-evidencia:#0F7B6C;   /* BookOpen · sublinhado duplo */
+  --sem-hipotese:#8A5A00;    /* CircleHelp · borda tracejada */
+  --sem-intervencao:#B4235A; /* Wrench · hexágono */
+  --sem-resultado:#2E7D32;   /* CircleCheck · etiqueta cheia */
+
+  /* Tipografia no canvas 1920×1080 (§3.4) */
+  --type-display:600 56px/60px var(--ui-font);
+  --type-h1:600 32px/38px var(--ui-font);
+  --type-h2:700 24px/30px var(--ui-font);
+  --type-card-title:600 18px/22px var(--ui-font);
+  --type-body:400 18px/28px var(--ui-font);
+  --type-label:500 14px/18px var(--ui-font);
+}

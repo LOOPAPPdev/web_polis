@@ -1,0 +1,9 @@
+/* Base global. Regras de leitura da diretriz de marca (anexo "Storytelling com dados"):
+   texto alinhado à esquerda; cinza silencia o contexto; o acento só marca o foco. */
+*,*::before,*::after{box-sizing:border-box}
+html,body,#root{height:100%;margin:0}
+body{font-family:var(--ui-font);color:var(--ui-text);background:#0A1317;overflow:hidden;-webkit-font-smoothing:antialiased;text-align:left}
+button{font:inherit;color:inherit}
+.tnum{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}

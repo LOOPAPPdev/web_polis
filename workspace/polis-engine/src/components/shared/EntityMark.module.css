@@ -1,0 +1,10 @@
+.mark{--k:var(--sem-variavel);color:var(--k);white-space:nowrap;padding:0 2px}
+.ic{display:inline-block;vertical-align:-1px;margin-right:3px}
+.mark[data-kind=ator]{--k:var(--sem-ator);color:var(--eng-text);border:1.5px solid var(--k);border-radius:4px;padding:0 5px}
+.mark[data-kind=ator] .ic{color:var(--k)}
+.mark[data-kind=variavel]{text-decoration:underline solid 2px;text-underline-offset:4px;font-weight:600}
+.mark[data-kind=evidencia]{--k:var(--sem-evidencia);text-decoration:underline double 2px;text-underline-offset:4px}
+.mark[data-kind=hipotese]{--k:var(--sem-hipotese);border:1.5px dashed var(--k);border-radius:4px;padding:0 5px}
+.mark[data-kind=intervencao]{--k:var(--sem-intervencao);font-weight:600;padding:0 12px;background:color-mix(in srgb,var(--k) 12%,#fff);
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.mark[data-active]{outline:3px solid var(--eng-accent);outline-offset:2px}

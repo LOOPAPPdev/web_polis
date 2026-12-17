@@ -1,0 +1,8 @@
+.root{--c:var(--eng-text-2);transition:opacity .28s cubic-bezier(.2,0,0,1)}
+.root[data-state=active]{--c:var(--eng-accent)}
+.root[data-state=dimmed]{opacity:.32}
+.line{fill:none;stroke:var(--c);stroke-width:var(--eng-stroke);stroke-dasharray:2 5;stroke-linecap:round}
+.root[data-state=active] .line{stroke-width:2;stroke-dasharray:4 5}
+.dot,.head{fill:var(--c)}
+.verb{font:var(--type-label);fill:var(--c)}
+.root[data-state=dimmed] .verb{fill:var(--eng-text-2)}

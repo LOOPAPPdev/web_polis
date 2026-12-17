@@ -1,0 +1,14 @@
+/* DS-01 · Tokens gerais da interface (ref. Muse, §3.1). Valores estimados: ajuste aqui. */
+:root{
+  --ui-bg:#FFFFFF; --ui-bg-subtle:#F1F4F7;
+  --ui-text:#0A1317; --ui-text-2:#4E606F;
+  --ui-border:#DEE3E9;
+  --ui-primary:#0064E0; --ui-primary-hover:#0457CB;
+  --ui-gradient:linear-gradient(160deg,#FFFFFF 40%,#D9E9FF);
+  --ui-radius-input:12px; --ui-radius-card:16px;
+  --ui-radius-panel:24px; --ui-radius-pill:999px;
+  --ui-shadow-float:0 8px 32px rgb(10 19 23/.10);
+  --ui-font:'Figtree',system-ui,sans-serif;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-6:24px; --space-8:32px; --space-12:48px;
+}

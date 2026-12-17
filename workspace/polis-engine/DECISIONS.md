@@ -1,0 +1,22 @@
+# DECISIONS — POLIS Agent Engine (protótipo)
+
+Registro das escolhas feitas onde o documento-fonte (Polis_Brandguidelines.docx) não define, ou conflita.
+Formato: **decisão** · motivo · como desfazer.
+
+| # | Decisão | Motivo | Desfazer |
+|---|---|---|---|
+| D01 | Protótipo isolado em `workspace/polis-engine/`, não é um slide do deck. | §2 pede Vite + React + build único; o deck é HTML estático com Three.js. | Embutir `dist/index.html` num `<iframe>` do deck. |
+| D02 | Pentágono com **vértice no topo** aqui; o deck mantém vértice para baixo. | §1 manda vértice no topo; o usuário pediu "manter igual ao logo" só para o deck. | `pentagon()` em `lib/geometry.ts`: trocar −90° por +90°. |
+| D03 | Fonte **Figtree** (§2), não Inter/Montserrat do guia anexo. | §2 tem precedência técnica. Do guia anexo aplico: alinhamento à esquerda, cinza para contexto, acento só no foco, títulos em minúsculas no plenário. | Trocar `@fontsource/figtree` e `--ui-font`. |
+| D04 | O DS do deck (`projeto3/polis-ds.css`) **não** foi reescrito. Tokens novos ficam em `src/tokens/*.css`. | Reescrever o DS do deck é caro de desfazer e quebraria os 11 slides. | Copiar `src/tokens/*.css` para o deck quando aprovado. |
+| D05 | Verbo do conector = verbo da fase de destino. 03→05 vira dois trechos: 03→04 "validar" e 04→05 "consolidar"; 06→01 "identificar". | §5.1: "03→05 atravessa o núcleo". | `CYCLE` e `mdConnectors()` em `lib/geometry.ts`. |
+| D06 | O núcleo também esmaece (0.88, cinza, 0.32) quando outra fase está ativa. | §7.1: só o que é narrado fica em destaque. | `phaseVisual(4, …)` em `lib/focus.ts`. |
+| D07 | Fase 04 acende os 5 setores do pentágono (um por agente). | §6 `AgentSector`; §7.5 "setores acendem em ordem". | prop `agentStep` em `EngineCore`. |
+| D08 | Na view MD, a transformação ocupa a área 1046×880 **à direita da miniatura** (x+244). O diagrama causal usa as posições de §4.4 escaladas para caber. | A posição de v1 (160,140) cairia sob a miniatura 220×285. | `content` em `ViewMD.tsx`. |
+| D09 | Ligação v6→v5 com curvatura maior (130). | Em linha reta passaria por baixo do nó v4 e pareceria v6→v4→v5. | `BEND` em `CausalDiagram.tsx`. |
+| D10 | Selos B1/R1 com posição fixa; nomes dos ciclos e legenda (+, −, ∥) abaixo do diagrama. | Rótulos longos dentro do diagrama colidiam com ligações. | `LOOP_BADGE` em `CausalDiagram.tsx`. |
+| D11 | Fase 06 mantém a miniatura do documento (origem sempre visível); o plenário ocupa o resto do painel direito. | §5.1 (miniatura nas fases 02–06) × §7.5 (tela cheia). Escolhida a opção que preserva a rastreabilidade. | `stage === 6` em `ViewMD.tsx`. |
+| D12 | Insights e matriz de validação vêm só do documento demonstrativo e do modelo. Toda evidência é `[SLOT] … não verificada` ou `lacuna`. Valores da simulação rotulados "índice ilustrativo · não é medição". | Regra: nunca apresentar dado fictício como real. | `data/insights.ts`. |
+| D13 | Caderno e Smartphone mostram um aviso até a fase F6. | Plano de execução §9. | `views/ViewPending.tsx`. |
+| D14 | `dist/index.html` é versionado. | Permite revisar pelo Worker sem build local. | Adicionar `dist/` ao `.gitignore`. |
+| D15 | URL inválida é reescrita para `?view=md&stage=0&beat=1` na carga. | §8 casos-limite. | `useUrlSync.ts`. |

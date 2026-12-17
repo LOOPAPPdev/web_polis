@@ -1,0 +1,10 @@
+/* DS-01 · Tokens do engine, diagramas e infográfico (ref. Gov_system, §3.2). */
+:root{
+  --eng-canvas:#F2F3F5; --eng-surface:#FFFFFF;
+  --eng-text:#111418; --eng-text-2:#4B5563; --eng-border:#E3E6EA;
+  --eng-accent:#1F6FEB; --eng-accent-soft:#DCE8FC;
+  --eng-poly:#EDEEF0;
+  --eng-radius-card:8px;
+  --eng-shadow:0 1px 3px rgb(17 20 24/.10);
+  --eng-stroke:1.5px; --eng-dot-r:3.5px; --eng-arrow:8px;
+}
