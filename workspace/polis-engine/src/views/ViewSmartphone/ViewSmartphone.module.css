@@ -23,7 +23,7 @@
 .appHead{display:flex;align-items:baseline;justify-content:space-between;padding:8px 20px 12px;border-bottom:1px solid var(--ui-border)}
 .appHead b{font-size:22px;letter-spacing:.12em}
 .appHead span{font:var(--type-label);color:var(--ui-text-2)}
-.body{flex:1;overflow:hidden;padding:16px}
+.body{position:relative;flex:1;overflow:hidden;padding:16px}
 .tabs{height:76px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px;border-top:1px solid var(--ui-border);font:var(--type-label);color:var(--ui-text-2)}
 .tabs span[data-on]{color:var(--ui-primary);font-weight:700}
 .doc{display:flex;flex-direction:column;gap:8px}

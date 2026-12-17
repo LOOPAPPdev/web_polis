@@ -17,4 +17,5 @@
   --type-card-title:600 18px/22px var(--ui-font);
   --type-body:400 18px/28px var(--ui-font);
   --type-label:500 14px/18px var(--ui-font);
+  --sem-resultado-strong:#1B5E20; /* texto pequeno sobre cinza claro */
 }

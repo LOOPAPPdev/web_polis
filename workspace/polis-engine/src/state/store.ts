@@ -47,6 +47,8 @@ interface Store extends NavState {
   prev(): void;
   overview(): void;
   cycleView(): void;
+  /** "Tentar novamente": limpa o erro e mantém fase e momento */
+  retry(): void;
   reset(): void;
 }
 
@@ -66,6 +68,7 @@ export const useStore = create<Store>((set, get) => ({
   prev: () => { const s = get(); get().set(prevNav(s)); },
   overview: () => get().set({ stage: 0, beat: 1 }),
   cycleView: () => { const v = get().view; get().set({ view: VIEWS[(VIEWS.indexOf(v) + 1) % VIEWS.length]! }); },
+  retry: () => set({ debug: null }),
   reset: () => set({ ...DEFAULT_NAV, view: get().view, completed: [], status: {}, trace: null }),
 }));
 

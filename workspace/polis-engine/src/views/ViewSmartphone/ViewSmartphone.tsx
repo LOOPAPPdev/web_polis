@@ -6,6 +6,7 @@ import { PHONE, SHELL, phoneScreen, phoneCalloutRect, phoneLeader, type Rect } f
 import { mdBeat } from '../../lib/beats';
 import { BodyCamera, union } from '../../components/shared/BodyCamera';
 import { ScreenContent } from './MobileScreen';
+import { PanelState } from '../../components/shared/PanelState';
 import { Check } from 'lucide-react';
 import s from './ViewSmartphone.module.css';
 
@@ -34,8 +35,8 @@ export function ViewSmartphone() {
             return (
               <button key={x.n} type="button" className={s.callout} data-callout={x.n} data-st={st(x.n)} data-side={x.n <= 3 ? 'l' : 'r'}
                 style={{ left: r.x, top: r.y, width: r.w, minHeight: r.h }} onClick={() => goStage(x.n)}
-                aria-current={stage === x.n ? 'step' : undefined} aria-label={`Fase ${String(x.n).padStart(2, '0')}, ${x.mobile.title}`}>
-                <span className={s.num + ' tnum'}>{String(x.n).padStart(2, '0')}{done && <Check size={18} strokeWidth={2.5} aria-label="concluída" />}</span>
+                aria-current={stage === x.n ? 'step' : undefined}>
+                <span className={s.num + ' tnum'}><span className="sr-only">Fase </span>{String(x.n).padStart(2, '0')}{done && <Check size={18} strokeWidth={2.5} aria-label="concluída" />}</span>
                 <b className={s.title}>{x.mobile.title}</b>
                 <ul>{x.mobile.bullets.map(b => <li key={b}>{b}</li>)}</ul>
               </button>
@@ -50,6 +51,7 @@ export function ViewSmartphone() {
               <header className={s.appHead}><b>POLIS</b><span>{DOCUMENT.id}</span></header>
               <div className={s.body}>
                 <ScreenContent stage={stage} completed={completed} />
+                <PanelState compact />
               </div>
               <nav className={s.tabs} aria-label="Navegação do aplicativo">
                 {TABS.map((t, i) => <span key={t} data-on={tabOf(stage) === i || undefined}>{t}</span>)}

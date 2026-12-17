@@ -70,12 +70,3 @@ export function Legend({ x, y }: { x: number; y: number }) {
     </ul>
   );
 }
-
-export function Empty({ rect, onBack }: { rect: { x: number; y: number; w: number; h: number }; onBack(): void }) {
-  return (
-    <div className={s.empty} style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }} role="status">
-      <p>Sem elementos para esta fase</p>
-      <button type="button" onClick={onBack}>Voltar à visão geral</button>
-    </div>
-  );
-}

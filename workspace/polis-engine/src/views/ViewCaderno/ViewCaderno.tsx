@@ -11,6 +11,7 @@ import { ConnectionLine } from '../../components/engine/ConnectionLine';
 import { DocumentViewer, SHEET } from '../../components/document/DocumentViewer';
 import { TransformationLayer, Delivery, Legend } from '../../components/shared/Stage';
 import { BodyCamera, union } from '../../components/shared/BodyCamera';
+import { PanelState } from '../../components/shared/PanelState';
 import s from './ViewCaderno.module.css';
 
 /** Chamadas da visão geral (stage 0): partes do documento. */
@@ -23,7 +24,7 @@ const CALLOUT_H = 64;
 const INNER = 16;
 
 export function ViewCaderno() {
-  const { stage, beat, completed, debug, trace, goStage, set } = useStore();
+  const { stage, beat, completed, debug, trace, goStage, retry } = useStore();
   const plan = mdBeat(stage, beat, 1);
   const nav = { stage };
   const conns = cadConnectors(n => stageOf(n)!.verb);
@@ -45,7 +46,7 @@ export function ViewCaderno() {
         <div className={s.layer} style={{ top: -SHELL.top }}>
           {ORBITAL.map(n => (
             <OrbitalStageCard key={n} stage={stageOf(n)!} rect={cadCardRect(n)} visual={phaseVisual(n, nav)} state={cardState(n)} size="sm"
-              onSelect={() => goStage(n)} onRetry={() => set({ stage: n, beat: 1 })} />
+              onSelect={() => goStage(n)} onRetry={retry} />
           ))}
           <button type="button" className={s.coreHit} onClick={() => goStage(4)} aria-label="Fase 04, POLIS Agent Engine" aria-current={stage === 4 ? 'step' : undefined}
             style={{ left: CAD.pent.c.x - CAD.pent.core, top: CAD.pent.c.y - CAD.pent.core, width: CAD.pent.core * 2, height: CAD.pent.core * 2 }} />
@@ -61,6 +62,7 @@ export function ViewCaderno() {
           <section className={s.sheet} aria-label={`Folha do caderno, ${DOCUMENT.id}`} data-st={plan.dimRest ? 'on' : 'idle'}
             style={{ left: CAD.sheet.x, top: CAD.sheet.y, width: CAD.sheet.w, height: CAD.sheet.h }}>
             <SheetContent stage={stage} beat={beat} dimRest={plan.dimRest} trace={trace} />
+            <PanelState compact />
           </section>
           {stage === 1 && plan.delivered === false && <Legend x={CAD.sheet.x} y={CAD.sheet.y + CAD.sheet.h + 14} />}
           {plan.delivered && stage !== 0 && <Delivery n={stage as PhaseId} x={CAD.sheet.x} y={CAD.sheet.y + CAD.sheet.h + 12} w={CAD.sheet.w} />}

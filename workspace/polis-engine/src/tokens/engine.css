@@ -3,6 +3,7 @@
   --eng-canvas:#F2F3F5; --eng-surface:#FFFFFF;
   --eng-text:#111418; --eng-text-2:#4B5563; --eng-border:#E3E6EA;
   --eng-accent:#1F6FEB; --eng-accent-soft:#DCE8FC;
+  --eng-accent-strong:#174EA6; /* texto de destaque sobre fundo suave (contraste ≥4.5) */
   --eng-poly:#EDEEF0;
   --eng-radius-card:8px;
   --eng-shadow:0 1px 3px rgb(17 20 24/.10);

@@ -10,7 +10,8 @@ import { EngineCore } from '../../components/engine/EngineCore';
 import { OrbitalStageCard, type CardState } from '../../components/engine/OrbitalStageCard';
 import { ConnectionLine } from '../../components/engine/ConnectionLine';
 import { DocumentViewer } from '../../components/document/DocumentViewer';
-import { TransformationLayer, Delivery, Legend, Empty } from '../../components/shared/Stage';
+import { TransformationLayer, Delivery, Legend } from '../../components/shared/Stage';
+import { PanelState } from '../../components/shared/PanelState';
 import { mdBeat, leftCamera, localRect, RIGHT_VIEW, ZOOM } from '../../lib/beats';
 import { computeCamera, IDENTITY, type Cam } from '../../lib/camera';
 import { dur, ease } from '../../motion/tokens';
@@ -21,7 +22,7 @@ const GAP = 24;
 const PENTAGON_HOLD = 1400;
 
 export function ViewMD() {
-  const { stage, beat, completed, debug, trace, goStage, set } = useStore();
+  const { stage, beat, completed, debug, trace, goStage, retry } = useStore();
   const reduced = useReducedMotion();
   // Fase 04, momento 2: sub 0 = pentágono, sub 1 = matriz
   const [sub, setSub] = useState<0 | 1>(0);
@@ -66,7 +67,7 @@ export function ViewMD() {
         <div className={s.layer} style={{ top: -SHELL.top }}>
           {ORBITAL.map(n => (
             <OrbitalStageCard key={n} stage={stageOf(n)!} rect={mdCardRect(n)} visual={phaseVisual(n, nav)} state={cardState(n)}
-              onSelect={() => goStage(n)} onRetry={() => set({ stage: n, beat: 1 })} />
+              onSelect={() => goStage(n)} onRetry={retry} />
           ))}
           <button type="button" className={s.coreHit} onClick={() => goStage(4)} aria-label="Fase 04, POLIS Agent Engine" aria-current={stage === 4 ? 'step' : undefined}
             style={{ left: MD.engine.c.x - MD.pent.core, top: MD.engine.c.y - MD.pent.core, width: MD.pent.core * 2, height: MD.pent.core * 2 }} />
@@ -88,8 +89,8 @@ export function ViewMD() {
             : <Delivery n={st.n} x={thumb.x} y={thumb.y + thumb.h + 90} w={thumb.w} />)}
           {stage >= 2 && <p className={s.cap} style={{ left: thumb.x, top: thumb.y + thumb.w * MD.sheet.h / MD.sheet.w + 8, width: thumb.w }} data-pauta={DOCUMENT.id}>
             <b>pauta {DOCUMENT.id}</b>{trace?.par ? ` · origem §${trace.par}` : ' · origem de tudo à direita'}</p>}
-          {debug === 'empty' && stage !== 0 && <Empty rect={content} onBack={() => goStage(0)} />}
-          {debug !== 'empty' && stage >= 2 && (
+          <PanelState rect={stage >= 2 ? content : mdSheetRect()} />
+          {!debug && stage >= 2 && (
             <div key={stage} className={s.content} style={{ left: content.x, top: content.y, width: content.w, height: content.h }} data-focus-id={`transform-${stage}`}>
               <TransformationLayer stage={stage} beat={beat} dimRest={plan.dimRest} />
             </div>

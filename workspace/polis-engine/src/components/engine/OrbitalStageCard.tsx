@@ -27,9 +27,9 @@ export function OrbitalStageCard({ stage, rect, visual, state, onSelect, onRetry
       variants={reduced ? focusVariantsReduced : focusVariants} initial={false} animate={visual}
       whileHover={reduced ? { opacity: 1, filter: 'grayscale(0)' } : hoverLift} whileFocus={{ opacity: 1, filter: 'grayscale(0)' }}
       onClick={onSelect} aria-current={visual === 'selected' ? 'step' : undefined} aria-busy={state === 'processing' || undefined}
-      aria-label={`Fase ${num}, ${stage.name}: ${stage.description}`} title={`${stage.name}: ${stage.description}`}>
+      title={`${stage.name}: ${stage.description}`}>
       <span className={s.top}>
-        <span className={s.num + ' tnum'}>{num}</span>
+        <span className={s.num + ' tnum'}><span className="sr-only">Fase </span>{num}</span>
         <StageIcon name={stage.icon} size={20} strokeWidth={1.75} className={s.icon} />
         {state === 'completed' && <Check size={18} strokeWidth={2.25} className={s.done} aria-label="concluída" />}
         {state === 'error' && <TriangleAlert size={18} className={s.err} aria-label="erro" />}
