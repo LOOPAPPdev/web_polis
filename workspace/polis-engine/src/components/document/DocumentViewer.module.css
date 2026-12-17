@@ -20,3 +20,8 @@
 .frame[data-compact] .par[data-traced]{box-shadow:-24px 0 0 0 var(--eng-accent);background:color-mix(in srgb,var(--eng-accent) 22%,transparent)}
 .scan{position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--eng-accent),transparent);box-shadow:0 0 24px 6px color-mix(in srgb,var(--eng-accent) 25%,transparent);pointer-events:none}
 .frame[data-compact] [data-active]{outline-width:8px;outline-offset:4px}
+.pars{display:flex;flex-direction:column;gap:12px}
+/* Momento 2 (§7.1) */
+.frame .sheet,.band,.header,.id,.subject,.meta,.refs{transition:opacity .28s cubic-bezier(.2,0,0,1),filter .28s}
+.frame[data-dim=all] .sheet{opacity:.32;filter:grayscale(1)}
+.frame[data-dim=context] :is(.band,.header,.id,.subject,.meta,.refs){opacity:.32;filter:grayscale(1)}

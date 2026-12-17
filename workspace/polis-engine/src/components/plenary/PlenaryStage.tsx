@@ -13,7 +13,7 @@ export function PlenaryStage() {
       variants={panelIn} initial={reduced ? false : 'hidden'} animate="shown">
       <p className={s.kicker} data-pauta={DOCUMENT.id}>modo plenário · pauta {DOCUMENT.id}</p>
       <h2 className={s.display}>{DOCUMENT.subject.toLowerCase()}</h2>
-      <div className={s.grid}>
+      <div className={s.grid} data-cam>
         <div className={s.col} data-entities={INSIGHTS[0]!.vars.join(' ')}><b>problema · {INSIGHTS[0]!.origin}</b><p>{INSIGHTS[0]!.text}</p></div>
         <div className={s.col}><b>evidências</b><p>2 fontes indicadas, <span className={s.warn}>não verificadas</span>.</p></div>
         <div className={s.col}><b>cenários</b>

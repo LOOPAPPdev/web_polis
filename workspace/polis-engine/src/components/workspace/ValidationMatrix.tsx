@@ -17,7 +17,7 @@ export function ValidationMatrix() {
       <ol className={s.agents}>{AGENTS.map((a, i) => (
         <motion.li key={a} variants={cardIn} custom={i} initial={init} animate="shown"><b className="tnum">{i + 1}</b>{a}</motion.li>
       ))}</ol>
-      <table className={s.table}>
+      <table className={s.table} data-cam>
         <thead><tr><th>Afirmação do modelo</th><th>Variáveis da pauta</th><th>Evidência</th><th>Status</th></tr></thead>
         <tbody>{CLAIMS.map((c, i) => {
           const on = !!trace?.entities && c.vars.every(v => trace.entities!.includes(v));

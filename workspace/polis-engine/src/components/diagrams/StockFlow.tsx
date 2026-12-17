@@ -4,7 +4,8 @@ import { nodeIn, linkIn, labelIn } from '../../motion/variants';
 import s from './StockFlow.module.css';
 
 /** Fase 03: nós selecionados viram estoques, os fluxos se desenham, o atraso aparece por último (§7.5). */
-export function StockFlow() {
+/** `flowing`: partículas nos fluxos, só no momento ativo (§6). */
+export function StockFlow({ flowing = false }: { flowing?: boolean }) {
   const reduced = useReducedMotion(), init = reduced ? false : 'hidden';
   const [st1, st2] = STOCKS, [f1, f2, f3, f4] = FLOWS;
   const stock = (y: number, label: typeof STOCKS[number], i: number) => (
@@ -17,6 +18,10 @@ export function StockFlow() {
     return (
       <g key={label}>
         <motion.path d={`M${x1} ${y} L${x2} ${y}`} className={s.pipe} markerEnd="url(#sf-a)" variants={linkIn} custom={i} initial={init} animate="shown" />
+        {flowing && !reduced && [0, 1, 2].map(p => (
+          <motion.circle key={p} cx={x1} cy={y} r={4} className={s.particle} initial={{ x: 0, opacity: 0 }}
+            animate={{ x: [0, x2 - x1 - 12], opacity: [0, 1, 1, 0] }} transition={{ duration: 1.6, repeat: Infinity, delay: p * 0.53, ease: 'linear' }} />
+        ))}
         <motion.g variants={labelIn} custom={i} initial={init} animate="shown">
           <path d={`M${m - 11} ${y - 13} L${m + 11} ${y + 13} L${m + 11} ${y - 13} L${m - 11} ${y + 13} Z`} className={s.valve} />
           <text x={m} y={y - 22} className={s.flowTxt}>{label}</text>

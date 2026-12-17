@@ -8,3 +8,4 @@
 .delay{font:700 14px var(--ui-font);fill:var(--sem-hipotese)}
 .levers text{font:500 15px var(--ui-font);fill:var(--sem-intervencao)}
 .levers .lh{font:700 14px var(--ui-font);fill:var(--eng-text);letter-spacing:.06em;text-transform:uppercase}
+.particle{fill:var(--eng-accent)}

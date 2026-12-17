@@ -30,3 +30,14 @@
 .empty button{height:44px;padding:0 var(--space-6);border:0;border-radius:999px;background:var(--ui-primary);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
 .cap{position:absolute;margin:0;font:var(--type-label);color:var(--eng-text-2)}
 .cap b{display:block;color:var(--eng-text)}
+.cam{position:absolute;left:0;top:0;width:100%;height:100%}
+.delivery{position:absolute;display:flex;flex-direction:column;gap:4px;padding:var(--space-3) var(--space-4);border-radius:var(--eng-radius-card);background:color-mix(in srgb,var(--sem-resultado) 8%,#fff);border:1.5px solid var(--sem-resultado);font:var(--type-label);color:var(--eng-text)}
+.delivery b{font:var(--type-card-title);font-size:16px}
+.dk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--sem-resultado);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+/* Momento 2: só o narrado tem cor (§7.1). Contexto: opacidade, cor e tamanho reduzidos, sem sair do lugar. */
+.root [data-dimmable],.content>*,.legend,.cap{transition:opacity .28s cubic-bezier(.2,0,0,1),filter .28s cubic-bezier(.2,0,0,1),scale .28s cubic-bezier(.2,0,0,1)}
+.root[data-dim] .content>:not([data-cam]):not(:has([data-cam])),
+.root[data-dim] .legend,
+.root[data-dim]:not([data-stage="1"]) .cap{opacity:.32;filter:grayscale(1);scale:.98}
+.rightCam{transition:opacity .28s cubic-bezier(.2,0,0,1),filter .28s}
+.root[data-pent] .rightCam{opacity:.32;filter:grayscale(1)}

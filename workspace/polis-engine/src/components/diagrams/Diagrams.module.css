@@ -24,3 +24,5 @@
 .loops .key{gap:var(--space-4);color:var(--eng-text-2)}
 .nodeG{cursor:default}
 .nodeG[data-active] .node{stroke:var(--eng-accent);stroke-width:3;fill:var(--eng-accent-soft)}
+.dimG{transition:opacity .28s cubic-bezier(.2,0,0,1),filter .28s}
+.dimG[data-dim]{opacity:.32;filter:grayscale(1)}

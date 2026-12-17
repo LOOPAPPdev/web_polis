@@ -18,15 +18,17 @@ export interface DocumentViewerProps {
   /** varredura da Fase 01 */
   scan?: boolean;
   trace?: Trace | null;
+  /** momento 2: 'context' esmaece tudo menos os parágrafos; 'all' esmaece a folha inteira */
+  dim?: 'context' | 'all' | undefined;
 }
 
 /** Uma única folha em todas as fases: a pauta nunca é trocada, só transformada. */
-export function DocumentViewer({ doc, sheet, thumb, marked, scan, trace }: DocumentViewerProps) {
+export function DocumentViewer({ doc, sheet, thumb, marked, scan, trace, dim }: DocumentViewerProps) {
   const reduced = useReducedMotion();
   const k = thumb ? thumb.w / SHEET.w : 1;
   let order = 0;
   return (
-    <motion.div className={s.frame} data-compact={thumb ? true : undefined} data-focus-id="document"
+    <motion.div className={s.frame} data-compact={thumb ? true : undefined} data-dim={dim} data-focus-id="document"
       style={{ left: sheet.x, top: sheet.y, width: SHEET.w, height: SHEET.h, originX: 0, originY: 0 }}
       initial={false}
       animate={thumb ? { x: thumb.x - sheet.x, y: thumb.y - sheet.y, scale: k } : { x: 0, y: 0, scale: 1 }}
@@ -38,6 +40,7 @@ export function DocumentViewer({ doc, sheet, thumb, marked, scan, trace }: Docum
           <p className={s.id} data-pauta={thumb ? undefined : doc.id}>{doc.id} · texto fictício</p>
           <h2 className={s.subject}><small>Pauta</small>{doc.subject}</h2>
           <dl className={s.meta}>{doc.meta.map(m => <div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>)}</dl>
+          <div className={s.pars} data-cam={thumb ? undefined : true}>
           {doc.paragraphs.map((p, i) => (
             <p key={i} className={s.par} data-par={i + 1} data-traced={trace?.par === i + 1 || undefined}>
               <span className={s.pn}>§{i + 1}</span>
@@ -46,6 +49,7 @@ export function DocumentViewer({ doc, sheet, thumb, marked, scan, trace }: Docum
                 : <EntityMark key={j} {...seg} marked={marked} order={order++} animate={!thumb} active={isTraced(trace ?? null, seg.id)} />)}
             </p>
           ))}
+          </div>
           <div className={s.refs}><b>Referências</b>{doc.references.map(r => <span key={r}>{r}</span>)}</div>
         </div>
         {scan && !reduced && (
