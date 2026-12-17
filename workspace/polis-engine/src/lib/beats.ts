@@ -28,11 +28,11 @@ export const RIGHT_VIEW: Rect = { x: 0, y: 0, w: MD.right.w, h: MD.right.h };
 const ENGINE_LOCAL = { x: MD.engine.c.x, y: MD.engine.c.y - SHELL.top };
 
 /** Câmera do painel esquerdo. `shrink` reduz o engine em torno do próprio centro. */
-export function leftCamera(mode: LeftCam): Cam {
+export function leftCamera(mode: LeftCam, pentagonZoom: number = ZOOM.pentagon): Cam {
   if (mode === 'identity') return IDENTITY;
   if (mode === 'shrink') { const k = ZOOM.shrink; return { scale: k, x: ENGINE_LOCAL.x * (1 - k), y: ENGINE_LOCAL.y * (1 - k) }; }
   const r = MD.pent.r + 30;
-  return computeCamera({ x: ENGINE_LOCAL.x - r, y: ENGINE_LOCAL.y - r, w: 2 * r, h: 2 * r }, LEFT_VIEW, ZOOM.pentagon);
+  return computeCamera({ x: ENGINE_LOCAL.x - r, y: ENGINE_LOCAL.y - r, w: 2 * r, h: 2 * r }, LEFT_VIEW, pentagonZoom);
 }
 
 /** Retângulo de um elemento em coordenadas locais de um contêiner (desfaz a escala do contêiner e da viewport). */

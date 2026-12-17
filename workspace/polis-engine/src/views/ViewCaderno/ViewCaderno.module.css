@@ -20,3 +20,5 @@
 .content{display:flex;flex-direction:column;gap:var(--space-6)}
 .root[data-dim] .content>:not([data-cam]):not(:has([data-cam])){opacity:.32;filter:grayscale(1)}
 .top{pointer-events:none}
+.half{position:relative;height:928px;overflow:hidden;background:var(--eng-canvas)}
+.root[data-layout=stack],.root[data-layout=column]{position:relative;inset:auto;display:flex;flex-direction:column}

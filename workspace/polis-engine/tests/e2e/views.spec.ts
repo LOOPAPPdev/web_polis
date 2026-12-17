@@ -59,7 +59,7 @@ for (const view of ['caderno', 'mobile'] as const) {
     for (const stage of [1, 2, 3, 4, 5, 6]) {
       await page.goto(`./?view=${view}&stage=${stage}&beat=2`);
       await page.waitForTimeout(1300);
-      const scale = Number(await page.locator('[data-view] > div > [data-cam-scale]').getAttribute('data-cam-scale'));
+      const scale = Number(await page.locator('[data-view] [data-cam-scale]').first().getAttribute('data-cam-scale'));
       expect(scale, `${view} fase ${stage}`).toBeGreaterThan(1);
       const sel = view === 'caderno' ? 'section[aria-label^="Folha do caderno"], [data-callout="2"]' : `[data-callout="${stage}"], [data-cam]`;
       expect(await insideBody(page, sel), `${view} fase ${stage}`).not.toContain(false);

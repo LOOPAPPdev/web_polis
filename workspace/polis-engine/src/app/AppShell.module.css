@@ -18,12 +18,31 @@
 .navBtn:disabled{opacity:.4;cursor:default}
 .steps{display:flex;gap:var(--space-2);margin:0 auto;padding:0;list-style:none}
 .step{height:44px;display:inline-flex;align-items:center;gap:var(--space-2);padding:0 var(--space-4);border:1px solid transparent;border-radius:var(--ui-radius-pill);background:var(--ui-bg-subtle);font:var(--type-label);font-size:15px;color:var(--ui-text-2);cursor:pointer}
-.step span{font-weight:700;color:var(--ui-text-2)}
+.step .tnum{font-weight:700;color:var(--ui-text-2)}
 .step[data-done]{color:var(--ui-text)}
-.step[data-done] span{color:var(--sem-resultado-strong)}
+.step[data-done] .tnum{color:var(--sem-resultado-strong)}
 .step[data-on]{background:var(--eng-accent-soft);border-color:var(--eng-accent);color:var(--ui-text)}
-.step[data-on] span{color:var(--eng-accent-strong)}
+.step[data-on] .tnum{color:var(--eng-accent-strong)}
 .beat{display:inline-flex;align-items:center;gap:6px;min-width:150px;justify-content:flex-end}
 .beat i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ui-text-2)}
 .beat i[data-on]{background:var(--ui-text);border-color:var(--ui-text)}
 .beatTxt{margin-left:6px;font:var(--type-label);color:var(--ui-text-2)}
+/* ---------- §8 · layout fluido (<1024 px) ---------- */
+.flow{min-height:100vh;background:var(--ui-bg);padding-bottom:88px}
+.flow .top{position:sticky;top:0;width:100%;height:auto;min-height:64px;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-3) var(--space-4)}
+.flow .pills{margin-left:0}
+.flow .pill{height:40px;padding:0 var(--space-4);font-size:15px}
+.flow .seal{margin-left:auto}
+.flow .body{position:relative;top:auto;width:100%;height:auto;overflow:visible}
+.flow .nav{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;height:auto;min-height:72px;gap:var(--space-2);padding:var(--space-2) var(--space-3)}
+.flow .navBtn{height:44px;padding:0 var(--space-4);font-size:15px}
+.flow .steps{gap:4px}
+.flow .step{height:44px;min-width:44px;padding:0 10px;justify-content:center}
+.flow .stepName,.flow .beatTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.flow .beat{min-width:0}
+.flow[data-layout=column] .brand span{display:none}
+.flow[data-layout=column] .seal{font-size:11px;height:26px}
+.flow[data-layout=column] .navBtn{padding:0 12px}
+.flow[data-layout=column] .steps{display:none}
+.hint{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin:var(--space-3) var(--space-4) 0;padding:var(--space-3) var(--space-4);border-radius:var(--ui-radius-panel);background:var(--eng-accent-soft);font-size:15px;line-height:20px;color:var(--ui-text)}
+.hint .navBtn{flex:none;height:44px}

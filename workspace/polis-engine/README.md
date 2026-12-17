@@ -131,6 +131,7 @@ URL: `?view=md|caderno|mobile&stage=0..6&beat=1..3`. Uma URL inválida volta par
 
 ## DS-05 · Storyboard
 `docs/storyboard/storyboard-{md,caderno,mobile}.png`: visão geral + 6 fases × 3 momentos, em cada view.
+`docs/responsive/responsive-{900,390}.png`: as três views em 900 px (stack) e 390 px (column).
 
 ## DS-06 · Protótipo navegável
 `dist/index.html`. Quando o branch estiver no GitHub, também em `https://polis-workspace.adm-loop-app.workers.dev/polis-engine/dist/index.html`.
@@ -146,5 +147,15 @@ URL: `?view=md|caderno|mobile&stage=0..6&beat=1..3`. Uma URL inválida volta par
 | Nenhuma evidência ou número apresentado como real | ✅ | `tests/unit/trace`; selos e rótulos |
 | `dist/index.html` abre offline | ✅ | `states.spec` (file://, rede bloqueada) |
 | Capturas 3 views × 19 estados | ✅ | `views.spec` › storyboard |
+| Responsivo: 768–1023 empilhado, <768 uma coluna (§8) | ✅ | `responsive.spec`, `tests/unit/layout`, axe em 900 e 390 px |
 
-**Pendente:** o layout responsivo abaixo de 1024 px (§8: empilhado em 768–1023 px, uma coluna abaixo de 768 px). Hoje o canvas 16:9 só é escalado. Veja D32 em `DECISIONS.md`.
+**Limite conhecido:** abaixo de 768 px, Documento e Caderno ficam reduzidos (texto pequeno). A página sugere a vista Smartphone (D37).
+
+## DS-07 · Responsivo (§8)
+```mermaid
+flowchart LR
+  W[largura da janela] --> L{layoutFor}
+  L -->|≥ 1024| C[canvas 1920×1080 escalado]
+  L -->|768–1023| S[stack: engine acima · documento abaixo · zoom ≤ 1.2]
+  L -->|< 768| K[column: Smartphone sem moldura · chamada no painel inferior]
+```

@@ -13,12 +13,14 @@ export const union = (a: Rect, b: Rect): Rect => {
   return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y };
 };
 
-/** Câmera de corpo inteiro (Caderno e Smartphone). `target` em coordenadas do canvas; null = 1.0. */
-export function BodyCamera({ target, maxZoom, children }: { target: Rect | null; maxZoom: number; children: ReactNode }) {
+/** Câmera de um painel (Caderno e Smartphone). `target` em coordenadas do canvas; null = 1.0.
+ *  `x0`/`w`: faixa horizontal do canvas que o painel ocupa (padrão: corpo inteiro). */
+export function BodyCamera({ target, maxZoom, children, x0 = 0, w = BODY.w }: { target: Rect | null; maxZoom: number; children: ReactNode; x0?: number; w?: number }) {
   const reduced = useReducedMotion();
-  const cam = target ? computeCamera(toBody(target), BODY, maxZoom) : IDENTITY;
+  const local = (r: Rect): Rect => ({ ...toBody(r), x: r.x - x0 });
+  const cam = target ? computeCamera(local(target), { x: 0, y: 0, w, h: BODY.h }, maxZoom) : IDENTITY;
   return (
-    <motion.div data-cam-scale={cam.scale.toFixed(2)} style={{ position: 'absolute', left: 0, top: 0, width: BODY.w, height: BODY.h, originX: 0, originY: 0 }}
+    <motion.div data-cam-scale={cam.scale.toFixed(2)} style={{ position: 'absolute', left: 0, top: 0, width: w, height: BODY.h, originX: 0, originY: 0 }}
       initial={false} animate={{ x: cam.x, y: cam.y, scale: cam.scale }}
       transition={reduced ? { duration: dur.reduced } : { duration: dur.camera, ease: ease.camera as unknown as [number, number, number, number] }}>
       {children}

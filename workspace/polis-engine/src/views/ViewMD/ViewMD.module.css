@@ -1,6 +1,6 @@
 .root{position:absolute;inset:0}
 .left{position:absolute;left:0;top:0;background:var(--eng-canvas);overflow:hidden}
-.right{position:absolute;top:0;background:var(--ui-bg);overflow:hidden}
+.right{position:absolute;left:0;top:0;background:var(--ui-bg);overflow:hidden}
 .svg{position:absolute;left:0;top:0;overflow:visible}
 .layer{position:absolute;left:0;width:1920px;height:1080px;pointer-events:none}
 .layer>*{pointer-events:auto}
@@ -19,3 +19,4 @@
 .root[data-dim]:not([data-stage="1"]) .cap{opacity:.32;filter:grayscale(1);scale:.98}
 .rightCam{transition:opacity .28s cubic-bezier(.2,0,0,1),filter .28s}
 .root[data-pent] .rightCam{opacity:.32;filter:grayscale(1)}
+.root[data-layout=stack],.root[data-layout=column]{position:relative;inset:auto;display:flex;flex-direction:column;gap:0}

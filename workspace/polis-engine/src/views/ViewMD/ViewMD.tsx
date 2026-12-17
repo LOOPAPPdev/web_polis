@@ -12,6 +12,9 @@ import { ConnectionLine } from '../../components/engine/ConnectionLine';
 import { DocumentViewer } from '../../components/document/DocumentViewer';
 import { TransformationLayer, Delivery, Legend } from '../../components/shared/Stage';
 import { PanelState } from '../../components/shared/PanelState';
+import { Panel } from '../../components/shared/Panel';
+import { useLayout } from '../../app/LayoutContext';
+import { capZoom } from '../../lib/layout';
 import { mdBeat, leftCamera, localRect, RIGHT_VIEW, ZOOM } from '../../lib/beats';
 import { computeCamera, IDENTITY, type Cam } from '../../lib/camera';
 import { dur, ease } from '../../motion/tokens';
@@ -24,6 +27,7 @@ const PENTAGON_HOLD = 1400;
 export function ViewMD() {
   const { stage, beat, completed, debug, trace, goStage, retry } = useStore();
   const reduced = useReducedMotion();
+  const { mode } = useLayout();
   // Fase 04, momento 2: sub 0 = pentágono, sub 1 = matriz
   const [sub, setSub] = useState<0 | 1>(0);
   useEffect(() => {
@@ -33,7 +37,7 @@ export function ViewMD() {
     return () => clearTimeout(id);
   }, [stage, beat, reduced]);
   const plan = mdBeat(stage, beat, sub);
-  const leftCam = leftCamera(plan.left);
+  const leftCam = leftCamera(plan.left, capZoom(mode, ZOOM.pentagon));
   // Câmera do painel direito: mede o alvo [data-cam] em coordenadas locais e aplica computeCamera (§7.5)
   const rightRef = useRef<HTMLDivElement>(null);
   const [rightCam, setRightCam] = useState<Cam>(IDENTITY);
@@ -41,8 +45,8 @@ export function ViewMD() {
     const box = rightRef.current;
     if (!box || plan.right !== 'zoom') { setRightCam(IDENTITY); return; }
     const el = box.querySelector('[data-cam]');
-    setRightCam(el ? computeCamera(localRect(el, box, MD.right.w), RIGHT_VIEW, ZOOM.right) : IDENTITY);
-  }, [stage, beat, sub, plan.right]);
+    setRightCam(el ? computeCamera(localRect(el, box, MD.right.w), RIGHT_VIEW, capZoom(mode, ZOOM.right)) : IDENTITY);
+  }, [stage, beat, sub, plan.right, mode]);
   const camT = reduced ? { duration: dur.reduced } : { duration: dur.camera, ease: ease.camera as unknown as [number, number, number, number] };
   const nav = { stage };
   const verbOf = (n: PhaseId) => stageOf(n)!.verb;
@@ -54,8 +58,9 @@ export function ViewMD() {
   const st = stage === 0 ? undefined : stageOf(stage);
 
   return (
-    <div className={s.root} data-stage={stage} data-beat={beat} data-dim={plan.dimRest || undefined} data-pent={plan.left === 'pentagon' || undefined}>
+    <div className={s.root} data-layout={mode} data-stage={stage} data-beat={beat} data-dim={plan.dimRest || undefined} data-pent={plan.left === 'pentagon' || undefined}>
       {/* ---------- Painel esquerdo: engine ---------- */}
+      <Panel id="engine" x={MD.left.x} w={MD.left.w} h={MD.left.h}>
       <section className={s.left} style={{ width: MD.left.w, height: MD.left.h }} aria-label="Ciclo das seis fases">
         <motion.div className={s.cam} data-cam-scale={leftCam.scale.toFixed(2)} style={{ originX: 0, originY: 0 }} initial={false}
           animate={{ x: leftCam.x, y: leftCam.y, scale: leftCam.scale }} transition={camT}>
@@ -74,9 +79,11 @@ export function ViewMD() {
         </div>
         </motion.div>
       </section>
+      </Panel>
 
       {/* ---------- Painel direito: documento e transformação ---------- */}
-      <section className={s.right} style={{ left: MD.right.x, width: MD.right.w, height: MD.right.h }} aria-label="Documento e transformação">
+      <Panel id="document" x={MD.right.x} w={MD.right.w} h={MD.right.h}>
+      <section className={s.right} style={{ width: MD.right.w, height: MD.right.h }} aria-label="Documento e transformação">
         <motion.div ref={rightRef} className={s.cam + ' ' + s.rightCam} data-cam-scale={rightCam.scale.toFixed(2)} style={{ originX: 0, originY: 0 }} initial={false}
           animate={{ x: rightCam.x, y: rightCam.y, scale: rightCam.scale }} transition={camT}>
         <div className={s.layer} style={{ left: -MD.right.x, top: -SHELL.top }}>
@@ -98,6 +105,7 @@ export function ViewMD() {
         </div>
         </motion.div>
       </section>
+      </Panel>
     </div>
   );
 }
