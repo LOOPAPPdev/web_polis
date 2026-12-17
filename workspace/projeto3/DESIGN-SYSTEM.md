@@ -63,7 +63,8 @@ flowchart LR
   S1[01 Abertura<br/>logo termina no pentágono] -->|Morph: pentágono → anel vermelho| S2[02 Decisão 1a]
   S2 --> S3[03 Trânsito] --> S4[04 Posto]
   S4 -->|Morph: posto → cubos → pentágono| S5[05 Um único sistema<br/>pentágono do logo]
-  S5 --> S6[06 Dispositivo 4b] --> S7[07 Argumentos 5g] --> S8[08–10 Plenário 6a–6c]
+  S5 -->|o mesmo pentágono clareia| SE[06 Motor POLIS<br/>informação → insight]
+  SE --> S6[07 Dispositivo 4b] --> S7[08 Argumentos 5g] --> S8[09–11 Plenário 6a–6c]
 ```
 
 Excluídos: antigos 03–12 (1b–2e, 3a), 17–23 (4c, 5a–5f) e 28–31 (7a–7c, Composição).
@@ -83,6 +84,24 @@ Excluídos: antigos 03–12 (1b–2e, 3a), 17–23 (4c, 5a–5f) e 28–31 (7a�
 | 01 → 02 sem corte | O logo avança até o pentágono; o palco começa no mesmo pentágono e o divide nos anéis de 1a |
 
 Teste: `PolisStage` expõe `stage.check()` (≤ 1 = dentro do domo).
+
+## Motor POLIS (slide 06)
+
+```mermaid
+flowchart LR
+  N[Nuvem: GOV ■ · SEARCH ◆ · ACADEMIA ●] -->|entra pela face esquerda| P[Pentágono: 5 setores = 5 critérios<br/>circulação no sentido horário]
+  P -->|maioria| X[Descartado: cinza, sai pela face]
+  P -->|poucos| N0[Núcleo vermelho] --> I[8 insights com fonte e data] --> E[Insight estratégico · hipótese]
+```
+
+| Regra | Como é cumprida |
+|---|---|
+| Identidade | O pentágono do 06 é o do logo e do 05: mesmo centro (975,8; 471), raio 283 px e vértice para baixo. O 05 → 06 mede IoU 1,0; o pentágono passa de ink para gray-100 sem troca de objeto |
+| Critérios (hipótese) | 1 Relevante ao local · 2 Fonte verificável · 3 Data recente · 4 Comparável · 5 Sem duplicado |
+| Forma + cor | Categoria pela forma (■ ◆ ●) e cor (navy, blue, gray-700); descartado gray-300; selecionado red |
+| Ritmo | 1 item a cada 60 ms; volta em 2,6 s; 1 em 14 chega ao núcleo; 8 cartões e depois o insight; pausa de 6,5 s e reinício |
+| Movimento reduzido | Mostra o resultado final, sem animação |
+| Texto | Todo texto é HTML (≥ 24 px); o canvas só desenha formas |
 
 ## Santos · simulação ilustrativa (slides 03–04)
 

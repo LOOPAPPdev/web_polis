@@ -9,8 +9,8 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--c-stage)}
 button{font:inherit;cursor:pointer}
 /* palco 1920x1080, escalado ao viewport */
 .deck{position:absolute;left:50%;top:50%;width:var(--polis-slide-w);height:var(--polis-slide-h);transform-origin:50% 50%}
-.slide{position:absolute;inset:0;background:var(--c-bg);overflow:hidden;opacity:0;visibility:hidden;transition:opacity var(--polis-dur-base) var(--polis-ease-inout),visibility 0s linear var(--polis-dur-base)}
-.slide.on{opacity:1;visibility:visible;transition-delay:0s}
+.slide{position:absolute;inset:0;background:var(--c-bg);overflow:hidden;opacity:0;visibility:hidden;transition:opacity 0s linear var(--polis-dur-base),visibility 0s linear var(--polis-dur-base)}
+.slide.on{opacity:1;visibility:visible;z-index:1;transition:opacity var(--polis-dur-base) var(--polis-ease-inout),visibility 0s}
 
 /* ---- Slide 01 · Abertura (define o sistema) ---- */
 .s01 .stage{position:absolute;left:220px;top:96px;width:1480px;aspect-ratio:1776/900}
@@ -27,14 +27,15 @@ button{font:inherit;cursor:pointer}
 
 
 /* ---- Slides 02–30 · palco 3D (domo 1680×670, base em y 950) ---- */
-.gl{position:absolute;inset:0;pointer-events:none;opacity:0;clip-path:ellipse(840px 670px at 960px 950px);transition:opacity var(--polis-dur-base) var(--polis-ease-inout),clip-path var(--polis-dur-slow) var(--polis-ease-inout)}
+.gl{position:absolute;inset:0;pointer-events:none;opacity:0;clip-path:ellipse(840px 670px at 960px 950px);transition:opacity var(--polis-dur-base) var(--polis-ease-inout) var(--polis-dur-base),clip-path var(--polis-dur-slow) var(--polis-ease-inout)}
+.gl.on{transition:opacity var(--polis-dur-base) var(--polis-ease-inout),clip-path var(--polis-dur-slow) var(--polis-ease-inout)}
 .gl.open{clip-path:ellipse(2300px 1900px at 960px 950px)}
 .gl.on{opacity:1}
-.glwrap{position:absolute;left:0;top:0;width:1920px;height:950px;overflow:hidden;pointer-events:none} /* base do domo: y 950 */
+.glwrap{position:absolute;left:0;top:0;width:1920px;height:950px;overflow:hidden;pointer-events:none;z-index:2} /* base do domo: y 950 */
 .glwrap .gl{height:1080px;bottom:auto}
 .gl.cut{transition:none}
 .gl[data-nogl] ~ .nogl{display:block}
-.nogl{display:none;position:absolute;left:120px;top:640px;width:1680px;text-align:center;font-size:var(--polis-size-small);color:var(--c-text-2)}
+.nogl{z-index:3;display:none;position:absolute;left:120px;top:640px;width:1680px;text-align:center;font-size:var(--polis-size-small);color:var(--c-text-2)}
 .slide.cut{transition:none}
 
 /* ---- Slides 03–04 · simulação: painel de cenário (adaptador da referência de UI) ----
@@ -106,13 +107,56 @@ button{font:inherit;cursor:pointer}
 [data-f=recepcao]{--fc:var(--polis-flow-recepcao)}[data-f=triagem]{--fc:var(--polis-flow-triagem)}[data-f=espera]{--fc:var(--polis-flow-espera)}[data-f=atendimento]{--fc:var(--polis-flow-atendimento)}
 [data-f=saida]{--fc:var(--polis-flow-saida);--arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h9v3H6v12h6v3H3zm10 4 2-2 7 7-7 7-2-2 3.5-3.5H9v-3h7.5z'/%3E%3C/svg%3E")}
 /* rótulos sobre a maquete (posicionados pela câmera a cada quadro) */
-.tags3d{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity var(--polis-dur-base) var(--polis-ease-inout)}
+.tags3d{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity var(--polis-dur-base) var(--polis-ease-inout)}
 .tags3d.on{opacity:1}
 .tag3d{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 3px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 1px 5px rgba(30,34,38,.22);font-size:var(--polis-size-small);font-weight:var(--polis-weight-medium);color:var(--c-text);white-space:nowrap;will-change:transform}
 .tag3d::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:var(--fc)}
 
+
+/* ---- Slide 06 · Motor POLIS: da informação ao insight ----
+   O pentágono é o do logo (centro 975,8 × 471; raio 283). Canvas desenha formas; o texto é HTML. */
+.eng-cv{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.eng>*:not(.eng-cv){position:absolute}
+.eng .fx{opacity:0;transform:translateY(8px);transition:opacity var(--polis-dur-base) var(--polis-ease-out),transform var(--polis-dur-base) var(--polis-ease-out)}
+.eng.ready .fx{opacity:1;transform:none}
+.eng.ready .fx.d1{transition-delay:.15s}.eng.ready .fx.d2{transition-delay:.3s}.eng.ready .fx.d3{transition-delay:.45s}
+.eng-title{left:120px;top:36px;margin:0}
+.eng-title p{margin:0;font-size:var(--polis-size-small);font-weight:var(--polis-weight-semibold);letter-spacing:.3em;color:var(--c-text)}
+.eng-title p b{color:var(--polis-red);font-weight:inherit}
+.eng-title h2{margin:2px 0 0;font-family:var(--f-display);font-size:var(--polis-size-h2);line-height:1.05;font-weight:var(--polis-weight-bold)}
+.eng-meta{right:120px;top:44px;margin:0;text-align:right;font-size:var(--polis-size-small);color:var(--c-text-2);line-height:1.3}
+.eng-h{top:146px;margin:0;display:flex;align-items:center;gap:12px;font-family:var(--f-text);font-size:30px;line-height:1;font-weight:var(--polis-weight-semibold);letter-spacing:.04em;text-transform:uppercase;color:var(--c-text)}
+.eng-h i{font-style:normal;width:34px;height:34px;border:1.5px solid var(--polis-red);border-radius:50%;display:inline-grid;place-items:center;font-size:16px;letter-spacing:0;color:var(--polis-red)}
+.eng-hs{top:190px;margin:0;font-size:var(--polis-size-small);letter-spacing:.06em;text-transform:uppercase;color:var(--c-text-2);font-variant-numeric:tabular-nums}
+.c1{left:120px}.c3{left:1300px}
+.eng-h.c2{left:976px;transform:translateX(-50%)}.eng.ready .eng-h.c2.fx{transform:translateX(-50%)}
+.eng .eng-sec.fx,.eng .eng-core.fx,.eng.ready .eng-sec.fx,.eng.ready .eng-core.fx{transform:translate(-50%,-50%)}
+.eng-sec{transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;font-size:var(--polis-size-small);font-weight:var(--polis-weight-medium);color:var(--polis-gray-700);white-space:nowrap}
+.eng-sec b{font-weight:var(--polis-weight-semibold);color:var(--polis-red)}
+.eng-core{left:976px;top:471px;transform:translate(-50%,-50%);font-size:var(--polis-size-small);font-weight:var(--polis-weight-semibold);color:var(--polis-white);letter-spacing:.04em}
+.eng-filter{left:976px;top:796px;transform:translateX(-50%);width:640px;text-align:center;display:grid;gap:4px;font-size:var(--polis-size-small);color:var(--c-text-2)}
+.eng.ready .eng-filter.fx{transform:translateX(-50%)}
+.eng-filter b{font-size:26px;font-weight:var(--polis-weight-semibold);letter-spacing:.08em;text-transform:uppercase;color:var(--c-text)}
+.eng-filter .cnt b{font-size:inherit;letter-spacing:0;color:var(--polis-red);font-variant-numeric:tabular-nums}
+.eng-cards{left:1300px;top:268px;width:500px;margin:0;padding:0;list-style:none}
+.eng-card{display:flex;align-items:center;gap:12px;height:46px;margin-bottom:6px;padding:0 16px;border:1px solid var(--polis-gray-200);border-radius:calc(var(--polis-sim-radius) * .5);background:var(--c-bg);font-size:26px;color:var(--c-text);opacity:0;transform:translateX(-14px);transition:opacity var(--polis-dur-fast) var(--polis-ease-out),transform var(--polis-dur-fast) var(--polis-ease-out)}
+.eng-card.on{opacity:1;transform:none}
+.eng-card .sp{flex:1}.eng-card small{font-size:var(--polis-size-small);letter-spacing:.04em;color:var(--c-text-2);white-space:nowrap}
+.shp{width:18px;height:18px;flex:none;background:var(--polis-red)}
+.shp.s1{transform:rotate(45deg) scale(.86)}.shp.s2{border-radius:50%}
+.eng-arrow{left:1540px;top:690px;width:0;height:0;border:10px solid transparent;border-top:13px solid var(--polis-red);border-bottom:0;opacity:0;transition:opacity var(--polis-dur-fast)}
+.eng-ins{left:1300px;top:716px;width:500px;height:186px;padding:14px 20px;border:2px solid var(--polis-red);border-radius:calc(var(--polis-sim-radius) * .7);background:var(--c-bg);opacity:0;transform:translateY(10px);transition:opacity var(--polis-dur-base) var(--polis-ease-out),transform var(--polis-dur-base) var(--polis-ease-out)}
+.eng.ins .eng-ins{opacity:1;transform:none}.eng.ins .eng-arrow{opacity:1}
+.eng-ins header{display:flex;align-items:center;justify-content:space-between;white-space:nowrap;font-size:var(--polis-size-small);font-weight:var(--polis-weight-semibold);letter-spacing:.08em;text-transform:uppercase;color:var(--polis-red)}
+.eng-ins header span{border:1.5px solid var(--polis-red);border-radius:999px;padding:0 10px;font-size:20px;letter-spacing:.1em}
+.eng-ins p{margin:10px 0 0;font-size:26px;line-height:1.28;color:var(--c-text)}
+.eng-leg{left:120px;top:954px;margin:0;display:flex;gap:22px;align-items:center;font-size:var(--polis-size-small);letter-spacing:.06em;text-transform:uppercase;color:var(--c-text-2)}
+.eng-leg span{display:inline-flex;align-items:center;gap:8px}
+.eng-leg i{width:14px;height:14px;display:inline-block}
+.eng-foot{right:120px;top:954px;margin:0;font-size:var(--polis-size-small);color:var(--c-text-2)}
+
 /* ---- Barra do player (comum) ---- */
-.bar{position:absolute;left:120px;right:120px;top:992px;height:56px;display:flex;align-items:center;gap:12px;font-size:18px;color:var(--c-text-2)}
+.bar{z-index:3;position:absolute;left:120px;right:120px;top:992px;height:56px;display:flex;align-items:center;gap:12px;font-size:18px;color:var(--c-text-2)}
 .bar button{min-width:56px;height:48px;border:2px solid var(--c-text);background:var(--c-bg);color:var(--c-text);font-weight:var(--polis-weight-bold);font-size:18px}
 .bar button:disabled{opacity:.4;cursor:not-allowed}
 .prog{flex:1;height:6px;background:var(--c-border);position:relative}.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--c-accent);transition:width var(--polis-dur-base) var(--polis-ease-out)}
@@ -167,11 +211,27 @@ button{font:inherit;cursor:pointer}
   <p class="sr" aria-live="polite" data-live></p>
 </section>
 <section class="slide s3d" data-scene="P5" data-open aria-roledescription="slide" aria-label="Slide 05 · Um único sistema"><p class="sr">Os elementos do posto de saúde viram cubos e formam o pentágono do logo POLIS, na mesma posição do slide 01.</p></section>
-<section class="slide s3d" data-scene="4b" aria-roledescription="slide" aria-label="Slide 06 · Do sistema ao dispositivo"><p class="sr">Cena 3D do Insumo B, 4b · A transformação POLIS.</p></section>
-<section class="slide s3d" data-scene="5g" aria-roledescription="slide" aria-label="Slide 07 · Argumentos salvos"><p class="sr">Cena 3D do Insumo B, 5g · Demonstração do produto.</p></section>
-<section class="slide s3d" data-scene="6a" aria-roledescription="slide" aria-label="Slide 08 · O plenário"><p class="sr">Cena 3D do Insumo B, 6a · Aplicação parlamentar.</p></section>
-<section class="slide s3d" data-scene="6b" aria-roledescription="slide" aria-label="Slide 09 · Pedido de palavra"><p class="sr">Cena 3D do Insumo B, 6b · Aplicação parlamentar.</p></section>
-<section class="slide s3d" data-scene="6c" aria-roledescription="slide" aria-label="Slide 10 · No telão do plenário"><p class="sr">Cena 3D do Insumo B, 6c · Aplicação parlamentar.</p></section>
+<section class="slide eng" id="s06-engine" data-engine aria-roledescription="slide" aria-label="Slide 06 · Motor POLIS">
+  <div class="eng-title fx"><p>POL<b>I</b>S · MOTOR</p><h2>Da informação ao insight</h2></div>
+  <p class="eng-meta fx">Muitas fontes · poucos insights<br>ex.: saúde, filas e tempo de espera</p>
+  <h3 class="eng-h c1 fx d1"><i>01</i>Muitas informações</h3><p class="eng-hs c1 fx d1">Dados, notícias e estudos · <span data-n>0</span> itens</p>
+  <h3 class="eng-h c2 fx d2"><i>02</i>Motor POLIS</h3>
+  <h3 class="eng-h c3 fx d3"><i>03</i>Poucos insights</h3><p class="eng-hs c3 fx d3">Fonte, data e status em cada um</p>
+  <div class="eng-secs"></div>
+  <span class="eng-core fx d2">INSIGHT</span>
+  <div class="eng-filter fx d2"><b>5 critérios</b><span>Relevante ao local · fonte verificável · data recente<br>comparável · sem duplicado</span><span class="cnt">Analisados <b data-a>0</b> · selecionados <b data-s>0</b></span></div>
+  <ol class="eng-cards" aria-label="Insights selecionados"><li class="eng-card"><i class="shp s0" aria-hidden="true"></i>Espera na UBS [Y]<span class="sp"></span><small>GOV · [data]</small></li><li class="eng-card"><i class="shp s0" aria-hidden="true"></i>Perfil do bairro<span class="sp"></span><small>GOV · [data]</small></li><li class="eng-card"><i class="shp s0" aria-hidden="true"></i>Gasto em saúde<span class="sp"></span><small>GOV · [data]</small></li><li class="eng-card"><i class="shp s1" aria-hidden="true"></i>Cidade [A]<span class="sp"></span><small>SEARCH · [data]</small></li><li class="eng-card"><i class="shp s1" aria-hidden="true"></i>País [B]<span class="sp"></span><small>SEARCH · [data]</small></li><li class="eng-card"><i class="shp s1" aria-hidden="true"></i>Notícia recente<span class="sp"></span><small>SEARCH · [data]</small></li><li class="eng-card"><i class="shp s2" aria-hidden="true"></i>Estudo [1]<span class="sp"></span><small>ACADEMIA · [data]</small></li><li class="eng-card"><i class="shp s2" aria-hidden="true"></i>Estudo [2]<span class="sp"></span><small>ACADEMIA · [data]</small></li></ol>
+  <i class="eng-arrow" aria-hidden="true"></i>
+  <div class="eng-ins" role="status"><header>Insight estratégico<span>Hipótese</span></header><p>Priorizar a intervenção [Z] na UBS [Y]. Meta: espera −[X]% e custo −R$ [X] por ano.</p></div>
+  <p class="eng-leg fx"><span><i style="background:var(--polis-navy)"></i>Gov</span><span><i style="background:var(--polis-blue);transform:rotate(45deg) scale(.8)"></i>Search</span><span><i style="background:var(--polis-gray-700);border-radius:50%"></i>Academia</span><span><i style="background:var(--polis-gray-300);border-radius:50%"></i>Descartado</span><span><i style="background:var(--polis-red);border-radius:50%"></i>Selecionado</span></p>
+  <p class="eng-foot fx">Ilustrativo · valores [X] a validar · critérios = hipótese</p>
+  <p class="sr">Motor POLIS: muitos itens de dados, notícias e estudos entram no pentágono, passam por 5 critérios e poucos chegam ao núcleo. Saem 8 insights com fonte e data e um insight estratégico, marcado como hipótese.</p>
+</section>
+<section class="slide s3d" data-scene="4b" aria-roledescription="slide" aria-label="Slide 07 · Do sistema ao dispositivo"><p class="sr">Cena 3D do Insumo B, 4b · A transformação POLIS.</p></section>
+<section class="slide s3d" data-scene="5g" aria-roledescription="slide" aria-label="Slide 08 · Argumentos salvos"><p class="sr">Cena 3D do Insumo B, 5g · Demonstração do produto.</p></section>
+<section class="slide s3d" data-scene="6a" aria-roledescription="slide" aria-label="Slide 09 · O plenário"><p class="sr">Cena 3D do Insumo B, 6a · Aplicação parlamentar.</p></section>
+<section class="slide s3d" data-scene="6b" aria-roledescription="slide" aria-label="Slide 10 · Pedido de palavra"><p class="sr">Cena 3D do Insumo B, 6b · Aplicação parlamentar.</p></section>
+<section class="slide s3d" data-scene="6c" aria-roledescription="slide" aria-label="Slide 11 · No telão do plenário"><p class="sr">Cena 3D do Insumo B, 6c · Aplicação parlamentar.</p></section>
 
 
 <div class="glwrap"><div class="gl" id="gl" aria-hidden="true"></div></div><div class="tags3d" id="tags3d" aria-hidden="true"></div><p class="nogl">Este dispositivo não oferece WebGL: a cena 3D não aparece.</p>
@@ -183,6 +243,7 @@ button{font:inherit;cursor:pointer}
 <script src="polis-sim.js"></script>
 <script src="polis-santos.js"></script>
 <script src="polis-3d.js"></script>
+<script src="polis-engine.js"></script>
 <script>
 const deck=document.getElementById("deck"),slides=[...deck.querySelectorAll(".slide")];
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform="translate(-50%,-50%) scale("+k+")";window.stage&&stage.setScale&&stage.setScale(k)}
@@ -196,7 +257,7 @@ let logo=null;logo=PolisLogo.mount(document.getElementById("stage"),{speed:+qs.g
 btn.addEventListener("click",()=>logo.toggle());
 qa.addEventListener("click",e=>{const b=qa.getBoundingClientRect();logo.seek((e.clientX-b.left)/b.width*PolisLogo.DUR)});
 
-/* Palco 3D compartilhado pelos slides 02–10 */
+/* Palco 3D compartilhado pelos slides 02–05 e 07–11 */
 const glEl=document.getElementById("gl");
 var stage=window.THREE&&window.InsumoB?PolisStage.mount(glEl,{}):{ok:false,go(){},snap(){},setActive(){}};
 if(!window.THREE)glEl.setAttribute("data-nogl","1");fit();
@@ -284,12 +345,25 @@ requestAnimationFrame(function tagLoop(){requestAnimationFrame(tagLoop);
   tagsEl.classList.toggle("on",on);if(!on)return;
   ZS.forEach((z,i)=>{const p=stage.screen(z.x,z.y,z.z);tagEls[i].style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,calc(-100% - 12px))`})});
 
-/* Player · #01 … #10 */
+/* Slide 06 · Motor POLIS */
+const engSec=document.getElementById("s06-engine"),engCards=[...engSec.querySelectorAll(".eng-card")];
+engSec.querySelector(".eng-secs").outerHTML=PolisEngine.SECTORS.map((t,k)=>{const a=PolisEngine.NORM[k],d=PolisEngine.APO*.72;
+  return `<span class="eng-sec fx d2" style="left:${(PolisEngine.C.x+d*Math.cos(a)).toFixed(1)}px;top:${(PolisEngine.C.y+d*Math.sin(a)).toFixed(1)}px"><b>${k+1}</b>${t}</span>`}).join("");
+const engine=PolisEngine.mount(engSec,{
+  anchors:()=>engCards.map(c=>[c.offsetLeft+engCards[0].parentNode.offsetLeft,c.offsetTop+engCards[0].parentNode.offsetTop+c.offsetHeight/2]),
+  onReady:()=>engSec.classList.add("ready"),
+  onCard:i=>engCards[i].classList.add("on"),
+  onInsight:()=>engSec.classList.add("ins"),
+  onReset:()=>{engCards.forEach(c=>c.classList.remove("on"));engSec.classList.remove("ins")},
+  onCount:(n,k)=>{engSec.querySelector("[data-n]").textContent=n;engSec.querySelector("[data-a]").textContent=n;engSec.querySelector("[data-s]").textContent=k}});
+
+/* Player · #01 … #11 */
 let openT=0;
 let cur=0,busy=false;
-function show(i,push,cut){cur=Math.max(0,Math.min(slides.length-1,i));
+function show(i,push,cut){const prev=cur;cur=Math.max(0,Math.min(slides.length-1,i));
   slides.forEach((x,j)=>{x.classList.toggle("cut",!!cut);x.classList.toggle("on",j===cur);x.inert=j!==cur;x.setAttribute("aria-hidden",String(j!==cur))});
   requestAnimationFrame(()=>slides.forEach(x=>x.classList.remove("cut")));
+  if(slides[cur].hasAttribute("data-engine")){if(prev!==cur||!engSec.classList.contains("ready")){engSec.classList.remove("ready","ins");engine.enter(slides[prev]&&slides[prev].dataset.scene==="P5")}}else engine.leave();
   logo.setVisible(cur===0);if(cur===0&&!logo.playing)logo.play();
   const sc=slides[cur].dataset.scene;
   glEl.classList.toggle("cut",!!cut);glEl.classList.toggle("on",!!sc);
