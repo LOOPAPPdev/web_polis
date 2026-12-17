@@ -56,16 +56,19 @@ flowchart LR
 | Insumo B · 3D | nós `#DCE7F8`, carros claros, chão `#0A101D` | ink, ink, gray-200 |
 | Insumo B · 3D | prédios `#1E2D4C` `#33496F`, mar `#12306A` | 3d-mass-2, 3d-mass, navy |
 
-## Sequência dos slides (POLIS-UX-MOTION-001: 10 slides)
+## Sequência dos slides (12 slides)
 
 ```mermaid
 flowchart LR
   S1[01 Abertura<br/>logo termina no pentágono] -->|Morph: pentágono → anel vermelho| S2[02 Decisão 1a]
   S2 --> S3[03 Trânsito] --> S4[04 Posto]
   S4 -->|Morph: posto → cubos → pentágono| S5[05 Um único sistema<br/>pentágono do logo]
-  S5 -->|o mesmo pentágono clareia| SE[06 Motor POLIS<br/>informação → insight]
-  SE --> S6[07 Dispositivo 4b] --> S7[08 Argumentos 5g] --> S8[09–11 Plenário 6a–6c]
+  S5 --> SD[06 Dashboard<br/>protótipo POLIS Agent Engine]
+  SD --> SE[07 Motor POLIS<br/>informação → insight]
+  SE --> S6[08 Dispositivo 4b] --> S7[09 Argumentos 5g] --> S8[10–12 Plenário 6a–6c]
 ```
+
+Slide 06 · Dashboard: `iframe` 1728×972 (16:9) acima da barra, com `../polis-engine/dist/index.html?view=md&stage=6&beat=3`. Carrega quando o deck está a um slide dele. Com o foco no dashboard, as setas navegam no protótipo; em fase 06 momento 3 (→) ou na visão geral (←) voltam ao deck. Consequência: o Motor POLIS (07) não vem mais direto do 05, então entra sem o "clarear" do pentágono.
 
 Excluídos: antigos 03–12 (1b–2e, 3a), 17–23 (4c, 5a–5f) e 28–31 (7a–7c, Composição).
 
@@ -96,7 +99,7 @@ flowchart LR
 
 | Regra | Como é cumprida |
 |---|---|
-| Identidade | O pentágono do 06 é o do logo e do 05: mesmo centro (975,8; 471), raio 283 px e vértice para baixo. O 05 → 06 mede IoU 1,0; o pentágono passa de ink para gray-100 sem troca de objeto |
+| Identidade | O pentágono do 07 (Motor) é o do logo e do 05: mesmo centro (975,8; 471), raio 283 px e vértice para baixo. Medido 05 → Motor (antes adjacentes): IoU 1,0; o pentágono passa de ink para gray-100 sem troca de objeto |
 | Critérios (hipótese) | 1 Relevante ao local · 2 Fonte verificável · 3 Data recente · 4 Comparável · 5 Sem duplicado |
 | Forma + cor | Categoria pela forma (■ ◆ ●) e cor (navy, blue, gray-700); descartado gray-300; selecionado red |
 | Ritmo | 1 item a cada 60 ms; volta em 2,6 s; 1 em 14 chega ao núcleo; 8 cartões e depois o insight; pausa de 6,5 s e reinício |

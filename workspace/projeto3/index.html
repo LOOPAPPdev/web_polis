@@ -113,7 +113,10 @@ button{font:inherit;cursor:pointer}
 .tag3d::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:var(--fc)}
 
 
-/* ---- Slide 06 · Motor POLIS: da informação ao insight ----
+/* ---- Slide 06 · Dashboard: protótipo POLIS Agent Engine (fase 06, momento 3) em iframe 16:9 acima da barra ---- */
+.dash .dash-fr{position:absolute;left:96px;top:12px;width:1728px;height:972px;border:1px solid var(--c-divider);background:var(--c-bg)}
+
+/* ---- Slide 07 · Motor POLIS: da informação ao insight ----
    O pentágono é o do logo (centro 975,8 × 471; raio 283). Canvas desenha formas; o texto é HTML. */
 .eng-cv{position:absolute;left:0;top:0;width:1920px;height:1080px}
 .eng>*:not(.eng-cv){position:absolute}
@@ -211,7 +214,11 @@ button{font:inherit;cursor:pointer}
   <p class="sr" aria-live="polite" data-live></p>
 </section>
 <section class="slide s3d" data-scene="P5" data-open aria-roledescription="slide" aria-label="Slide 05 · Um único sistema"><p class="sr">Os elementos do posto de saúde viram cubos e formam o pentágono do logo POLIS, na mesma posição do slide 01.</p></section>
-<section class="slide eng" id="s06-engine" data-engine aria-roledescription="slide" aria-label="Slide 06 · Motor POLIS">
+<section class="slide dash" id="s06-dash" data-frame aria-roledescription="slide" aria-label="Slide 06 · Dashboard POLIS Agent Engine">
+  <iframe class="dash-fr" title="Dashboard POLIS Agent Engine · Documento, fase 06, momento 3" data-src="../polis-engine/dist/index.html?view=md&amp;stage=6&amp;beat=3"></iframe>
+  <p class="sr">Protótipo interativo. Clique no dashboard para navegar nele; as setas voltam ao deck nos limites do protótipo.</p>
+</section>
+<section class="slide eng" id="s06-engine" data-engine aria-roledescription="slide" aria-label="Slide 07 · Motor POLIS">
   <div class="eng-title fx"><p>POL<b>I</b>S · MOTOR</p><h2>Da informação ao insight</h2></div>
   <p class="eng-meta fx">Muitas fontes · poucos insights<br>ex.: saúde, filas e tempo de espera</p>
   <h3 class="eng-h c1 fx d1"><i>01</i>Muitas informações</h3><p class="eng-hs c1 fx d1">Dados, notícias e estudos · <span data-n>0</span> itens</p>
@@ -227,11 +234,11 @@ button{font:inherit;cursor:pointer}
   <p class="eng-foot fx">Ilustrativo · valores [X] a validar · critérios = hipótese</p>
   <p class="sr">Motor POLIS: muitos itens de dados, notícias e estudos entram no pentágono, passam por 5 critérios e poucos chegam ao núcleo. Saem 8 insights com fonte e data e um insight estratégico, marcado como hipótese.</p>
 </section>
-<section class="slide s3d" data-scene="4b" aria-roledescription="slide" aria-label="Slide 07 · Do sistema ao dispositivo"><p class="sr">Cena 3D do Insumo B, 4b · A transformação POLIS.</p></section>
-<section class="slide s3d" data-scene="5g" aria-roledescription="slide" aria-label="Slide 08 · Argumentos salvos"><p class="sr">Cena 3D do Insumo B, 5g · Demonstração do produto.</p></section>
-<section class="slide s3d" data-scene="6a" aria-roledescription="slide" aria-label="Slide 09 · O plenário"><p class="sr">Cena 3D do Insumo B, 6a · Aplicação parlamentar.</p></section>
-<section class="slide s3d" data-scene="6b" aria-roledescription="slide" aria-label="Slide 10 · Pedido de palavra"><p class="sr">Cena 3D do Insumo B, 6b · Aplicação parlamentar.</p></section>
-<section class="slide s3d" data-scene="6c" aria-roledescription="slide" aria-label="Slide 11 · No telão do plenário"><p class="sr">Cena 3D do Insumo B, 6c · Aplicação parlamentar.</p></section>
+<section class="slide s3d" data-scene="4b" aria-roledescription="slide" aria-label="Slide 08 · Do sistema ao dispositivo"><p class="sr">Cena 3D do Insumo B, 4b · A transformação POLIS.</p></section>
+<section class="slide s3d" data-scene="5g" aria-roledescription="slide" aria-label="Slide 09 · Argumentos salvos"><p class="sr">Cena 3D do Insumo B, 5g · Demonstração do produto.</p></section>
+<section class="slide s3d" data-scene="6a" aria-roledescription="slide" aria-label="Slide 10 · O plenário"><p class="sr">Cena 3D do Insumo B, 6a · Aplicação parlamentar.</p></section>
+<section class="slide s3d" data-scene="6b" aria-roledescription="slide" aria-label="Slide 11 · Pedido de palavra"><p class="sr">Cena 3D do Insumo B, 6b · Aplicação parlamentar.</p></section>
+<section class="slide s3d" data-scene="6c" aria-roledescription="slide" aria-label="Slide 12 · No telão do plenário"><p class="sr">Cena 3D do Insumo B, 6c · Aplicação parlamentar.</p></section>
 
 
 <div class="glwrap"><div class="gl" id="gl" aria-hidden="true"></div></div><div class="tags3d" id="tags3d" aria-hidden="true"></div><p class="nogl">Este dispositivo não oferece WebGL: a cena 3D não aparece.</p>
@@ -257,7 +264,7 @@ let logo=null;logo=PolisLogo.mount(document.getElementById("stage"),{speed:+qs.g
 btn.addEventListener("click",()=>logo.toggle());
 qa.addEventListener("click",e=>{const b=qa.getBoundingClientRect();logo.seek((e.clientX-b.left)/b.width*PolisLogo.DUR)});
 
-/* Palco 3D compartilhado pelos slides 02–05 e 07–11 */
+/* Palco 3D compartilhado pelos slides 02–05 e 08–12 */
 const glEl=document.getElementById("gl");
 var stage=window.THREE&&window.InsumoB?PolisStage.mount(glEl,{}):{ok:false,go(){},snap(){},setActive(){}};
 if(!window.THREE)glEl.setAttribute("data-nogl","1");fit();
@@ -345,7 +352,7 @@ requestAnimationFrame(function tagLoop(){requestAnimationFrame(tagLoop);
   tagsEl.classList.toggle("on",on);if(!on)return;
   ZS.forEach((z,i)=>{const p=stage.screen(z.x,z.y,z.z);tagEls[i].style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,calc(-100% - 12px))`})});
 
-/* Slide 06 · Motor POLIS */
+/* Slide 07 · Motor POLIS */
 const engSec=document.getElementById("s06-engine"),engCards=[...engSec.querySelectorAll(".eng-card")];
 engSec.querySelector(".eng-secs").outerHTML=PolisEngine.SECTORS.map((t,k)=>{const a=PolisEngine.NORM[k],d=PolisEngine.APO*.72;
   return `<span class="eng-sec fx d2" style="left:${(PolisEngine.C.x+d*Math.cos(a)).toFixed(1)}px;top:${(PolisEngine.C.y+d*Math.sin(a)).toFixed(1)}px"><b>${k+1}</b>${t}</span>`}).join("");
@@ -357,12 +364,22 @@ const engine=PolisEngine.mount(engSec,{
   onReset:()=>{engCards.forEach(c=>c.classList.remove("on"));engSec.classList.remove("ins")},
   onCount:(n,k)=>{engSec.querySelector("[data-n]").textContent=n;engSec.querySelector("[data-a]").textContent=n;engSec.querySelector("[data-s]").textContent=k}});
 
-/* Player · #01 … #11 */
+/* Slide 06 · Dashboard: carrega o iframe perto do slide; nos limites do protótipo, as setas voltam ao deck */
+const dashSec=document.getElementById("s06-dash"),dashFr=dashSec.querySelector("iframe"),dashIdx=slides.indexOf(dashSec);
+function dashLoad(){if(!dashFr.src)dashFr.src=dashFr.dataset.src}
+dashFr.addEventListener("load",()=>{let w;try{w=dashFr.contentWindow;w.document}catch(_){return}
+  w.addEventListener("keydown",e=>{const q=new URLSearchParams(w.location.search),st=+q.get("stage"),bt=+q.get("beat");
+    const fwd=e.key==="ArrowRight"||e.key==="PageDown",back=e.key==="ArrowLeft"||e.key==="PageUp";
+    if(fwd&&st===6&&bt===3){e.preventDefault();e.stopImmediatePropagation();dashFr.blur();go(cur+1,true)}
+    else if(back&&st===0){e.preventDefault();e.stopImmediatePropagation();dashFr.blur();go(cur-1,true)}},true)});
+
+/* Player · #01 … #12 */
 let openT=0;
 let cur=0,busy=false;
 function show(i,push,cut){const prev=cur;cur=Math.max(0,Math.min(slides.length-1,i));
   slides.forEach((x,j)=>{x.classList.toggle("cut",!!cut);x.classList.toggle("on",j===cur);x.inert=j!==cur;x.setAttribute("aria-hidden",String(j!==cur))});
   requestAnimationFrame(()=>slides.forEach(x=>x.classList.remove("cut")));
+  if(Math.abs(cur-dashIdx)<=1)dashLoad();
   if(slides[cur].hasAttribute("data-engine")){if(prev!==cur||!engSec.classList.contains("ready")){engSec.classList.remove("ready","ins");engine.enter(slides[prev]&&slides[prev].dataset.scene==="P5")}}else engine.leave();
   logo.setVisible(cur===0);if(cur===0&&!logo.playing)logo.play();
   const sc=slides[cur].dataset.scene;
