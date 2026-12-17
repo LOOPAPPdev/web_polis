@@ -20,3 +20,7 @@ Formato: **decisão** · motivo · como desfazer.
 | D13 | Caderno e Smartphone mostram um aviso até a fase F6. | Plano de execução §9. | `views/ViewPending.tsx`. |
 | D14 | `dist/index.html` é versionado. | Permite revisar pelo Worker sem build local. | Adicionar `dist/` ao `.gitignore`. |
 | D15 | URL inválida é reescrita para `?view=md&stage=0&beat=1` na carga. | §8 casos-limite. | `useUrlSync.ts`. |
+| D16 | F4: a folha do documento é **um único elemento** em todas as fases; vira miniatura só por `transform` (x, y, scale). | §2.1 anima só transform/opacity; o teste e2e garante que o nó DOM não é trocado. | `DocumentViewer` (`thumb`). |
+| D17 | "Marcações voam para os nós" (`layoutId`) foi trocado por: nós entram em sequência + hover no nó destaca a marcação na miniatura. | `layoutId` não funciona entre HTML (folha) e SVG (diagrama) com escala diferente. | `CausalDiagram` (`nodeIn`, `setTrace`). |
+| D18 | Rastreabilidade: `lib/trace.ts` (índice id → parágrafo). Insights, afirmações e estoques citam ids da pauta; clique em "origem" ou numa linha da matriz destaca parágrafo e marcações na miniatura. | Gate F4 "mesma pauta rastreável nas seis fases". Testado em unidade e e2e (nenhuma entidade órfã). | `data/insights.ts`, `STOCK_VARS`. |
+| D19 | Matriz de validação ganhou a coluna "Variáveis da pauta". | §7.5 Fase 04: "slots de evidência se ligam às variáveis". | `ValidationMatrix.tsx`. |

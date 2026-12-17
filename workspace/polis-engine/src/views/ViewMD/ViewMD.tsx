@@ -21,7 +21,7 @@ import s from './ViewMD.module.css';
 const GAP = 24;
 
 export function ViewMD() {
-  const { stage, completed, debug, goStage, set } = useStore();
+  const { stage, completed, debug, trace, goStage, set } = useStore();
   const nav = { stage };
   const verbOf = (n: PhaseId) => stageOf(n)!.verb;
   const conns = mdConnectors(verbOf);
@@ -53,24 +53,22 @@ export function ViewMD() {
       {/* ---------- Painel direito: documento e transformação ---------- */}
       <section className={s.right} style={{ left: MD.right.x, width: MD.right.w, height: MD.right.h }} aria-label="Documento e transformação">
         <div className={s.layer} style={{ left: -MD.right.x, top: -SHELL.top }}>
-          {debug === 'empty' && stage !== 0
-            ? <Empty rect={content} onBack={() => goStage(0)} />
-            : stage <= 1
-              ? <>
-                  <DocumentViewer doc={DOCUMENT} rect={mdSheetRect()} marked={stage === 1} />
-                  {stage === 1 && <Legend x={mdSheetRect().x + MD.sheet.w + GAP} y={mdSheetRect().y + 120} />}
-                </>
-              : <>
-                  <DocumentViewer doc={DOCUMENT} rect={thumb} marked compact={{ w: thumb.w, h: thumb.h }} />
-                  <div className={s.content} style={{ left: content.x, top: content.y, width: content.w, height: content.h }} data-focus-id={`transform-${stage}`}>
-                    {st && stage !== 6 && <StageHeader n={st.n} />}
-                    {stage === 2 && <CausalDiagram />}
-                    {stage === 3 && <><StockFlow /><SimulationPanel /></>}
-                    {stage === 4 && <ValidationMatrix />}
-                    {stage === 5 && <><div className={s.insights}>{INSIGHTS.map(i => <InsightCard key={i.id} insight={i} />)}</div><SimulationPanel compact /></>}
-                    {stage === 6 && <PlenaryStage />}
-                  </div>
-                </>}
+          {/* Uma só folha em todas as fases: a pauta é transformada, nunca trocada (F4). */}
+          <DocumentViewer doc={DOCUMENT} sheet={mdSheetRect()} thumb={stage >= 2 ? thumb : undefined} marked={stage >= 1} scan={stage === 1} trace={trace} />
+          {stage === 1 && <Legend x={mdSheetRect().x + MD.sheet.w + GAP} y={mdSheetRect().y + 120} />}
+          {stage >= 2 && <p className={s.cap} style={{ left: thumb.x, top: thumb.y + thumb.w * MD.sheet.h / MD.sheet.w + 8, width: thumb.w }} data-pauta={DOCUMENT.id}>
+            <b>pauta {DOCUMENT.id}</b>{trace?.par ? ` · origem §${trace.par}` : ' · origem de tudo à direita'}</p>}
+          {debug === 'empty' && stage !== 0 && <Empty rect={content} onBack={() => goStage(0)} />}
+          {debug !== 'empty' && stage >= 2 && (
+            <div key={stage} className={s.content} style={{ left: content.x, top: content.y, width: content.w, height: content.h }} data-focus-id={`transform-${stage}`}>
+              {st && stage !== 6 && <StageHeader n={st.n} />}
+              {stage === 2 && <CausalDiagram />}
+              {stage === 3 && <><StockFlow /><SimulationPanel /></>}
+              {stage === 4 && <ValidationMatrix />}
+              {stage === 5 && <><div className={s.insights}>{INSIGHTS.map((i, k) => <InsightCard key={i.id} insight={i} order={k} />)}</div><SimulationPanel compact /></>}
+              {stage === 6 && <PlenaryStage />}
+            </div>
+          )}
         </div>
       </section>
     </div>
@@ -81,7 +79,7 @@ function StageHeader({ n }: { n: PhaseId }) {
   const st = STAGES.find(x => x.n === n)!;
   return (
     <header className={s.head}>
-      <span className={s.kicker + ' tnum'}>fase {String(n).padStart(2, '0')} · {st.name}</span>
+      <span className={s.kicker + ' tnum'}>fase {String(n).padStart(2, '0')} · {st.name} · <span data-pauta={DOCUMENT.id}>pauta {DOCUMENT.id}</span></span>
       <h2 className={s.h}>{st.output}</h2>
       <p className={s.io}><span>entrada</span>{st.input}<span>técnica</span>{st.technique}</p>
     </header>

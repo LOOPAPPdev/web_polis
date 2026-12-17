@@ -1,7 +1,7 @@
 .svg{width:100%;height:auto;overflow:visible}
 .stock{fill:var(--eng-surface);stroke:var(--sem-variavel);stroke-width:2.5}
 .stockTxt{font:600 16px var(--ui-font);text-anchor:middle;dominant-baseline:middle;fill:var(--eng-text)}
-.pipe{stroke:var(--sem-causal);stroke-width:2}
+.pipe{fill:none;stroke:var(--sem-causal);stroke-width:2}
 .valve{fill:var(--eng-surface);stroke:var(--sem-causal);stroke-width:1.5}
 .flowTxt{font:500 14px var(--ui-font);text-anchor:middle;fill:var(--eng-text-2)}
 .info{fill:none;stroke:var(--sem-causal);stroke-width:1.5;stroke-dasharray:4 4}

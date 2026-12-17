@@ -22,3 +22,5 @@
 .loops b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--eng-accent);font-size:13px}
 .loops li[data-type=R] b{border-color:var(--sem-intervencao)}
 .loops .key{gap:var(--space-4);color:var(--eng-text-2)}
+.nodeG{cursor:default}
+.nodeG[data-active] .node{stroke:var(--eng-accent);stroke-width:3;fill:var(--eng-accent-soft)}

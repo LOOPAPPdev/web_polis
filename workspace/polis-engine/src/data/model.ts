@@ -30,5 +30,7 @@ export const LOOPS: readonly Loop[] = [
 ];
 
 export const STOCKS = ['Resíduos na rede', 'Água retida nas vias'] as const;
+/** Estoque → variável de origem no documento (rastreabilidade da Fase 03). */
+export const STOCK_VARS: Record<(typeof STOCKS)[number], string> = { 'Resíduos na rede': 'v5', 'Água retida nas vias': 'v6' };
 export const FLOWS = ['Descarte e arraste', 'Limpeza', 'Escoamento', 'Drenagem'] as const;
 export const LEVERS = ['Frequência de limpeza', 'Área permeável', 'Descarte'] as const;

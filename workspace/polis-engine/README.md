@@ -25,8 +25,9 @@ npx playwright test --trace off   # e2e + capturas em test-results/shots
 | F0 scaffold + tokens | ✅ |
 | F1 dados, store, loops, simulação, geometria | ✅ 17 testes |
 | F2 engine e conectores | ✅ sem sobreposição (unidade + e2e) |
-| F3 view MD estática, 7 estados | ✅ aguardando aprovação |
-| F4–F7 | pendente |
+| F3 view MD estática, 7 estados | ✅ aprovada |
+| F4 transformações do documento | ✅ pauta rastreável nas 6 fases (7 testes de unidade + 9 e2e) |
+| F5–F7 | pendente |
 
 ## Entregáveis DS-01…DS-06
 Documentação completa na fase F7. Tokens: `src/tokens/` · decisões: `DECISIONS.md`.

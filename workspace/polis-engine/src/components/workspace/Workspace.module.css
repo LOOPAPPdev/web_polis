@@ -13,4 +13,12 @@
 .insight[data-kind=resultado]{--k:var(--sem-resultado)}
 .insight p{margin:0;font:var(--type-card-title);color:var(--eng-text)}
 .ik{display:inline-flex;align-items:center;gap:6px;font:var(--type-label);font-weight:700;color:var(--k);text-transform:uppercase;letter-spacing:.06em}
-.origin{font:var(--type-label);color:var(--eng-text-2)}
+.origin{align-self:flex-start;border:0;padding:2px 0;background:none;font:var(--type-label);color:var(--ui-primary);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.origin:focus-visible{outline:3px solid var(--eng-accent);outline-offset:2px;border-radius:4px}
+.insight[data-on]{border-color:var(--eng-accent);box-shadow:0 0 0 2px var(--eng-accent)}
+.vars{display:flex;flex-wrap:wrap;gap:4px}
+.vars span{font:var(--type-label);font-size:13px;color:var(--sem-variavel);border-bottom:2px solid var(--sem-variavel);white-space:nowrap}
+.table tbody tr{cursor:pointer}
+.table tbody tr:hover td,.table tbody tr[data-on] td{background:var(--eng-accent-soft)}
+.table tbody tr:focus-visible{outline:3px solid var(--eng-accent);outline-offset:-3px}
+.hint{margin:0;font:var(--type-label);color:var(--eng-text-2)}

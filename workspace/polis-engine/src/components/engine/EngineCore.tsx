@@ -25,7 +25,10 @@ export function EngineCore({ c, r, core, ring, spokes: n, visual, agentStep = 0,
       {/* setores dos agentes (Fase 04): triângulo centro-vértice-vértice */}
       {poly.map((v, k) => {
         const w = poly[(k + 1) % 5]!;
-        return <path key={k} d={pathOf([c, v, w])} className={s.sector} data-on={k < agentStep || undefined} aria-label={AGENTS[k]} />;
+        const on = k < agentStep;
+        // Fase 04: setores acendem em ordem (um por agente), depois da transformação começar
+        return <path key={k} d={pathOf([c, v, w])} className={s.sector} data-on={on || undefined} aria-label={AGENTS[k]}
+          style={{ transitionDelay: on ? `${0.3 + k * 0.12}s` : '0s' }} />;
       })}
       {lines.map(([a, b], k) => <line key={k} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={s.spoke} />)}
       <motion.g style={{ originX: `${c.x}px`, originY: `${c.y}px`, transformBox: 'view-box' }}

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { Beat, PhaseId, StageId, ViewId, Status } from '../data/types';
+import type { Trace } from '../lib/trace';
 
 export interface NavState { view: ViewId; stage: StageId; beat: Beat }
 export const DEFAULT_NAV: NavState = { view: 'md', stage: 0, beat: 1 };
@@ -37,6 +38,9 @@ interface Store extends NavState {
   completed: PhaseId[];          // voltar não apaga fases concluídas
   status: Partial<Record<PhaseId, Status>>;
   debug: Debug;
+  /** Trecho de origem em destaque (clique num insight, linha da matriz, nó). */
+  trace: Trace | null;
+  setTrace(t: Trace | null): void;
   set(n: Partial<NavState>): void;
   goStage(s: StageId): void;     // clique em card, chamada ou passo: momento 1
   next(): void;
@@ -54,13 +58,15 @@ export const useStore = create<Store>((set, get) => ({
   completed: [],
   status: {},
   debug: null,
-  set: n => set(s => { const nav = { view: n.view ?? s.view, stage: n.stage ?? s.stage, beat: n.beat ?? s.beat }; return { ...nav, completed: markDone(s.completed, nav) }; }),
+  trace: null,
+  setTrace: trace => set({ trace }),
+  set: n => set(s => { const nav = { view: n.view ?? s.view, stage: n.stage ?? s.stage, beat: n.beat ?? s.beat }; return { ...nav, completed: markDone(s.completed, nav), trace: nav.stage === s.stage ? s.trace : null }; }),
   goStage: stage => get().set({ stage, beat: 1 }),
   next: () => { const s = get(); get().set(nextNav(s)); },
   prev: () => { const s = get(); get().set(prevNav(s)); },
   overview: () => get().set({ stage: 0, beat: 1 }),
   cycleView: () => { const v = get().view; get().set({ view: VIEWS[(VIEWS.indexOf(v) + 1) % VIEWS.length]! }); },
-  reset: () => set({ ...DEFAULT_NAV, view: get().view, completed: [], status: {} }),
+  reset: () => set({ ...DEFAULT_NAV, view: get().view, completed: [], status: {}, trace: null }),
 }));
 
 export const nav = (s: NavState): NavState => ({ view: s.view, stage: s.stage, beat: s.beat });

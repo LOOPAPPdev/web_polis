@@ -21,3 +21,39 @@ export const drawLine: Variants = {
   shown: { pathLength: 1, opacity: 1, transition: t(dur.component + 0.02, ease.standard, timeline.pulse) },
 };
 export const corePulse = { scale: [1, 1.06, 1], transition: t(dur.component + 0.02, ease.standard, timeline.pulse) };
+
+// ---------- F4 · transformações do documento (§7.5) ----------
+/** Atraso do i-ésimo item de uma sequência, a partir do início da transformação (300 ms). */
+export const seq = (i: number, step = 0.06, base: number = timeline.transform) => base + i * step;
+/** Marcações surgem em sequência, 60 ms entre elas (Fase 01). */
+export const markIn: Variants = {
+  hidden: { opacity: 0.35, filter: 'grayscale(1)' },
+  shown: (i: number) => ({ opacity: 1, filter: 'grayscale(0)', transition: t(dur.component, ease.emphasized, seq(i)) }),
+};
+/** Nós e estoques: entram por escala (Fases 02, 03). */
+export const nodeIn: Variants = {
+  hidden: { opacity: 0, scale: 0.6 },
+  shown: (i: number) => ({ opacity: 1, scale: 1, transition: t(dur.component + 0.08, ease.emphasized, seq(i, 0.05)) }),
+};
+/** Ligações e fluxos: desenham depois dos nós. */
+export const linkIn: Variants = {
+  hidden: { pathLength: 0, opacity: 0 },
+  shown: (i: number) => ({ pathLength: 1, opacity: 1, transition: t(dur.component, ease.standard, seq(i, 0.04, timeline.transform + 0.45)) }),
+};
+/** Rótulos que dependem das ligações (polaridade, atraso). */
+export const labelIn: Variants = {
+  hidden: { opacity: 0 },
+  shown: (i: number) => ({ opacity: 1, transition: t(dur.feedback, ease.standard, seq(i, 0.04, timeline.transform + 0.7)) }),
+};
+/** Cards do painel e linhas da matriz (Fases 04, 05). */
+export const cardIn: Variants = {
+  hidden: { opacity: 0, y: 12, scale: 0.96 },
+  shown: (i: number) => ({ opacity: 1, y: 0, scale: 1, transition: t(dur.component, ease.emphasized, seq(i, 0.08)) }),
+};
+/** Painel expande (Fase 06). */
+export const panelIn: Variants = {
+  hidden: { opacity: 0, scale: 0.94 },
+  shown: { opacity: 1, scale: 1, transition: t(dur.demo, ease.emphasized, timeline.transform) },
+};
+/** Folha → miniatura: só transform (x, y, scale), origem no canto superior esquerdo. */
+export const sheetMove = t(dur.demo, ease.emphasized, timeline.transform - 0.1);
