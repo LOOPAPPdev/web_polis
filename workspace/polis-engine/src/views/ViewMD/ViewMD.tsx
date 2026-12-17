@@ -1,10 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Check } from 'lucide-react';
 import { useStore } from '../../state/store';
-import { STAGES, stageOf } from '../../data/stages';
+import { stageOf } from '../../data/stages';
 import { DOCUMENT } from '../../data/document';
-import { INSIGHTS } from '../../data/insights';
 import type { PhaseId } from '../../data/types';
 import { MD, ORBITAL, SHELL, mdCardRect, mdConnectors, mdSheetRect, mdThumbRect, mdAreaRect } from '../../lib/geometry';
 import { phaseVisual, connectorVisual } from '../../lib/focus';
@@ -12,22 +10,13 @@ import { EngineCore } from '../../components/engine/EngineCore';
 import { OrbitalStageCard, type CardState } from '../../components/engine/OrbitalStageCard';
 import { ConnectionLine } from '../../components/engine/ConnectionLine';
 import { DocumentViewer } from '../../components/document/DocumentViewer';
-import { KIND_LABEL } from '../../components/shared/EntityMark';
-import { CausalDiagram } from '../../components/diagrams/CausalDiagram';
-import { StockFlow } from '../../components/diagrams/StockFlow';
-import { SimulationPanel } from '../../components/workspace/SimulationPanel';
-import { ValidationMatrix } from '../../components/workspace/ValidationMatrix';
-import { InsightCard } from '../../components/workspace/InsightCard';
-import { PlenaryStage } from '../../components/plenary/PlenaryStage';
+import { TransformationLayer, Delivery, Legend, Empty } from '../../components/shared/Stage';
 import { mdBeat, leftCamera, localRect, RIGHT_VIEW, ZOOM } from '../../lib/beats';
 import { computeCamera, IDENTITY, type Cam } from '../../lib/camera';
-import { entityIndex } from '../../lib/trace';
 import { dur, ease } from '../../motion/tokens';
 import s from './ViewMD.module.css';
 
 const GAP = 24;
-/** Ids narrados no momento 2 da Fase 02: os nós dos ciclos B1 e R1. */
-const LOOP_FOCUS = ['v4', 'v5', 'v6', 'v7', 'v8'];
 /** Fase 04, momento 2: tempo no pentágono antes de ir à matriz (§7.2). */
 const PENTAGON_HOLD = 1400;
 
@@ -102,12 +91,7 @@ export function ViewMD() {
           {debug === 'empty' && stage !== 0 && <Empty rect={content} onBack={() => goStage(0)} />}
           {debug !== 'empty' && stage >= 2 && (
             <div key={stage} className={s.content} style={{ left: content.x, top: content.y, width: content.w, height: content.h }} data-focus-id={`transform-${stage}`}>
-              {st && stage !== 6 && <StageHeader n={st.n} />}
-              {stage === 2 && <CausalDiagram focus={plan.dimRest ? LOOP_FOCUS : undefined} />}
-              {stage === 3 && <><StockFlow flowing={beat === 2} /><SimulationPanel cam /></>}
-              {stage === 4 && <ValidationMatrix />}
-              {stage === 5 && <><div className={s.insights} data-cam>{INSIGHTS.map((i, k) => <InsightCard key={i.id} insight={i} order={k} />)}</div><SimulationPanel compact /></>}
-              {stage === 6 && <PlenaryStage />}
+              <TransformationLayer stage={stage} beat={beat} dimRest={plan.dimRest} />
             </div>
           )}
         </div>
@@ -117,47 +101,3 @@ export function ViewMD() {
   );
 }
 
-function StageHeader({ n }: { n: PhaseId }) {
-  const st = STAGES.find(x => x.n === n)!;
-  return (
-    <header className={s.head}>
-      <span className={s.kicker + ' tnum'}>fase {String(n).padStart(2, '0')} · {st.name} · <span data-pauta={DOCUMENT.id}>pauta {DOCUMENT.id}</span></span>
-      <h2 className={s.h}>{st.output}</h2>
-      <p className={s.io}><span>entrada</span>{st.input}<span>técnica</span>{st.technique}</p>
-    </header>
-  );
-}
-
-/** Momento 3: a saída da fase, com contagens tiradas do próprio documento. */
-function Delivery({ n, x, y, w }: { n: PhaseId; x: number; y: number; w: number }) {
-  const st = stageOf(n)!;
-  const idx = entityIndex(DOCUMENT), count = (k: string) => [...idx.values()].filter(e => e.kind === k).length;
-  const detail = n === 1 ? `${count('ator')} atores · ${count('variavel')} variáveis · ${count('intervencao')} intervenções` : `fase ${String(n).padStart(2, '0')} concluída`;
-  return (
-    <motion.div className={s.delivery} style={{ left: x, top: y, width: w }} data-delivery={n} role="status"
-      initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: dur.component, ease: ease.emphasized as unknown as [number, number, number, number] }}>
-      <span className={s.dk}><Check size={16} strokeWidth={2.5} aria-hidden />entrega</span>
-      <b>{st.output}</b>
-      <span>{detail}</span>
-    </motion.div>
-  );
-}
-
-function Legend({ x, y }: { x: number; y: number }) {
-  const kinds = ['ator', 'variavel', 'evidencia', 'hipotese', 'intervencao'] as const;
-  return (
-    <ul className={s.legend} style={{ left: x, top: y }} aria-label="Legenda das marcações">
-      <li className={s.lh}>marcações</li>
-      {kinds.map(k => <li key={k} data-kind={k}><i />{KIND_LABEL[k]}</li>)}
-    </ul>
-  );
-}
-
-function Empty({ rect, onBack }: { rect: { x: number; y: number; w: number; h: number }; onBack(): void }) {
-  return (
-    <div className={s.empty} style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }} role="status">
-      <p>Sem elementos para esta fase</p>
-      <button type="button" onClick={onBack}>Voltar à visão geral</button>
-    </div>
-  );
-}

@@ -15,3 +15,7 @@
 .arc{position:absolute;inset:-1px;border-radius:inherit;border:2px solid transparent;border-top-color:var(--eng-accent);animation:spin 1.2s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.arc{animation:none;border-color:var(--eng-accent)}}
+.card[data-size=sm]{padding:12px 14px;gap:4px}
+.card[data-size=sm][data-visual=selected]{padding:11px 13px}
+.card[data-size=sm] .desc{-webkit-line-clamp:1}
+.card[data-size=sm] .name{-webkit-line-clamp:1}

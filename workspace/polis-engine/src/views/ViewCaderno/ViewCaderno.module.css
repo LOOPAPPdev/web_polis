@@ -1,0 +1,22 @@
+/* Estética limpa e digital (§5.2): fundo único, sem imitar lápis ou papel. */
+.root{position:absolute;inset:0;background:var(--eng-canvas);overflow:hidden}
+.svg{position:absolute;left:0;top:0;overflow:visible}
+.layer{position:absolute;left:0;width:1920px;height:1080px;pointer-events:none}
+.layer>*{pointer-events:auto}
+.coreHit{position:absolute;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.coreHit:focus-visible{outline:3px solid var(--eng-accent);outline-offset:14px}
+.callout{position:absolute;display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:var(--eng-surface);border:1px solid var(--eng-border);border-left:3px solid var(--eng-text);border-radius:var(--eng-radius-card);box-shadow:var(--eng-shadow);transition:opacity .28s cubic-bezier(.2,0,0,1),filter .28s,scale .28s}
+.callout span{font:var(--type-label);color:var(--eng-text-2)}
+.callout b{font:var(--type-card-title);color:var(--eng-text)}
+.callout[data-st=on]{border-left-color:var(--eng-accent);background:var(--eng-accent-soft)}
+.callout[data-st=off]{opacity:.32;filter:grayscale(1);scale:.94}
+.hook path{fill:none;stroke:var(--eng-text);stroke-width:1.5}
+.hook circle{fill:var(--eng-text)}
+.hook{transition:opacity .28s}
+.hook[data-st=on] path{stroke:var(--eng-accent);stroke-width:2}.hook[data-st=on] circle{fill:var(--eng-accent)}
+.hook[data-st=off]{opacity:.32}
+.sheet{position:absolute;background:var(--eng-surface);border:1px solid var(--eng-border);border-radius:var(--ui-radius-card);box-shadow:var(--ui-shadow-float);overflow:hidden}
+.scaled{position:absolute;left:0;top:0;transform-origin:0 0}
+.content{display:flex;flex-direction:column;gap:var(--space-6)}
+.root[data-dim] .content>:not([data-cam]):not(:has([data-cam])){opacity:.32;filter:grayscale(1)}
+.top{pointer-events:none}

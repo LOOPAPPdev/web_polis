@@ -1,0 +1,22 @@
+.head{display:flex;flex-direction:column;gap:var(--space-1)}
+.kicker{font:var(--type-label);font-weight:600;color:var(--eng-text-2);letter-spacing:.04em}
+.h{margin:0;font:var(--type-h1);color:var(--eng-text)}
+.io{margin:var(--space-1) 0 0;display:flex;gap:var(--space-2);align-items:baseline;font:var(--type-label);color:var(--eng-text)}
+.io span{font-weight:700;color:var(--eng-text-2);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.io span+span{margin-left:var(--space-3)}
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.legend{position:absolute;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-3);font:var(--type-label)}
+.legend li{display:flex;align-items:center;gap:8px;color:var(--eng-text)}
+.legend .lh{font-weight:700;color:var(--eng-text-2);letter-spacing:.06em}
+.legend i{width:22px;height:14px;border-radius:3px}
+.legend [data-kind=ator] i{border:1.5px solid var(--sem-ator)}
+.legend [data-kind=variavel] i{border-bottom:2px solid var(--sem-variavel);border-radius:0}
+.legend [data-kind=evidencia] i{border-bottom:4px double var(--sem-evidencia);border-radius:0}
+.legend [data-kind=hipotese] i{border:1.5px dashed var(--sem-hipotese)}
+.legend [data-kind=intervencao] i{background:color-mix(in srgb,var(--sem-intervencao) 25%,#fff);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.empty{position:absolute;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-4);font:var(--type-h2);color:var(--eng-text-2)}
+.empty p{margin:0}
+.empty button{height:44px;padding:0 var(--space-6);border:0;border-radius:999px;background:var(--ui-primary);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.delivery{position:absolute;display:flex;flex-direction:column;gap:4px;padding:var(--space-3) var(--space-4);border-radius:var(--eng-radius-card);background:color-mix(in srgb,var(--sem-resultado) 8%,#fff);border:1.5px solid var(--sem-resultado);font:var(--type-label);color:var(--eng-text)}
+.delivery b{font:var(--type-card-title);font-size:16px}
+.dk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--sem-resultado);text-transform:uppercase;letter-spacing:.06em;font-size:12px}

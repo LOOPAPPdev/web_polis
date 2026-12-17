@@ -13,14 +13,16 @@ export interface OrbitalStageCardProps {
   state: CardState;
   onSelect(): void;
   onRetry?(): void;
+  /** sm: card 240×100 do Caderno (descrição numa linha) */
+  size?: 'md' | 'sm';
 }
 
 /** Card de fase em órbita: número, ícone, nome, descrição e status. É um <button>. */
-export function OrbitalStageCard({ stage, rect, visual, state, onSelect, onRetry }: OrbitalStageCardProps) {
+export function OrbitalStageCard({ stage, rect, visual, state, onSelect, onRetry, size = 'md' }: OrbitalStageCardProps) {
   const reduced = useReducedMotion();
   const num = String(stage.n).padStart(2, '0');
   return (
-    <motion.button type="button" className={s.card} data-visual={visual} data-state={state} data-focus-id={`card-${stage.n}`}
+    <motion.button type="button" className={s.card} data-visual={visual} data-state={state} data-size={size} data-focus-id={`card-${stage.n}`}
       style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }}
       variants={reduced ? focusVariantsReduced : focusVariants} initial={false} animate={visual}
       whileHover={reduced ? { opacity: 1, filter: 'grayscale(0)' } : hoverLift} whileFocus={{ opacity: 1, filter: 'grayscale(0)' }}
