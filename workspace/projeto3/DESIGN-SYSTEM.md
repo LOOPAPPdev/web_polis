@@ -70,6 +70,13 @@ flowchart LR
 
 Slide 06 · Dashboard: `iframe` 1728×972 (16:9) acima da barra, com `../polis-engine/dist/index.html?view=md&stage=6&beat=3`. Carrega quando o deck está a um slide dele. Com o foco no dashboard, as setas navegam no protótipo; em fase 06 momento 3 (→) ou na visão geral (←) voltam ao deck. Consequência: o Motor POLIS (07) não vem mais direto do 05, então entra sem o "clarear" do pentágono.
 
+| Transição com o 06 | Regra | Medida |
+|---|---|---|
+| 05 → 06, 06 → 05, 06 → 07, 07 → 06 | Troca sequencial (`deck.seq`): o que sai (slide ou palco 3D) some em 300 ms; o que entra aparece em 600 ms, depois de 300 ms. Fundo branco no intervalo | Capturas a 150, 450, 800 e 1400 ms: nenhum quadro com o 3D sobre o Dashboard nem com dois slides visíveis |
+| Moldura | `iframe` 1744×981 (16:9 exato), sem borda, acima da barra (y 4–985) | Sem tarja escura do protótipo |
+| Exceção DS-06 | O protótipo usa o DS próprio (`polis-engine/src/tokens`); textos menores que 24 px | Registrada; o deck mantém DS-06 nos demais slides |
+| Movimento reduzido | Tokens de duração do `polis-ds.css` vão a ~0 | `transition-duration` 0,001 s |
+
 Excluídos: antigos 03–12 (1b–2e, 3a), 17–23 (4c, 5a–5f) e 28–31 (7a–7c, Composição).
 
 | Transição | Como é feita | Medida |
