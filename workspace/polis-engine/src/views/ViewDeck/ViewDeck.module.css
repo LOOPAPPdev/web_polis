@@ -1,0 +1,36 @@
+/* Slide 06 do deck. Escala tipográfica: 24 (mínimo DS-06) · 28 · 32 · 64. Tudo acima de y 970. */
+.root{position:absolute;inset:0;width:1920px;height:1080px;background:var(--ui-bg);color:var(--ui-text);font-family:var(--ui-font)}
+.head{position:absolute;left:120px;right:120px;top:56px}
+.kicker{margin:0;font-size:24px;line-height:32px;font-weight:600;color:var(--ui-text-2)}
+.kicker b{font-weight:700;letter-spacing:.12em;color:var(--ui-text)}
+.seal{position:absolute;right:0;top:-4px;height:40px;display:inline-flex;align-items:center;padding:0 16px;border:2px dashed var(--sem-hipotese);border-radius:999px;font-size:24px;font-weight:700;letter-spacing:.04em;color:var(--sem-hipotese)}
+.title{margin:12px 0 0;font-size:64px;line-height:72px;font-weight:700;letter-spacing:-.01em}
+.engine{position:absolute;left:0;top:230px;overflow:visible}
+.pent{fill:var(--eng-poly);stroke:var(--eng-border);stroke-width:2}
+.spoke{stroke:var(--eng-border);stroke-width:2;stroke-dasharray:4 6}
+.node{fill:var(--sem-resultado-strong)}
+[data-st=on] .node{fill:var(--eng-accent-strong)}
+.num{font-size:24px;font-weight:700;fill:#fff;font-variant-numeric:tabular-nums}
+.label{font-size:24px;line-height:30px;font-weight:600;fill:var(--ui-text)}
+[data-st=on] .label{fill:var(--eng-accent-strong)}
+.core{fill:var(--ui-bg);stroke:var(--eng-border);stroke-width:2}
+.coreNum{font-size:32px;font-weight:700;fill:var(--ui-text)}
+.coreTxt{font-size:24px;font-weight:600;fill:var(--ui-text-2)}
+.delivery{position:absolute;left:120px;top:830px;width:760px;height:124px;box-sizing:border-box;padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:4px;border:2px solid var(--sem-resultado);border-radius:16px;background:#F1F8F1}
+.dk{display:inline-flex;align-items:center;gap:8px;font-size:24px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sem-resultado-strong)}
+.delivery b{font-size:32px;line-height:38px;font-weight:700}
+.delivery span:last-child{font-size:24px;color:var(--ui-text-2)}
+.grid{position:absolute;left:960px;top:260px;width:840px;height:694px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px}
+.card{box-sizing:border-box;padding:28px;border-radius:24px;background:var(--ui-bg);box-shadow:var(--ui-shadow-float);border:1px solid var(--ui-border);overflow:hidden}
+.card h2{margin:0 0 12px;font-size:24px;line-height:30px;font-weight:700;color:var(--ui-text-2)}
+.card p{margin:0;font-size:32px;line-height:40px;font-weight:600}
+.warn{color:var(--sem-hipotese)}
+.bars{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:24px;line-height:28px}
+.bars li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lab val" "bar bar";gap:6px 12px;align-items:center}
+.bars span{grid-area:lab}
+.bars em{grid-area:val}
+.bars i{grid-area:bar;display:block;height:12px;border-radius:6px;background:var(--ui-text-2)}
+.bars i[data-scn=B]{background:var(--ui-primary)}
+.bars i[data-scn=C]{background:var(--sem-resultado)}
+.bars em{font-style:normal;font-weight:700}
+.card small{display:block;margin-top:12px;font-size:24px;color:var(--sem-hipotese)}

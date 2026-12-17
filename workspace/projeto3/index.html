@@ -114,7 +114,7 @@ button{font:inherit;cursor:pointer}
 
 
 /* ---- Slide 06 · Dashboard: protótipo POLIS Agent Engine (fase 06, momento 3) em iframe 16:9 acima da barra ---- */
-.dash .dash-fr{position:absolute;left:88px;top:4px;width:1744px;height:981px;border:0;background:var(--c-bg)} /* 16:9 exato: o protótipo escala sem tarja */
+.dash .dash-fr{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;background:var(--c-bg)} /* escala 1: px do protótipo = px do deck (DS-06, texto ≥ 24 px); conteúdo acaba em y 970, acima da barra */
 /* Troca sequencial (deck.seq) quando o Dashboard entra ou sai: primeiro some o que sai (palco 3D ou slide), depois entra o novo. Nada fica por cima do Dashboard. */
 .deck.seq .slide:not(.on){transition:opacity var(--polis-dur-fast,300ms) var(--polis-ease-inout),visibility 0s linear var(--polis-dur-fast,300ms)}
 .deck.seq .slide.on{transition:opacity var(--polis-dur-base) var(--polis-ease-inout) var(--polis-dur-fast,300ms),visibility 0s}
@@ -222,8 +222,8 @@ button{font:inherit;cursor:pointer}
 </section>
 <section class="slide s3d" data-scene="P5" data-open aria-roledescription="slide" aria-label="Slide 05 · Um único sistema"><p class="sr">Os elementos do posto de saúde viram cubos e formam o pentágono do logo POLIS, na mesma posição do slide 01.</p></section>
 <section class="slide dash" id="s06-dash" data-frame aria-roledescription="slide" aria-label="Slide 06 · Dashboard POLIS Agent Engine">
-  <iframe class="dash-fr" title="Dashboard POLIS Agent Engine · Documento, fase 06, momento 3" data-src="../polis-engine/dist/index.html?view=md&amp;stage=6&amp;beat=3"></iframe>
-  <p class="sr">Protótipo interativo. Clique no dashboard para navegar nele; as setas voltam ao deck nos limites do protótipo.</p>
+  <iframe class="dash-fr" title="Dashboard POLIS Agent Engine · fase 06, momento 3" tabindex="-1" data-src="../polis-engine/dist/index.html?embed=deck"></iframe>
+  <p class="sr">Dashboard POLIS Agent Engine no estado final: fase 06, momento 3. Versão interativa: polis-engine/dist/index.html.</p>
 </section>
 <section class="slide eng" id="s06-engine" data-engine aria-roledescription="slide" aria-label="Slide 07 · Motor POLIS">
   <div class="eng-title fx"><p>POL<b>I</b>S · MOTOR</p><h2>Da informação ao insight</h2></div>
@@ -377,6 +377,7 @@ function dashLoad(){if(!dashFr.src)dashFr.src=dashFr.dataset.src}
 dashFr.addEventListener("load",()=>{let w;try{w=dashFr.contentWindow;w.document}catch(_){return}
   w.addEventListener("keydown",e=>{const q=new URLSearchParams(w.location.search),st=+q.get("stage"),bt=+q.get("beat");
     const fwd=e.key==="ArrowRight"||e.key==="PageDown",back=e.key==="ArrowLeft"||e.key==="PageUp";
+    if(q.get("embed")==="deck"){if(fwd||back){e.preventDefault();dashFr.blur();go(cur+(fwd?1:-1),true)}return}
     if(fwd&&st===6&&bt===3){e.preventDefault();e.stopImmediatePropagation();dashFr.blur();go(cur+1,true)}
     else if(back&&st===0){e.preventDefault();e.stopImmediatePropagation();dashFr.blur();go(cur-1,true)}},true)});
 
